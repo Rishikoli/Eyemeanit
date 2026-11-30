@@ -169,6 +169,35 @@ def add_unseen_slip(s: str, rng: random.Random, tries: int = 50) -> str | None:
     return None
 
 
+def scan_slip(ch: str, rng: random.Random) -> str:
+    """One switch-scanning slip on a letter, for row-column scanning over ROWS (one switch).
+
+    50% one step late: the next key in the same row (the scan wraps at the row end);
+    20% wrong row: the key at the same position one row up or down;
+    15% switch bounce: the key twice; 15% missed press: the key dropped.
+    """
+    r = next(i for i, row in enumerate(ROWS) if ch in row)
+    i = ROWS[r].index(ch)
+    u = rng.random()
+    if u < 0.5:
+        return ROWS[r][(i + 1) % len(ROWS[r])]
+    if u < 0.7:
+        r2 = rng.choice([x for x in (r - 1, r + 1) if 0 <= x < len(ROWS)])
+        return ROWS[r2][min(i, len(ROWS[r2]) - 1)]
+    if u < 0.85:
+        return ch + ch
+    return ""
+
+
+def add_scan_noise(s: str, p: float, rng: random.Random) -> str:
+    """Each letter gets a scanning slip with probability p (at least one slip; never empty)."""
+    for _ in range(100):
+        out = "".join(scan_slip(c, rng) if c in "".join(ROWS) and rng.random() < p else c for c in s)
+        if out and out != s:
+            return out
+    return s
+
+
 def one_slip_typos(letters: str) -> list[tuple[str, str]]:
     """Every way one slip can go, with its kind, in a stable order (substitutions, drops, doubles)."""
     out, seen = [], set()

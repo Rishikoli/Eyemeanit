@@ -65,6 +65,8 @@ def main() -> None:
                     help="v2 + Adaptive Data context-flip pairs (data/seeds/train_flip_adapted.json), "
                          "up to --max-flip-rows training flip rows")
     ap.add_argument("--max-flip-rows", type=int, default=600)
+    ap.add_argument("--flip-noisy", type=int, default=0,
+                    help="v4: extra slipped forms per flip side that still fit both readings")
     ap.add_argument("--v2", action="store_true",
                     help="v2 answers: only candidates within 2 slips of the typed letters (1-3), v2 prompt")
     ap.add_argument("--seed", default="eyemeanit-v1")
@@ -104,11 +106,12 @@ def main() -> None:
     if args.clean:
         # Same phrases and row count, but every row typed perfectly and no flags or questions.
         D.TRAIN_P = (0.0,)
-    flips_tr = D.build_train_flips("train", flip_items[:-6], forbidden, f"{args.seed}-tflip", bank) if flip_items else []
+    flips_tr = D.build_train_flips("train", flip_items[:-6], forbidden, f"{args.seed}-tflip", bank,
+                                   args.flip_noisy) if flip_items else []
     if args.v3:
         import random as _rnd
         extra = json.loads((ROOT / "data/seeds/train_flip_adapted.json").read_text(encoding="utf-8"))["items"]
-        more = D.build_train_flips("train", extra, forbidden, f"{args.seed}-aflip", bank)
+        more = D.build_train_flips("train", extra, forbidden, f"{args.seed}-aflip", bank, args.flip_noisy)
         _rnd.Random(f"{args.seed}-aflip-cap").shuffle(more)
         flips_tr += more[: max(0, args.max_flip_rows - len(flips_tr))]
         stats["adapted_flip_pairs"] = len(extra)
@@ -149,6 +152,9 @@ def main() -> None:
                                            f"{args.seed}-tnoise", bank, per_template=2),
             "test_unseen_slips": D.build_test("test_unseen_slips", by_split["test_id"], [], 0.0,
                                               f"{args.seed}-tunseen", bank, per_template=2, unseen_slips=True),
+            # Switch-scanning slips (cerebral palsy switch users), same templates and slip rate as test_ood_noise
+            "test_scan_slips": D.build_test("test_scan_slips", by_split["test_id"], [], 0.25,
+                                            f"{args.seed}-tscan", bank, per_template=2, scan_slips=True),
         }
         from eyemeanit.stress import stress_sets  # U1/U2 (PLAN.md section 6)
         for kind, rows in stress_sets(tests["test_id"]).items():

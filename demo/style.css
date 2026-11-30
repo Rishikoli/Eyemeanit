@@ -58,7 +58,7 @@ main { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 16
 .collect-banner { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 8px; padding: 8px 12px; font-size: 18px; }
 
 /* Keys are large on purpose: webcam gaze error is often 100-200 px. */
-.kb { --k: min(9vw, 11.5vh); display: flex; flex-direction: column; gap: calc(var(--k) * 0.08); align-items: flex-start; align-self: center; }
+.kb { --k: calc(min(9vw, 11.5vh) * var(--kscale, 1)); display: flex; flex-direction: column; gap: calc(var(--k) * 0.08); align-items: flex-start; align-self: center; }
 .row { display: flex; gap: calc(var(--k) * 0.08); }
 .key {
   position: relative; overflow: hidden; width: var(--k); height: var(--k);
@@ -136,3 +136,11 @@ body.results-mode .history { display: none; }
 .wait-bar { width: min(560px, 80vw); height: 14px; border-radius: 7px; background: var(--action); overflow: hidden; }
 .wait-bar > span { display: block; height: 100%; width: 0; background: var(--fill); border-radius: 7px; }
 @media (prefers-reduced-motion: reduce) { .wait-bar > span { transition: none !important; width: 60% !important; } }
+
+/* Switch scanning: the highlighted row has a thick outline; the highlighted key is filled. */
+.key.scan-row { outline: 6px solid var(--fill); outline-offset: 2px; }
+.key.scan-key { background: var(--fill); color: #fff; outline: 6px solid var(--fill); outline-offset: 2px; }
+.key.scan-confirm { outline: 6px dashed var(--warn); outline-offset: 2px; }
+.settings-box label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 16px; }
+.settings-box label.toggle { flex-direction: row; align-items: center; gap: 8px; }
+.settings-box input[type=range] { width: 100%; }

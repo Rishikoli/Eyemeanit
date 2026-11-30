@@ -16,6 +16,7 @@ weights/
 # ---- internal planning (not public)
 PLAN.md
 docs/volunteers/OUTREACH.md
+docs/volunteers/feedback/
 docs/deck/
 
 # ---- Kaggle job payloads and raw downloads (copies of the repo + logs)

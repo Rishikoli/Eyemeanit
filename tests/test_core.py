@@ -223,3 +223,15 @@ def test_personal_phrases_first_but_safety_wins():
     assert out["safety_ambiguous"] and out["candidates"][:2] == ["no sugar", "more sugar"]
     model_ask = {"candidates": ["more water please", "no water please"], "safety_ambiguous": True}
     assert merge(model_ask, "mwp", ph) == model_ask                                # nothing fits: model answer kept
+
+
+def test_scan_slips_follow_the_scan_order():
+    import random
+    from eyemeanit.keyboard import add_scan_noise, scan_slip
+    rng = random.Random(0)
+    seen = {scan_slip("p", rng) for _ in range(400)}
+    assert seen <= {"q", "l", "pp", ""}          # late wraps p -> q; wrong row -> l (row 2 is shorter); bounce; miss
+    assert {"q", "l", "pp", ""} <= seen
+    assert {scan_slip("t", rng) for _ in range(400)} <= {"y", "g", "tt", ""}
+    out = add_scan_noise("mwp", 0.3, random.Random(1))
+    assert out and out != "mwp"

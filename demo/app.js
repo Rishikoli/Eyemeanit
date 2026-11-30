@@ -4,7 +4,9 @@
 
 const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 const OFFSETS = [0, 0.25, 0.75];  // same row stagger as eyemeanit/keyboard.py
-const GRACE_MS = 180;             // gaze may wander off a key this long without resetting it
+// Movement settings (Settings panel; saved in localStorage). Defaults suit most users.
+const SET = { keyScale: 1, settle: 0, grace: 180, debounce: 350, speak2: false };
+try { Object.assign(SET, JSON.parse(localStorage.getItem('eyemeanit-settings') || '{}')); } catch (e) { /* defaults */ }
 const ARM_MS = 700;               // pause after a screen change before dwell counts again
 const SMOOTH_MS = 300;            // gaze point = mean of predictions in this window
 const MAX_TYPED = 20;
@@ -89,6 +91,7 @@ function flash(el) {
 function arm() {
   S.armedAt = performance.now() + ARM_MS;
   resetDwell();
+  if (S.mode === 'scan') { scanReset(); restartScanTimer(); }  // a new screen starts scanning from the top
 }
 
 function renderTyped() {
@@ -453,6 +456,9 @@ function endCalibration() {
 async function setMode(m) {
   S.mode = m;
   $('mode').value = m;
+  $('dwellLabel').textContent = m === 'scan' ? 'Scan step' : 'Dwell';
+  scanReset();
+  restartScanTimer();
   $('gazeDot').hidden = m !== 'gaze';
   if (m === 'gaze') {
     if (!(await startGaze())) { setMode('mouse'); return; }
@@ -496,7 +502,7 @@ function targetAt(p) {
 
 function frame(now) {
   requestAnimationFrame(frame);
-  if (S.mode === 'click' || S.calibrating || S.busy) { resetDwell(); return; }
+  if (S.mode === 'click' || S.mode === 'scan' || S.calibrating || S.busy) { resetDwell(); return; }
   const p = pointer(now);
   if (p && S.mode === 'gaze') $('gazeDot').style.transform = `translate(${p.x}px, ${p.y}px)`;
   if (now < S.armedAt) { resetDwell(); return; }
@@ -506,7 +512,7 @@ function frame(now) {
     pending = null;
   } else {
     if (!pending || pending.el !== el) pending = { el, since: now };
-    if (now - pending.since > GRACE_MS) {  // the move off `cur` is real, not jitter
+    if (now - pending.since > SET.grace) {  // the move off `cur` is real, not jitter
       setP(cur, 0);
       cur = pending.el;
       curStart = pending.since;
@@ -515,7 +521,8 @@ function frame(now) {
     }
   }
   if (!cur) return;
-  const prog = Math.min(1, (now - curStart) / (S.dwell * (parseFloat(cur.dataset.hold) || 1)));
+  // Settle time: a quick glance passing over a key (involuntary movement) doesn't start the dwell.
+  const prog = Math.max(0, Math.min(1, (now - curStart - SET.settle) / (S.dwell * (parseFloat(cur.dataset.hold) || 1))));
   setP(cur, prog);
   if (prog >= 1) {
     const el2 = cur;
@@ -523,6 +530,104 @@ function frame(now) {
     setP(el2, 0);
     activate(el2, S.mode);
   }
+}
+
+// ---------- switch scanning (one switch: Space, Enter, or a click anywhere) ----------
+// Rows are highlighted in turn; a press picks the row, then its keys are highlighted; a press types the key.
+// Many people with cerebral palsy use switches instead of eye gaze. Keys that clear or speak at once
+// (data-hold) need a second press to confirm, and presses closer than SET.debounce are ignored (switch bounce).
+
+const SCAN = { level: 'row', groups: [], gi: -1, ii: -1, loops: 0, timer: null, lastPress: 0, confirm: null };
+const visible = (el) => el && !el.hidden && el.offsetParent !== null;
+
+function scanGroups() {
+  if (!$('results').hidden) {  // results: each option is its own stop
+    return [...document.querySelectorAll('#cands .key, #resultActions .key')].filter(visible).map((k) => [k]);
+  }
+  const rows = [...document.querySelectorAll('#keyboard .row')].map((r) => [...r.querySelectorAll('.key')].filter(visible));
+  const quick = [...document.querySelectorAll('#quick .key')].filter(visible);
+  const hist = [...document.querySelectorAll('#history .key')].filter(visible);
+  return [...rows, quick, hist].filter((g) => g.length);
+}
+
+function scanClear() {
+  document.querySelectorAll('.scan-row, .scan-key, .scan-confirm').forEach((k) => k.classList.remove('scan-row', 'scan-key', 'scan-confirm'));
+}
+
+function scanShow() {
+  scanClear();
+  if (SCAN.level === 'row') (SCAN.groups[SCAN.gi] || []).forEach((k) => k.classList.add('scan-row'));
+  else { const k = SCAN.groups[SCAN.gi][SCAN.ii]; if (k) k.classList.add('scan-key'); }
+  if (SCAN.confirm) SCAN.confirm.classList.add('scan-confirm');
+}
+
+function scanTick() {
+  if (S.mode !== 'scan' || S.busy || S.calibrating || performance.now() < S.armedAt) return;
+  if (SCAN.confirm) { SCAN.confirm = null; }  // a confirm offer lasts one step
+  if (SCAN.level === 'row') {
+    SCAN.groups = scanGroups();
+    if (!SCAN.groups.length) return;
+    SCAN.gi = (SCAN.gi + 1) % SCAN.groups.length;
+  } else {
+    SCAN.ii += 1;
+    if (SCAN.ii >= SCAN.groups[SCAN.gi].length) {  // two passes with no press: back to rows
+      SCAN.ii = 0;
+      if (++SCAN.loops >= 2) { SCAN.level = 'row'; SCAN.loops = 0; }
+    }
+  }
+  scanShow();
+}
+
+function scanReset() {
+  SCAN.level = 'row'; SCAN.gi = -1; SCAN.ii = -1; SCAN.loops = 0; SCAN.confirm = null;
+  scanClear();
+}
+
+function scanPress() {
+  const now = performance.now();
+  // Switch bounce / tremor: ignore a press too soon after the last one, but never longer than most of a
+  // scan step, or a fast scanner would swallow real presses.
+  if (now - SCAN.lastPress < Math.min(SET.debounce, S.dwell * 0.8) || S.busy || S.calibrating) return;
+  SCAN.lastPress = now;
+  const group = SCAN.groups[SCAN.gi];
+  if (!group) return;
+  let key = null;
+  if (SCAN.level === 'row') {
+    if (group.length === 1) key = group[0];
+    else { SCAN.level = 'key'; SCAN.ii = 0; SCAN.loops = 0; scanShow(); restartScanTimer(); return; }
+  } else {
+    key = group[SCAN.ii];
+  }
+  if (!key) return;
+  if ((parseFloat(key.dataset.hold) || 1) > 1 && SCAN.confirm !== key) {  // clears or speaks at once: confirm
+    SCAN.confirm = key; scanShow(); restartScanTimer(2); toast('Press again to confirm', 1500); return;
+  }
+  SCAN.confirm = null;
+  activate(key, 'scan');
+  scanReset();
+  restartScanTimer();
+}
+
+function restartScanTimer(firstStepTimes = 1) {
+  clearInterval(SCAN.timer);
+  clearTimeout(SCAN.delay);
+  if (S.mode !== 'scan') return;
+  SCAN.delay = setTimeout(() => { scanTick(); SCAN.timer = setInterval(scanTick, S.dwell); }, S.dwell * firstStepTimes);
+}
+
+// ---------- settings ----------
+
+function applySettings() {
+  document.documentElement.style.setProperty('--kscale', SET.keyScale);
+  const sp = keyFor('data-action="decode"');
+  if (sp) { if (SET.speak2) sp.dataset.hold = '2'; else delete sp.dataset.hold; }
+  for (const [id, key, fmt] of [['setKey', 'keyScale', (v) => `${Math.round(v * 100)}%`], ['setSettle', 'settle', (v) => `${v} ms`],
+                                ['setGrace', 'grace', (v) => `${v} ms`], ['setDebounce', 'debounce', (v) => `${v} ms`]]) {
+    $(id).value = SET[key];
+    $(id + 'Out').textContent = fmt(SET[key]);
+  }
+  $('setSpeak2').checked = SET.speak2;
+  try { localStorage.setItem('eyemeanit-settings', JSON.stringify(SET)); } catch (e) { /* not saved */ }
 }
 
 // ---------- wiring ----------
@@ -539,11 +644,13 @@ function init() {
   document.addEventListener('mousemove', (e) => { S.mouse = { x: e.clientX, y: e.clientY }; });
   document.addEventListener('mouseleave', () => { S.mouse = null; });
   document.addEventListener('click', (e) => {
+    if (S.mode === 'scan' && !e.target.closest('.bar, .personal, .calib')) { scanPress(); return; }  // a click = the switch
     const el = e.target.closest('[data-dwell]');
     if (el && !S.calibrating) activate(el, 'click');
   });
   document.addEventListener('keydown', (e) => {
-    if (e.target.matches('input, select') || S.calibrating) return;
+    if (e.target.matches('input, select, textarea') || S.calibrating) return;
+    if (S.mode === 'scan' && (e.key === ' ' || e.key === 'Enter')) { scanPress(); e.preventDefault(); return; }
     if (!$('results').hidden) {
       if (e.key === 'Escape') { showKeyboard(); e.preventDefault(); }
       return;
@@ -557,12 +664,19 @@ function init() {
   });
 
   $('mode').addEventListener('change', (e) => setMode(e.target.value));
-  $('dwell').addEventListener('input', (e) => { S.dwell = +e.target.value; $('dwellOut').textContent = `${S.dwell} ms`; });
+  $('dwell').addEventListener('input', (e) => { S.dwell = +e.target.value; $('dwellOut').textContent = `${S.dwell} ms`; restartScanTimer(); });
   $('lang').addEventListener('change', (e) => { S.lang = e.target.value; buildQuick(); });
   $('calibrateBtn').addEventListener('click', async () => {
     if (S.mode !== 'gaze') await setMode('gaze'); else calibrate();
   });
   $('calibCancel').addEventListener('click', endCalibration);
+  $('settingsBtn').addEventListener('click', () => { applySettings(); $('settings').hidden = false; });
+  $('settingsClose').addEventListener('click', () => { $('settings').hidden = true; });
+  for (const [id, key] of [['setKey', 'keyScale'], ['setSettle', 'settle'], ['setGrace', 'grace'], ['setDebounce', 'debounce']]) {
+    $(id).addEventListener('input', (e) => { SET[key] = +e.target.value; applySettings(); });
+  }
+  $('setSpeak2').addEventListener('change', (e) => { SET.speak2 = e.target.checked; applySettings(); });
+  applySettings();
   $('personalBtn').addEventListener('click', openPersonal);
   $('personalSave').addEventListener('click', savePersonal);
   $('personalCancel').addEventListener('click', () => { $('personal').hidden = true; });

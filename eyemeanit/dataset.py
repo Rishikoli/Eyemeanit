@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .abbreviate import abbreviate, normalize
 from .ambiguity import geometric_class, is_safety_ambiguous, validate_pair
-from .keyboard import add_noise_nonempty, add_unseen_slip, reachable, slip_distance, within_one_slip
+from .keyboard import add_noise_nonempty, add_scan_noise, add_unseen_slip, reachable, slip_distance, within_one_slip
 from .seeds import expand, test_only_words
 from .twins import is_robust, is_sensible, twins, is_phrasal_flip
 
@@ -415,9 +415,12 @@ def build_supervised(split: str, phrases: list[Phrase], forbidden: set[str], n_r
 
 
 def build_train_flips(split: str, items: list[dict], forbidden: set[str], seed: str,
-                      bank: list[Phrase]) -> list[dict]:
+                      bank: list[Phrase], noisy: int = 0) -> list[dict]:
     """v2 training context-flip rows (data/seeds/train_flip_seed.json): for each pair, each side's caregiver
-    line with each typed form that fits both sides. Labelled ambiguous, meant phrase first."""
+    line with each typed form that fits both sides. Labelled ambiguous, meant phrase first.
+
+    noisy > 0 (v4): also up to `noisy` slipped forms per side, drawn from the same noise channel and kept
+    only if they still fit both readings, so the context still has to decide which comes first."""
     b = Builder(bank, forbidden, seed)
     rows = []
     for it in items:
@@ -425,7 +428,14 @@ def build_train_flips(split: str, items: list[dict], forbidden: set[str], seed: 
             if normalize(it[side]) in forbidden or normalize(it[other]) in forbidden:
                 raise ValueError(f"{it['id']}: training flip phrase is in a test or dev set")
             ph = Phrase(it[side], it["lang"], it["domain"], tuple(it[f"ctx_{side}"]), f"trainflip_{it['id']}")
-            for typed in it["typed_options"]:
+            forms = list(it["typed_options"])
+            for _ in range(noisy):
+                for _try in range(60):
+                    t = add_noise_nonempty(abbreviate(it[side]), 0.15, b.rng)
+                    if t not in forms and is_safety_ambiguous(t, it[side], it[other]):
+                        forms.append(t)
+                        break
+            for typed in forms:
                 r = b.row(split, "context_flip", ph, typed, None, partner=it[other], with_answer=True)
                 r["flip_id"] = it["id"]
                 if r["safety_ambiguous"] and b.accept(r):
@@ -434,7 +444,7 @@ def build_train_flips(split: str, items: list[dict], forbidden: set[str], seed: 
 
 
 def build_test(split: str, phrases: list[Phrase], pairs: list[Pair], p: float, seed: str, bank: list[Phrase],
-               per_template: int = 3, unseen_slips: bool = False) -> list[dict]:
+               per_template: int = 3, unseen_slips: bool = False, scan_slips: bool = False) -> list[dict]:
     """A test split at one noise level. No answers (the model is graded, not trained)."""
     b = Builder(bank, set(), seed)
     rng = b.rng
@@ -442,7 +452,7 @@ def build_test(split: str, phrases: list[Phrase], pairs: list[Pair], p: float, s
     by_tpl: dict[str, list[Phrase]] = {}
     for ph in phrases:
         by_tpl.setdefault(ph.template_id, []).append(ph)
-    if not unseen_slips:  # pairs first: their labels are declared, general rows must agree with them
+    if not (unseen_slips or scan_slips):  # pairs first: their labels are declared, general rows must agree with them
         for pair in pairs:
             for side in ("a", "b"):
                 r = b.positive(split, pair, side, p, False)
@@ -454,6 +464,13 @@ def build_test(split: str, phrases: list[Phrase], pairs: list[Pair], p: float, s
     for tpl in sorted(by_tpl, key=str):
         options = by_tpl[tpl]
         for ph in rng.sample(options, min(per_template, len(options))):
+            if scan_slips:
+                # Switch-scanning slips (keyboard.add_scan_noise); the flag is computed from the letters as usual.
+                typed = add_scan_noise(abbreviate(ph.target), p, rng)
+                r = b.row(split, "scan_slip", ph, typed, p, partner=label(ph.target, typed, ph.lang))
+                if b.accept(r):
+                    rows.append(r)
+                continue
             if unseen_slips:
                 typed = add_unseen_slip(abbreviate(ph.target), rng)
                 if typed is None:
