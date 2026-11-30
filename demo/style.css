@@ -1,24 +1,40 @@
+/* EyeMeanIt demo. Same design system as the README: blue = EyeMeanIt, red = danger (a meaning flip),
+   keycaps as the motif. Built for eye gaze and switches: big targets, no scrolling, calm screens. */
 :root {
-  --bg: #f6f5f1;
+  --bg: #f6f8fa;
   --panel: #ffffff;
-  --ink: #1d1d1b;
-  --muted: #6b6a64;
-  --line: #d8d6cf;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d0d7de;
   --key: #ffffff;
-  --key-ink: #1d1d1b;
-  --fill: #2f6fdb;
-  --fill-soft: rgba(47, 111, 219, 0.22);
-  --action: #e9e7e0;
-  --go: #1f8a4c;
-  --warn: #b8560f;
-  --warn-soft: #fbead9;
-  --dot: rgba(220, 40, 40, 0.75);
+  --key-edge: #c4ccd5;
+  --key-lip: #aeb8c2;
+  --action: #eef1f4;
+  --ours: #0072b2;
+  --ours-ink: #ffffff;
+  --fill: #0072b2;
+  --fill-soft: rgba(0, 114, 178, 0.18);
+  --danger: #b3261e;
+  --danger-soft: #fdf1f0;
+  --danger-edge: #e8b4af;
+  --warn: #b3261e;
+  --warn-soft: #fff4d6;
+  --warn-edge: #e0b252;
+  --go: #0072b2;
+  --dot: rgba(179, 38, 30, 0.75);
+  --shadow: 0 1px 2px rgba(31, 35, 40, 0.06), 0 8px 24px rgba(31, 35, 40, 0.08);
+  --radius: 14px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #151513; --panel: #1f1f1c; --ink: #f1efe8; --muted: #a09e96; --line: #3a3934;
-    --key: #2a2a26; --key-ink: #f1efe8; --fill: #5b93f0; --fill-soft: rgba(91, 147, 240, 0.28);
-    --action: #34332e; --go: #3fb070; --warn: #f0a050; --warn-soft: #3a2a18; --dot: rgba(255, 90, 90, 0.8);
+    --bg: #0d1117; --panel: #161b22; --ink: #e6edf3; --muted: #9198a1; --line: #30363d;
+    --key: #1c2128; --key-edge: #3d444d; --key-lip: #2d333b; --action: #21262d;
+    --ours: #58a6ff; --ours-ink: #0d1117; --fill: #58a6ff; --fill-soft: rgba(88, 166, 255, 0.22);
+    --danger: #ff7b72; --danger-soft: #25171a; --danger-edge: #6e2b2b; --warn: #ff7b72;
+    --warn-soft: #2b2311; --warn-edge: #6e5413; --go: #1f6feb; --dot: rgba(255, 123, 114, 0.8);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -26,121 +42,170 @@
 html, body { margin: 0; height: 100%; }
 body {
   background: var(--bg); color: var(--ink);
-  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
-  display: flex; flex-direction: column; overflow-x: hidden;
+  font: 16px/1.4 var(--font);
+  display: flex; flex-direction: column; overflow: hidden;
 }
-button, select, input { font: inherit; color: inherit; }
-
-.bar {
-  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between;
-  padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
-}
-.brand { font-weight: 700; font-size: 20px; }
-.badge { font-weight: 500; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; margin-left: 6px; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
-.controls select, .controls button { background: var(--key); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
-.controls button { cursor: pointer; }
-.toggle { display: flex; gap: 6px; align-items: center; }
-
-main { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 16px; min-height: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 .muted { color: var(--muted); font-size: 14px; }
 
+/* ---------- header: caregiver / setup controls (small on purpose: the user looks at the keys) ---------- */
+.bar {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between;
+  padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+.brand svg { width: 46px; height: 24px; flex: none; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; background: var(--bg);
+}
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2da44e; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--muted); }
+.controls label { display: inline-flex; align-items: center; gap: 6px; }
+.controls select, .controls button {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 10px; cursor: pointer;
+}
+.controls button:hover, .controls select:hover { border-color: var(--key-edge); background: var(--bg); }
+.controls input[type=range] { accent-color: var(--ours); width: 110px; }
+.toggle { display: inline-flex; gap: 6px; align-items: center; }
+.toggle input { accent-color: var(--ours); }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px 18px; min-height: 0; }
+
+/* ---------- caregiver line ---------- */
 .context { display: flex; flex-direction: column; gap: 8px; }
-.caregiver { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
-.caregiver input { font-size: 22px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
-/* Typed letters sit right above the keys, so the eyes never travel far to check them. */
-.typed { font-size: clamp(32px, 6vh, 56px); font-weight: 700; letter-spacing: 0.35em; min-height: 1.3em; font-family: ui-monospace, monospace; text-align: center; white-space: nowrap; }
+.caregiver { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.caregiver input {
+  font-size: clamp(18px, 2.6vh, 22px); font-weight: 500; text-transform: none; letter-spacing: 0;
+  padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink);
+}
+.caregiver input:focus { outline: 3px solid var(--fill-soft); border-color: var(--ours); }
+.collect-banner {
+  background: var(--warn-soft); border: 1px solid var(--warn-edge); border-radius: 12px; padding: 10px 14px; font-size: 18px;
+}
+
+/* ---------- typed letters, as keycaps, right above the keyboard ---------- */
+.typed { display: flex; align-items: center; justify-content: center; gap: 0.22em; min-height: clamp(50px, 8.5vh, 72px); font-size: clamp(26px, 5vh, 42px); white-space: nowrap; }
+.kc {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.55em; padding: 0 0.2em;
+  font: 700 1em var(--mono); background: var(--key); color: var(--ink);
+  border: 2px solid var(--key-edge); border-bottom-width: 5px; border-radius: 10px;
+}
+#typed { display: inline-flex; gap: 0.22em; }
+#typed:empty::before { content: "look at a letter to type"; font: 500 0.6em var(--font); color: var(--muted); }
+.cursor { display: inline-block; width: 3px; height: 1.2em; background: var(--ours); border-radius: 2px; animation: blink 1s steps(1) infinite; margin-left: 0.15em; }
 #typed:empty + .cursor { display: none; }
-#typed:empty::before { content: "look at a letter to type"; letter-spacing: 0; font-size: 0.45em; font-weight: 500; color: var(--muted); font-family: system-ui, sans-serif; }
-.cursor { display: inline-block; width: 0.08em; height: 0.9em; background: var(--ink); vertical-align: -0.1em; animation: blink 1s steps(1) infinite; margin-left: -0.2em; }
 @keyframes blink { 50% { opacity: 0; } }
 
-.collect-banner { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 8px; padding: 8px 12px; font-size: 18px; }
-
-/* Keys are large on purpose: webcam gaze error is often 100-200 px. */
-.kb { --k: calc(min(9vw, 11.5vh) * var(--kscale, 1)); display: flex; flex-direction: column; gap: calc(var(--k) * 0.08); align-items: flex-start; align-self: center; }
+/* ---------- keyboard (keys are large on purpose: webcam gaze error is often 100-200 px) ---------- */
+.board { display: flex; gap: calc(min(9vw, 11.5vh) * 0.3); align-items: flex-start; justify-content: center; }
+.board-main { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.kb { --k: calc(min(9vw, 11.5vh) * var(--kscale, 1)); display: flex; flex-direction: column; gap: calc(var(--k) * 0.09); align-items: flex-start; align-self: center; }
 .row { display: flex; gap: calc(var(--k) * 0.08); }
+.board-main .kb .row:last-child { width: 100%; }
+.row .spacer { flex: 1; min-width: calc(var(--k) * 0.5); }
 .key {
-  position: relative; overflow: hidden; width: var(--k); height: var(--k);
-  border: 1px solid var(--line); border-radius: 10px; background: var(--key); color: var(--key-ink);
-  font-size: calc(var(--k) * 0.42); font-weight: 600; cursor: pointer; --p: 0;
-  display: flex; align-items: center; justify-content: center; user-select: none; padding: 0 8px;
+  position: relative; overflow: hidden; width: var(--k); height: var(--k); --p: 0;
+  display: flex; align-items: center; justify-content: center; padding: 0 10px;
+  background: var(--key); color: var(--ink); cursor: pointer; user-select: none;
+  border: 1.5px solid var(--key-edge); border-bottom: 6px solid var(--key-lip); border-radius: var(--radius);
+  font-size: calc(var(--k) * 0.4); font-weight: 650;
+  transition: border-color 0.12s, transform 0.06s;
 }
+.key:hover { border-color: var(--ours); border-bottom-color: var(--key-lip); }
 .key > span { position: relative; z-index: 1; }
 .key::before {               /* dwell progress fills from the bottom */
   content: ""; position: absolute; inset: 0; background: var(--fill-soft);
   transform: scaleY(var(--p)); transform-origin: bottom;
 }
-.key.hit { background: var(--fill); color: #fff; transition: background 0s; }
-.key.action { background: var(--action); font-size: calc(var(--k) * 0.28); }
+.key.hit { background: var(--ours); color: var(--ours-ink); border-color: var(--ours); transform: translateY(2px); transition: background 0s; }
+.key.action { background: var(--action); font-size: calc(var(--k) * 0.27); font-weight: 600; }
 .key.wide { width: calc(var(--k) * 2.16); }
-.key.go { background: var(--go); color: #fff; border-color: var(--go); }
-.key.wider { width: calc(var(--k) * 3.24); font-size: calc(var(--k) * 0.36); }
-.key.danger { color: var(--warn); }
-.row .spacer { flex: 1; min-width: calc(var(--k) * 0.5); }
+.key.wider { width: calc(var(--k) * 3.24); font-size: calc(var(--k) * 0.34); }
+.key.go { background: var(--go); color: #fff; border-color: var(--go); border-bottom-color: rgba(0, 0, 0, 0.28); font-weight: 750; }
+.key.go::before { background: rgba(255, 255, 255, 0.22); }
+.key.danger { color: var(--danger); }
 
-/* Keyboard on the left, quick replies in a column on the right. */
-.board { display: flex; gap: calc(min(9.3vw, 13vh) * 0.3); align-items: flex-start; justify-content: center; }
-.board-main { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-.board-main .kb .row:last-child { width: 100%; }
-.quick { --q: min(13vw, 13.2vh); display: flex; flex-direction: column; gap: calc(var(--q) * 0.12); padding-top: calc(clamp(32px, 6vh, 56px) * 1.3 + 10px); }
-.quick .key { width: calc(var(--q) * 1.35); height: var(--q); font-size: calc(var(--q) * 0.26); font-weight: 700; border-width: 2px; }
-.quick .key.help { border-color: var(--warn); color: var(--warn); }
+/* quick replies: whole words, spoken at once (Yes and No at opposite ends) */
+.quick { --q: min(13vw, 13.2vh); display: flex; flex-direction: column; gap: calc(var(--q) * 0.12); padding-top: calc(clamp(50px, 8.5vh, 72px) + 8px); }
+.quick .key { width: calc(var(--q) * 1.35); height: var(--q); font-size: calc(var(--q) * 0.25); font-weight: 750; }
+.quick .key.help { color: var(--danger); border-color: var(--danger-edge); border-bottom-color: var(--danger); background: var(--danger-soft); }
 
+/* ---------- results ---------- */
 .results { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
-.ask { font-size: clamp(26px, 4.5vh, 40px); font-weight: 700; color: var(--warn); }
-.cands { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.cands .key { width: auto; height: clamp(90px, 20vh, 180px); font-size: clamp(22px, 3.6vh, 34px); line-height: 1.2; text-align: center; }
-/* The two opposite meanings: big, and far apart, because a slip between them is the danger itself.
-   Any other suggestion goes on a lower row, never next to them. */
-.cands.choice { grid-template-columns: 1fr 1fr; column-gap: max(64px, 12vw); row-gap: 16px; }
-.cands.choice .key { height: clamp(120px, 31vh, 280px); border: 3px solid var(--warn); font-size: clamp(26px, 4.8vh, 44px); }
-.cands .key.minor, .cands.choice .key.minor { height: clamp(60px, 10vh, 90px); font-size: 20px; opacity: 0.85; border-width: 1px; border-color: var(--line); }
+.ask {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; border-radius: 12px;
+  background: var(--danger-soft); border: 1px solid var(--danger-edge); border-left: 8px solid var(--danger);
+}
+.ask-kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--danger); }
+.ask-q { font-size: clamp(22px, 3.8vh, 34px); font-weight: 750; color: var(--ink); }
+.ask.plain { background: var(--panel); border-color: var(--line); border-left-color: var(--ours); }
+.ask.plain .ask-kicker { color: var(--ours); }
+.cands { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.cands .key { width: auto; height: clamp(80px, 17vh, 170px); font-size: clamp(22px, 3.6vh, 34px); line-height: 1.2; text-align: center; box-shadow: var(--shadow); }
+/* The two opposite meanings: big, identical, and far apart, because a slip between them is the danger itself. */
+.cands.choice { grid-template-columns: 1fr 1fr; column-gap: max(64px, 12vw); row-gap: 14px; }
+.cands.choice .key { height: clamp(120px, 31vh, 280px); border: 3px solid var(--ink); border-bottom-width: 8px; font-size: clamp(26px, 4.8vh, 44px); font-weight: 750; }
+.cands .key.minor, .cands.choice .key.minor {
+  height: clamp(56px, 9.5vh, 86px); font-size: clamp(17px, 2.4vh, 21px); font-weight: 600; box-shadow: none;
+  border: 1.5px solid var(--key-edge); border-bottom-width: 5px; opacity: 0.9;
+}
 .result-actions { display: flex; gap: 12px; }
-.result-actions .key { --k: clamp(70px, 11vh, 110px); width: auto; padding: 0 32px; font-size: clamp(18px, 2.6vh, 24px); }
-.meta { font-family: ui-monospace, monospace; }
+.result-actions .key { --k: clamp(64px, 10vh, 100px); width: auto; padding: 0 30px; font-size: clamp(17px, 2.5vh, 22px); }
+.meta { font-family: var(--mono); font-size: 12px; }
 
-.history ol { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.history .key.again { width: auto; height: clamp(48px, 7vh, 64px); font-size: clamp(16px, 2.4vh, 20px); padding: 0 16px; }
+/* waiting: the typed letters big, a calm progress bar, nothing to look at by mistake */
+.waiting { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 7vh 0; }
+.wait-typed { display: flex; gap: 0.25em; font-size: clamp(34px, 7vh, 64px); }
+.wait-text { font-size: clamp(20px, 3.2vh, 28px); color: var(--muted); font-weight: 550; }
+.wait-bar { width: min(560px, 80vw); height: 12px; border-radius: 6px; background: var(--action); overflow: hidden; border: 1px solid var(--line); }
+.wait-bar > span { display: block; height: 100%; width: 0; background: var(--ours); border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .wait-bar > span { transition: none !important; width: 60% !important; } .cursor { animation: none; } }
 
+/* ---------- spoken history: look at one to say it again ---------- */
+.history { display: flex; align-items: center; gap: 12px; }
+.history > .muted { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.history ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.history .key.again { width: auto; height: clamp(44px, 6.5vh, 58px); font-size: clamp(15px, 2.2vh, 19px); font-weight: 600; padding: 0 16px; border-bottom-width: 4px; }
+body.results-mode .history { display: none; }
+.history:has(#history:empty) { visibility: hidden; }  /* nothing spoken yet: no empty label */
+
+/* ---------- switch scanning ---------- */
+.key.scan-row { outline: 6px solid var(--fill); outline-offset: 3px; }
+.key.scan-key { background: var(--ours); color: var(--ours-ink); outline: 6px solid var(--fill); outline-offset: 3px; }
+.key.scan-confirm { outline: 6px dashed var(--danger); outline-offset: 3px; }
+
+/* ---------- calibration ---------- */
 .calib { position: fixed; inset: 0; background: var(--bg); z-index: 50; }
-/* WebGazer's camera box: move it between the calibration dots, above the overlay. */
-#webgazerVideoContainer { position: fixed !important; top: 16vh !important; left: 50% !important; transform: translateX(-50%); z-index: 55 !important; }
+#webgazerVideoContainer { position: fixed !important; top: 16vh !important; left: 50% !important; transform: translateX(-50%); z-index: 55 !important; border-radius: 12px; overflow: hidden; }
 .calib-help { position: absolute; top: 60%; left: 50%; transform: translateX(-50%); text-align: center; max-width: min(560px, calc(100vw - 32px)); }
-.calib-help button { background: var(--key); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.calib-help button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
 .cdot {
   position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
-  background: var(--warn); border: 3px solid var(--panel); cursor: pointer; opacity: calc(0.35 + var(--n, 0) * 0.13);
+  background: var(--danger); border: 3px solid var(--panel); cursor: pointer; opacity: calc(0.35 + var(--n, 0) * 0.13);
 }
-.cdot.done { background: var(--go); pointer-events: none; }
-.cdot.target { background: var(--fill); width: 28px; height: 28px; margin: -14px 0 0 -14px; animation: pulse 1s infinite; }
+.cdot.done { background: #2da44e; pointer-events: none; }
+.cdot.target { background: var(--ours); width: 28px; height: 28px; margin: -14px 0 0 -14px; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { transform: scale(1.4); } }
-
 .gaze-dot { position: fixed; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--dot); pointer-events: none; z-index: 40; }
-.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; z-index: 60; max-width: calc(100vw - 32px); }
-[hidden] { display: none !important; }
 
-/* My phrases panel */
-.personal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 50; }
-.personal[hidden] { display: none; }
-.personal-box { background: var(--bg, #fff); color: inherit; max-width: 560px; width: calc(100% - 32px); padding: 20px; border-radius: 12px; }
-.personal-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; padding: 8px; }
-.personal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-
-/* Results must fit one screen: a gaze user can't scroll. */
-body.results-mode .history { display: none; }
-.cands .key { height: clamp(80px, 17vh, 170px); }
-.waiting { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 6vh 0; }
-.wait-typed { font: 700 clamp(40px, 9vh, 80px) ui-monospace, monospace; letter-spacing: 0.35em; }
-.wait-text { font-size: clamp(22px, 3.6vh, 32px); color: var(--muted); }
-.wait-bar { width: min(560px, 80vw); height: 14px; border-radius: 7px; background: var(--action); overflow: hidden; }
-.wait-bar > span { display: block; height: 100%; width: 0; background: var(--fill); border-radius: 7px; }
-@media (prefers-reduced-motion: reduce) { .wait-bar > span { transition: none !important; width: 60% !important; } }
-
-/* Switch scanning: the highlighted row has a thick outline; the highlighted key is filled. */
-.key.scan-row { outline: 6px solid var(--fill); outline-offset: 2px; }
-.key.scan-key { background: var(--fill); color: #fff; outline: 6px solid var(--fill); outline-offset: 2px; }
-.key.scan-confirm { outline: 6px dashed var(--warn); outline-offset: 2px; }
-.settings-box label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 16px; }
+/* ---------- toast and panels ---------- */
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 32px);
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-weight: 600; box-shadow: var(--shadow);
+}
+.personal { position: fixed; inset: 0; background: rgba(13, 17, 23, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.personal-box {
+  background: var(--panel); color: var(--ink); max-width: 560px; width: calc(100% - 32px); padding: 22px 24px;
+  border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.personal-box h2 { margin: 0 0 6px; font-size: 20px; }
+.personal-box textarea { width: 100%; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.personal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.personal-actions button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 16px; cursor: pointer; font-weight: 600; }
+.personal-actions button:first-child { background: var(--ours); color: var(--ours-ink); border-color: var(--ours); }
+.settings-box label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 15px; }
 .settings-box label.toggle { flex-direction: row; align-items: center; gap: 8px; }
-.settings-box input[type=range] { width: 100%; }
+.settings-box input[type=range] { width: 100%; accent-color: var(--ours); }

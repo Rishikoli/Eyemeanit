@@ -94,8 +94,13 @@ function arm() {
   if (S.mode === 'scan') { scanReset(); restartScanTimer(); }  // a new screen starts scanning from the top
 }
 
+// Typed letters drawn as keycaps (the same motif as the README).
+function keycaps(el, letters) {
+  el.replaceChildren(...letters.split('').map((ch) => { const k = document.createElement('span'); k.className = 'kc'; k.textContent = ch; return k; }));
+}
+
 function renderTyped() {
-  $('typed').textContent = S.typed.split('').join(' ');
+  keycaps($('typed'), S.typed);
 }
 
 function resetTyping() {
@@ -153,7 +158,7 @@ async function decode() {
   $('meta').textContent = '';
   $('resultActions').hidden = true;
   $('waiting').hidden = false;
-  $('waitTyped').textContent = S.typed.split('').join(' ');
+  keycaps($('waitTyped'), S.typed);
   showResults();  // visible first: browsers don't animate an element that is still hidden
   const fill = $('waitFill');  // the bar runs for about as long as the last answer took
   fill.style.transition = 'none';
@@ -190,19 +195,26 @@ function renderResults(j) {
   const ask = $('ask');
   box.innerHTML = '';
   box.className = 'cands';
-  if (!p || !p.candidates.length) {
+  // The banner says what kind of screen this is: a red "check" when a slip could flip the meaning,
+  // a calm blue one otherwise.
+  const banner = (danger, kicker, question) => {
+    const k = document.createElement('span'); k.className = 'ask-kicker'; k.textContent = kicker;
+    const q = document.createElement('span'); q.className = 'ask-q'; q.textContent = question;
+    ask.replaceChildren(k, q);
+    ask.classList.toggle('plain', !danger);
     ask.hidden = false;
-    ask.textContent = "Couldn't read that. Please retype.";
+  };
+  if (!p || !p.candidates.length) {
+    banner(false, "Couldn't read that", 'Please retype.');
   } else if (p.safety_ambiguous && p.candidates.length >= 2) {
     // A slip could flip the meaning: ask, with one big button per option.
     const [a, b] = p.candidates;
-    ask.hidden = false;
-    ask.textContent = (p.ask || `${a}, or ${b}?`) + '  Look at the one you mean.';
+    banner(true, 'One slip could flip this · look at the one you mean', p.ask || `${a}, or ${b}?`);
     box.classList.add('choice');
     box.append(makeKey(star(a), { action: 'say', text: a }), makeKey(star(b), { action: 'say', text: b }));
     for (const c of p.candidates.slice(2)) box.append(makeKey(star(c), { action: 'say', text: c }, 'minor'));
   } else {
-    ask.hidden = true;
+    banner(false, 'Suggestions', 'Look at the one you mean.');
     for (const c of p.candidates) box.append(makeKey(star(c), { action: 'say', text: c }));
   }
   $('meta').textContent = `typed "${S.typed.split('').join(' ')}" · ${j.backend} · ${j.ms} ms`;

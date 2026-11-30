@@ -56,6 +56,9 @@ def main() -> None:
         p.add_argument("--no-rephrase", action="store_true"); p.add_argument("--yes", action="store_true")
         p.add_argument("--flip", action="store_true", help="v3 context-flip pair format (FLIP_BLUEPRINT, no length cap)")
         p.add_argument("--download", help="after expand: save the adapted rows to this JSONL")
+    p = sub.add_parser("augment", help="retrieve matching rows (quote unless --domain-rows and --yes)")
+    p.add_argument("dataset_id"); p.add_argument("--domain-rows", type=int); p.add_argument("--yes", action="store_true")
+    p.add_argument("--download", help="wait, then save the new dataset to this JSONL")
     p = sub.add_parser("hyperparams"); p.add_argument("dataset_id"); p.add_argument("--model", default=DEFAULT_MODEL)
     p = sub.add_parser("eval"); p.add_argument("dataset_id"); p.add_argument("--name", default="plausibility")
     p.add_argument("--rubric", default=PLAUSIBILITY_RUBRIC)
@@ -90,6 +93,21 @@ def main() -> None:
                 show(ad.expand(a.dataset_id, a.similar_rows, rephrase=not a.no_rephrase, yes=a.yes, **style))
                 if a.download:
                     print(ad.download(a.dataset_id, a.download))
+        elif a.cmd == "augment":
+            if not a.domain_rows:
+                print(ad.sdk.datasets.augment(a.dataset_id, domain_rows=500, estimate=True).model_dump())
+            else:
+                est = ad.sdk.datasets.augment(a.dataset_id, domain_rows=a.domain_rows, estimate=True).estimated_credits_consumed
+                if est > ad.max_credits and not a.yes:
+                    raise CreditGuard(f"this augment costs ~{est:g} credits (limit {ad.max_credits:g}); pass --yes")
+                r = ad.sdk.datasets.augment(a.dataset_id, domain_rows=a.domain_rows,
+                                            idempotency_key=f"augment-{a.dataset_id}-{a.domain_rows}").model_dump()
+                nid = r.get("dataset_id")
+                ad._log("augment", dataset_id=a.dataset_id, new_dataset_id=nid, domain_rows=a.domain_rows, credits=est)
+                print("new dataset:", nid)
+                if a.download and nid:
+                    ad.wait_dataset(nid)
+                    print(ad.download(nid, a.download))
         elif a.cmd == "hyperparams": show(ad.recommend_hyperparams(a.dataset_id, a.model))
         elif a.cmd == "eval": show(ad.custom_eval(a.dataset_id, a.rubric, a.name))
         elif a.cmd == "train":
