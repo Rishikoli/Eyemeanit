@@ -57,9 +57,15 @@
     </section>
 
     <section id="results" class="results" hidden aria-live="polite">
+      <!-- While the model works (about 5 s on a laptop): show what was typed and a progress bar, nothing to look at by mistake. -->
+      <div id="waiting" class="waiting" hidden>
+        <div id="waitTyped" class="wait-typed"></div>
+        <div class="wait-text">Working out what you mean…</div>
+        <div class="wait-bar"><span id="waitFill"></span></div>
+      </div>
       <div id="ask" class="ask" hidden></div>
       <div id="cands" class="cands"></div>
-      <div class="result-actions">
+      <div id="resultActions" class="result-actions">
         <button class="key action" data-dwell data-action="retype" type="button"><span>✕ None of these: retype</span></button>
       </div>
       <div id="meta" class="muted meta"></div>

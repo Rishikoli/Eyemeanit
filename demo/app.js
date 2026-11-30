@@ -129,12 +129,14 @@ function activate(el, how) {
 }
 
 function showKeyboard() {
+  document.body.classList.remove('results-mode');
   $('results').hidden = true;
   $('board').hidden = false;
   arm();
 }
 
 function showResults() {
+  document.body.classList.add('results-mode');  // the history row hides, so everything fits without scrolling
   $('board').hidden = true;
   $('results').hidden = false;
   arm();
@@ -143,11 +145,20 @@ function showResults() {
 async function decode() {
   if (!S.typed) { toast('Type some letters first'); return; }
   S.busy = true;
-  $('ask').hidden = false;
-  $('ask').textContent = 'Decoding…';
+  $('ask').hidden = true;
   $('cands').innerHTML = '';
   $('meta').textContent = '';
-  showResults();
+  $('resultActions').hidden = true;
+  $('waiting').hidden = false;
+  $('waitTyped').textContent = S.typed.split('').join(' ');
+  showResults();  // visible first: browsers don't animate an element that is still hidden
+  const fill = $('waitFill');  // the bar runs for about as long as the last answer took
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  void fill.offsetWidth;
+  fill.style.transition = `width ${S.lastMs || 6000}ms linear`;
+  fill.style.width = '95%';
+  const t0 = performance.now();
   try {
     const r = await fetch('/api/decode', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -155,8 +166,13 @@ async function decode() {
     });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
+    S.lastMs = Math.round(performance.now() - t0);
+    $('waiting').hidden = true;
+    $('resultActions').hidden = false;
     renderResults(j);
   } catch (e) {
+    $('waiting').hidden = true;
+    $('resultActions').hidden = false;
     toast('Decode failed: ' + e.message, 5000);
     showKeyboard();
   } finally {

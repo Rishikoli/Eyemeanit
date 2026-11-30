@@ -94,7 +94,7 @@ main { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 16
 /* The two opposite meanings: big, and far apart, because a slip between them is the danger itself.
    Any other suggestion goes on a lower row, never next to them. */
 .cands.choice { grid-template-columns: 1fr 1fr; column-gap: max(64px, 12vw); row-gap: 16px; }
-.cands.choice .key { height: clamp(140px, 36vh, 300px); border: 3px solid var(--warn); font-size: clamp(26px, 4.8vh, 44px); }
+.cands.choice .key { height: clamp(120px, 31vh, 280px); border: 3px solid var(--warn); font-size: clamp(26px, 4.8vh, 44px); }
 .cands .key.minor, .cands.choice .key.minor { height: clamp(60px, 10vh, 90px); font-size: 20px; opacity: 0.85; border-width: 1px; border-color: var(--line); }
 .result-actions { display: flex; gap: 12px; }
 .result-actions .key { --k: clamp(70px, 11vh, 110px); width: auto; padding: 0 32px; font-size: clamp(18px, 2.6vh, 24px); }
@@ -126,3 +126,13 @@ main { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 8px 16
 .personal-box { background: var(--bg, #fff); color: inherit; max-width: 560px; width: calc(100% - 32px); padding: 20px; border-radius: 12px; }
 .personal-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; padding: 8px; }
 .personal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
+/* Results must fit one screen: a gaze user can't scroll. */
+body.results-mode .history { display: none; }
+.cands .key { height: clamp(80px, 17vh, 170px); }
+.waiting { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 6vh 0; }
+.wait-typed { font: 700 clamp(40px, 9vh, 80px) ui-monospace, monospace; letter-spacing: 0.35em; }
+.wait-text { font-size: clamp(22px, 3.6vh, 32px); color: var(--muted); }
+.wait-bar { width: min(560px, 80vw); height: 14px; border-radius: 7px; background: var(--action); overflow: hidden; }
+.wait-bar > span { display: block; height: 100%; width: 0; background: var(--fill); border-radius: 7px; }
+@media (prefers-reduced-motion: reduce) { .wait-bar > span { transition: none !important; width: 60% !important; } }
