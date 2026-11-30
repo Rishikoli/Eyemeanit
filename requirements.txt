@@ -1,0 +1,5 @@
+# Local tooling (the Kaggle GPU kernels install their own packages)
+adaption==0.20.0
+kaggle
+six
+matplotlib

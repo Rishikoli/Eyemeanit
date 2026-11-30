@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-labelledby="title desc">
+<title id="title">EyeMeanIt playbook: what went wrong, and the fix</title>
+<desc id="desc">EyeMeanIt playbook: what went wrong, and the fix</desc>
+<rect x="10" y="10" width="1180" height="690" fill="#111111"/><rect x="2" y="2" width="1180" height="690" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<text x="60" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#3d444d" text-anchor="start" letter-spacing="3">WHAT WENT WRONG, AND THE FIX</text>
+<rect x="69" y="111" width="521" height="236" rx="6" fill="#111111"/>
+<rect x="60" y="102" width="521" height="236" rx="6" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<rect x="62" y="104" width="12" height="232" fill="#0072B2"/>
+<rect x="518" y="128" width="44" height="44" rx="9" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="519.5" y="166" width="41" height="4" rx="2" fill="#111111" fill-opacity="0.6"/><text x="540.0" y="157" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">1</text>
+<text x="92" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#111111" text-anchor="start">Padding taught guessing</text>
+<text x="92" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">v1 filled every answer to 3 phrases,</text>
+<text x="92" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">even ones that didn't fit the letters.</text>
+<text x="92" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0072B2"><tspan font-size="58" font-weight="800">82% → 100%</tspan><tspan font-size="22" font-weight="600" fill="#3d444d"> fit</tspan></text>
+<rect x="619" y="111" width="521" height="236" rx="6" fill="#111111"/>
+<rect x="610" y="102" width="521" height="236" rx="6" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<rect x="612" y="104" width="12" height="232" fill="#0072B2"/>
+<rect x="1068" y="128" width="44" height="44" rx="9" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="1069.5" y="166" width="41" height="4" rx="2" fill="#111111" fill-opacity="0.6"/><text x="1090.0" y="157" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">2</text>
+<text x="642" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#111111" text-anchor="start">Random order hid context</text>
+<text x="642" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">v1 put the meant phrase first on only</text>
+<text x="642" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">half the risky rows. v2: every time.</text>
+<text x="642" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0072B2"><tspan font-size="58" font-weight="800">50% → 100%</tspan><tspan font-size="22" font-weight="600" fill="#3d444d"> first</tspan></text>
+<rect x="69" y="378" width="521" height="236" rx="6" fill="#111111"/>
+<rect x="60" y="369" width="521" height="236" rx="6" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<rect x="62" y="371" width="12" height="232" fill="#0072B2"/>
+<rect x="518" y="395" width="44" height="44" rx="9" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="519.5" y="433" width="41" height="4" rx="2" fill="#111111" fill-opacity="0.6"/><text x="540.0" y="424" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">3</text>
+<text x="92" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#111111" text-anchor="start">Check the flag in code</text>
+<text x="92" y="469" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">Unchecked, v2 asks on 73% of safe rows;</text>
+<text x="92" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">a letter check fixes it, same protection.</text>
+<text x="92" y="581" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0072B2"><tspan font-size="58" font-weight="800">73% → 13%</tspan><tspan font-size="22" font-weight="600" fill="#3d444d"> needless asks</tspan></text>
+<rect x="619" y="378" width="521" height="236" rx="6" fill="#111111"/>
+<rect x="610" y="369" width="521" height="236" rx="6" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+<rect x="612" y="371" width="12" height="232" fill="#0072B2"/>
+<rect x="1068" y="395" width="44" height="44" rx="9" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="1069.5" y="433" width="41" height="4" rx="2" fill="#111111" fill-opacity="0.6"/><text x="1090.0" y="424" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">4</text>
+<text x="642" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#111111" text-anchor="start">Read your upload back</text>
+<text x="642" y="469" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">Raw uploads rename the columns; the</text>
+<text x="642" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#3d444d" text-anchor="start">first training call failed until we did.</text>
+<text x="642" y="581" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0072B2"><tspan font-size="58" font-weight="800">0</tspan><tspan font-size="22" font-weight="600" fill="#3d444d"> credits lost</tspan></text>
+<text x="60" y="652" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#3d444d" text-anchor="start">Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row</text>
+<text x="60" y="678" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#3d444d" text-anchor="start">development set, without and with the letter check.</text>
+</svg>

@@ -1,0 +1,100 @@
+{"phrase": "my back hurts a lot", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "please move my left leg", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "turn me on my side", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "raise the pillow a little", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "my neck is very stiff", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "lower the head of the bed", "lang": "en", "n_twins": 3, "closest": "same-initials", "closest_structural": "one-slip", "closest_layout": "same-initials"}
+{"phrase": "pair mein bahut dard hai", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "mujhe karwat dila do", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "soup and some bread please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "it is too hot", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "just a small snack", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "orange juice with a straw", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "i am full thank you", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "yes very small pieces", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "thoda namak kam hai", "lang": "hinglish", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "haan kam cheeni wali", "lang": "hinglish", "n_twins": 2, "closest": "one-slip", "closest_structural": "safe", "closest_layout": "one-slip"}
+{"phrase": "time for my evening tablets", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "she changed my patch", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "it makes me feel dizzy", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "ask about my sleeping pills", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "yes the blue inhaler too", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "subah wali dawai reh gayi", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "i need the toilet now", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "please make the water warm", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "book a haircut next week", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "after breakfast please", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "please change my shirt", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "aaj sirf haath munh dho do", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "call my daughter tonight", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "the cricket match please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "tell him to bring photos", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "tired but it was nice", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "read the newspaper sports page", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "send him my love", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "play some old songs", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "take me to the garden", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "one-slip"}
+{"phrase": "beta ko video call karo", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "purani hindi film lagao", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "i cannot breathe properly", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "chest pain call the doctor", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "i feel very sick", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "i fell out of bed", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "saans lene mein dikkat hai", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "ambulance bulao jaldi", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "it is too cold here", "lang": "en", "n_twins": 3, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "just a little bit", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "dim the lights please", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "my glasses and the remote", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "the battery is almost empty", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "wake me before lunch", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "i want to rest now", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "wait ten minutes first", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "one more blanket please", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "safe", "closest_layout": "one-slip"}
+{"phrase": "put my feet up", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "badly my legs were cramping", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "stay with me a while", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "not today i am tired", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "help me stand up slowly", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "thank you for everything", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "fan on low speed", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "give me five more minutes", "lang": "en", "n_twins": 4, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "one-slip"}
+{"phrase": "my right ear itches", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "haan light band kar do", "lang": "hinglish", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "one-slip"}
+{"phrase": "shaam ko park chalte hain", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "mera chashma kahan hai", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "nahane ke liye garam paani", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "safe", "closest_layout": "one-slip"}
+{"phrase": "i miss him very much", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "email my sister about sunday", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "remind me in the morning", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "milk eggs and bananas", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "yes please", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "later please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "bas ho gaya", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "thoda sa", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "leave me here", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "not right now", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "shared-slip"}
+{"phrase": "charge it please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "call my son", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "it is working", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "a bit better", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "only a sip", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "wait a minute", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "thodi der baad", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "abhi nahi", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "safe", "closest_layout": "one-slip"}
+{"phrase": "after lunch please", "lang": "en", "n_twins": 1, "closest": "shared-slip", "closest_structural": "safe", "closest_layout": "shared-slip"}
+{"phrase": "in ten minutes", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "dim it slightly", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "leave it as it is", "lang": "en", "n_twins": 2, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "khana ke baad", "lang": "hinglish", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "pehle paani do", "lang": "hinglish", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "it is fine", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "a bit faster", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "leave them there", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "bend my knees", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "change the channel", "lang": "en", "n_twins": 1, "closest": "one-slip", "closest_structural": "one-slip", "closest_layout": "safe"}
+{"phrase": "volume up a bit", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "crush it please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "with yogurt please", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "all good thanks", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}
+{"phrase": "see you tomorrow", "lang": "en", "n_twins": 0, "closest": "safe", "closest_structural": "safe", "closest_layout": "safe"}

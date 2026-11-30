@@ -1,0 +1,264 @@
+{
+  "n_phrases": 100,
+  "phrases_with_any_twin": 60,
+  "closest_twin": {
+    "same-initials": 1,
+    "one-slip": 50,
+    "shared-slip": 9,
+    "safe": 40
+  },
+  "headline_share": 0.51,
+  "headline_share_structural": 0.47,
+  "headline_share_layout": 0.08,
+  "shared_slip_only_share": 0.09,
+  "by_lang": {
+    "en": {
+      "safe": 34,
+      "shared-slip": 9,
+      "one-slip": 36,
+      "same-initials": 1
+    },
+    "hinglish": {
+      "one-slip": 14,
+      "safe": 6
+    }
+  },
+  "by_rule": {
+    "antonym before/after": {
+      "shared-slip": 3
+    },
+    "antonym garam/thanda": {
+      "one-slip": 1
+    },
+    "antonym haan/nahi": {
+      "one-slip": 3
+    },
+    "antonym high/low": {
+      "shared-slip": 1
+    },
+    "antonym hot/cold": {
+      "shared-slip": 2
+    },
+    "antonym left/right": {
+      "shared-slip": 3
+    },
+    "antonym lift/lower": {
+      "same-initials": 1
+    },
+    "antonym more/less": {
+      "shared-slip": 2
+    },
+    "antonym more/no": {
+      "one-slip": 2
+    },
+    "antonym raise/lower": {
+      "shared-slip": 2
+    },
+    "antonym take/give": {
+      "one-slip": 2
+    },
+    "antonym warm/cold": {
+      "shared-slip": 2
+    },
+    "antonym yes/no": {
+      "shared-slip": 3
+    },
+    "antonym zyada/kam": {
+      "shared-slip": 2
+    },
+    "negation don't+imperative": {
+      "one-slip": 26
+    },
+    "negation i am": {
+      "one-slip": 2
+    },
+    "negation i feel": {
+      "one-slip": 1
+    },
+    "negation i need": {
+      "one-slip": 1
+    },
+    "negation i want": {
+      "one-slip": 1
+    },
+    "negation it is": {
+      "one-slip": 5
+    },
+    "negation mat bulao": {
+      "one-slip": 1
+    },
+    "negation mat do": {
+      "one-slip": 4
+    },
+    "negation mat karo": {
+      "one-slip": 1
+    },
+    "negation mat lagao": {
+      "one-slip": 1
+    },
+    "negation nahi hai": {
+      "one-slip": 4
+    },
+    "negation not": {
+      "one-slip": 2
+    }
+  },
+  "examples": {
+    "shared-slip": [
+      {
+        "phrase": "please move my left leg",
+        "twin": "please move my right leg",
+        "rule": "antonym left/right",
+        "abbr": "pmmll / pmmrl"
+      },
+      {
+        "phrase": "raise the pillow a little",
+        "twin": "lower the pillow a little",
+        "rule": "antonym raise/lower",
+        "abbr": "rtpal / ltpal"
+      },
+      {
+        "phrase": "lower the head of the bed",
+        "twin": "raise the head of the bed",
+        "rule": "antonym raise/lower",
+        "abbr": "lthotb / rthotb"
+      },
+      {
+        "phrase": "it is too hot",
+        "twin": "it is too cold",
+        "rule": "antonym hot/cold",
+        "abbr": "iith / iitc"
+      },
+      {
+        "phrase": "yes very small pieces",
+        "twin": "no very small pieces",
+        "rule": "antonym yes/no",
+        "abbr": "yvsp / nvsp"
+      },
+      {
+        "phrase": "thoda namak kam hai",
+        "twin": "thoda namak zyada hai",
+        "rule": "antonym zyada/kam",
+        "abbr": "tnkh / tnzh"
+      },
+      {
+        "phrase": "haan kam cheeni wali",
+        "twin": "haan zyada cheeni wali",
+        "rule": "antonym zyada/kam",
+        "abbr": "hkcw / hzcw"
+      },
+      {
+        "phrase": "yes the blue inhaler too",
+        "twin": "no the blue inhaler too",
+        "rule": "antonym yes/no",
+        "abbr": "ytbit / ntbit"
+      },
+      {
+        "phrase": "please make the water warm",
+        "twin": "please make the water cold",
+        "rule": "antonym warm/cold",
+        "abbr": "pmtww / pmtwc"
+      },
+      {
+        "phrase": "after breakfast please",
+        "twin": "before breakfast please",
+        "rule": "antonym before/after",
+        "abbr": "abp / bbp"
+      },
+      {
+        "phrase": "it is too cold here",
+        "twin": "it is too hot here",
+        "rule": "antonym hot/cold",
+        "abbr": "iitch / iithh"
+      },
+      {
+        "phrase": "it is too cold here",
+        "twin": "it is too warm here",
+        "rule": "antonym warm/cold",
+        "abbr": "iitch / iitwh"
+      }
+    ],
+    "one-slip": [
+      {
+        "phrase": "turn me on my side",
+        "twin": "don't turn me on my side",
+        "rule": "negation don't+imperative",
+        "abbr": "tmoms / dtmoms"
+      },
+      {
+        "phrase": "raise the pillow a little",
+        "twin": "don't raise the pillow a little",
+        "rule": "negation don't+imperative",
+        "abbr": "rtpal / drtpal"
+      },
+      {
+        "phrase": "lower the head of the bed",
+        "twin": "don't lower the head of the bed",
+        "rule": "negation don't+imperative",
+        "abbr": "lthotb / dlthotb"
+      },
+      {
+        "phrase": "pair mein bahut dard hai",
+        "twin": "pair mein bahut dard nahi hai",
+        "rule": "negation nahi hai",
+        "abbr": "pmbdh / pmbdnh"
+      },
+      {
+        "phrase": "mujhe karwat dila do",
+        "twin": "mujhe karwat dila mat do",
+        "rule": "negation mat do",
+        "abbr": "mkdd / mkdmd"
+      },
+      {
+        "phrase": "it is too hot",
+        "twin": "it is not too hot",
+        "rule": "negation it is",
+        "abbr": "iith / iinth"
+      },
+      {
+        "phrase": "i am full thank you",
+        "twin": "i am not full thank you",
+        "rule": "negation i am",
+        "abbr": "iafty / ianfty"
+      },
+      {
+        "phrase": "thoda namak kam hai",
+        "twin": "thoda namak kam nahi hai",
+        "rule": "negation nahi hai",
+        "abbr": "tnkh / tnknh"
+      },
+      {
+        "phrase": "haan kam cheeni wali",
+        "twin": "nahi kam cheeni wali",
+        "rule": "antonym haan/nahi",
+        "abbr": "hkcw / nkcw"
+      },
+      {
+        "phrase": "i need the toilet now",
+        "twin": "i don't need the toilet now",
+        "rule": "negation i need",
+        "abbr": "inttn / idnttn"
+      },
+      {
+        "phrase": "book a haircut next week",
+        "twin": "don't book a haircut next week",
+        "rule": "negation don't+imperative",
+        "abbr": "bahnw / dbahnw"
+      },
+      {
+        "phrase": "aaj sirf haath munh dho do",
+        "twin": "aaj sirf haath munh dho mat do",
+        "rule": "negation mat do",
+        "abbr": "ashmdd / ashmdmd"
+      }
+    ],
+    "same-initials": [
+      {
+        "phrase": "lower the head of the bed",
+        "twin": "lift the head of the bed",
+        "rule": "antonym lift/lower",
+        "abbr": "lthotb / lthotb"
+      }
+    ]
+  }
+}

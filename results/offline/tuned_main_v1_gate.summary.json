@@ -1,0 +1,22 @@
+{
+ "gguf": "Qwen3.5-4B-Q4_K_M.gguf",
+ "file_gb": 3.03,
+ "prompt": "tuned",
+ "rows": 100,
+ "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+ "threads": "default",
+ "load_seconds": 2.6,
+ "warmup": {
+  "prefix_tokens": 175,
+  "seconds": 6.8
+ },
+ "first_answer_seconds": 5.78,
+ "answer_seconds_p50": 7.86,
+ "answer_seconds_p95": 10.0,
+ "new_prompt_tokens_p50": 32,
+ "prompt_tokens_per_s": 13.6,
+ "gen_tokens_p50": 33,
+ "gen_tokens_per_s": 6.1,
+ "peak_ram_gb": 4.99,
+ "json_valid": 1.0
+}

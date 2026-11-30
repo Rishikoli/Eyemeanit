@@ -1,0 +1,2224 @@
+{
+  "_doc": "TRAIN seeds (drafted, to be reviewed by a human). Input to Adaptive Data: prompt = context, completion = target. Slots {name} are filled from fillers.json (train fillers only). Never put test phrases here.",
+  "seeds": [
+    {
+      "id": "pain_001",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "How are you feeling?"
+      ],
+      "target": "my {body_part} hurts"
+    },
+    {
+      "id": "pain_002",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Where exactly is the pain?"
+      ],
+      "target": "pain in my {body_part}"
+    },
+    {
+      "id": "pain_003",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I massage it?"
+      ],
+      "target": "yes rub my {body_part} gently"
+    },
+    {
+      "id": "pain_004",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Are you comfortable?"
+      ],
+      "target": "please turn me over"
+    },
+    {
+      "id": "pain_005",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Do you want to sit up?"
+      ],
+      "target": "sit me up a bit"
+    },
+    {
+      "id": "pain_006",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I move you somewhere?"
+      ],
+      "target": "move me closer to the window"
+    },
+    {
+      "id": "pain_007",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is this position okay?"
+      ],
+      "target": "my {body_part} feels numb"
+    },
+    {
+      "id": "pain_008",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Do you need anything?"
+      ],
+      "target": "put a pillow under my {body_part}"
+    },
+    {
+      "id": "pain_009",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I lower the bed?"
+      ],
+      "target": "yes lower it slowly"
+    },
+    {
+      "id": "pain_010",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is the pain worse today?"
+      ],
+      "target": "the pain is worse than yesterday"
+    },
+    {
+      "id": "pain_011",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is the pain any better?"
+      ],
+      "target": "a little better today"
+    },
+    {
+      "id": "pain_012",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "How bad is the pain?"
+      ],
+      "target": "the pain is very sharp"
+    },
+    {
+      "id": "pain_013",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Should I call the physio?"
+      ],
+      "target": "ask her to come tomorrow"
+    },
+    {
+      "id": "pain_014",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall we do your exercises?"
+      ],
+      "target": "only the easy ones today"
+    },
+    {
+      "id": "pain_015",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Are you cold?"
+      ],
+      "target": "my feet are freezing"
+    },
+    {
+      "id": "pain_016",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I fix your splint?"
+      ],
+      "target": "the strap is too tight"
+    },
+    {
+      "id": "pain_017",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Do you want to lie down?"
+      ],
+      "target": "lay me flat please"
+    },
+    {
+      "id": "pain_018",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I stretch your arm?"
+      ],
+      "target": "very slowly"
+    },
+    {
+      "id": "pain_019",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Are you okay in the wheelchair?"
+      ],
+      "target": "i am slipping down"
+    },
+    {
+      "id": "pain_020",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I adjust the seat?"
+      ],
+      "target": "move it to the left"
+    },
+    {
+      "id": "pain_021",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Do you want your legs up?"
+      ],
+      "target": "raise my legs a little"
+    },
+    {
+      "id": "pain_022",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "You keep shifting around."
+      ],
+      "target": "i cannot get comfortable"
+    },
+    {
+      "id": "pain_023",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is the brace hurting you?"
+      ],
+      "target": "take the brace off"
+    },
+    {
+      "id": "pain_024",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I turn you now?"
+      ],
+      "target": "wait until after lunch"
+    },
+    {
+      "id": "pain_025",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Did you sleep on your side?"
+      ],
+      "target": "my shoulder is sore now"
+    },
+    {
+      "id": "pain_026",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I warm a pad for you?"
+      ],
+      "target": "yes the hot water bottle"
+    },
+    {
+      "id": "pain_027",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Where should I put the cream?"
+      ],
+      "target": "on my dry {body_part}"
+    },
+    {
+      "id": "pain_028",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Dard kahan hai?"
+      ],
+      "target": "mere {hi_body} mein dard hai"
+    },
+    {
+      "id": "pain_029",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Karwat badlun?"
+      ],
+      "target": "haan dheere se badlo"
+    },
+    {
+      "id": "pain_030",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Takiya theek hai?"
+      ],
+      "target": "takiya thoda upar karo"
+    },
+    {
+      "id": "pain_031",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Aaj kaisa lag raha hai?"
+      ],
+      "target": "aaj dard kam hai"
+    },
+    {
+      "id": "pain_032",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Maalish karun?"
+      ],
+      "target": "haan {hi_body} daba do"
+    },
+    {
+      "id": "pain_033",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Baithna hai?"
+      ],
+      "target": "mujhe dheere se utha kar bithao"
+    },
+    {
+      "id": "pain_034",
+      "domain": "pain",
+      "lang": "hinglish",
+      "context": [
+        "Bistar theek karun?"
+      ],
+      "target": "chadar seedhi kar do"
+    },
+    {
+      "id": "food_001",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "What would you like to drink?"
+      ],
+      "target": "a cup of {drink}"
+    },
+    {
+      "id": "food_002",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Are you hungry?"
+      ],
+      "target": "yes something light please"
+    },
+    {
+      "id": "food_003",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "What would you like for breakfast?"
+      ],
+      "target": "can i have some {food}"
+    },
+    {
+      "id": "food_004",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Is the curry okay?"
+      ],
+      "target": "it is too spicy"
+    },
+    {
+      "id": "food_005",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I add sugar?"
+      ],
+      "target": "just half"
+    },
+    {
+      "id": "food_006",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want a straw?"
+      ],
+      "target": "yes a bendy straw"
+    },
+    {
+      "id": "food_007",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Is the food warm enough?"
+      ],
+      "target": "please heat it again"
+    },
+    {
+      "id": "food_008",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I feed you?"
+      ],
+      "target": "smaller spoonfuls please"
+    },
+    {
+      "id": "food_009",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want dessert?"
+      ],
+      "target": "maybe later thank you"
+    },
+    {
+      "id": "food_010",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Tea or coffee?"
+      ],
+      "target": "tea with less milk"
+    },
+    {
+      "id": "food_011",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I cut it up?"
+      ],
+      "target": "cut it into small pieces"
+    },
+    {
+      "id": "food_012",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Did you finish your soup?"
+      ],
+      "target": "i could not finish it"
+    },
+    {
+      "id": "food_013",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Is the porridge too thick?"
+      ],
+      "target": "make it a bit thinner"
+    },
+    {
+      "id": "food_014",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "What do you fancy tonight?"
+      ],
+      "target": "something soft to eat"
+    },
+    {
+      "id": "food_015",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I order food?"
+      ],
+      "target": "order from the usual place again"
+    },
+    {
+      "id": "food_016",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want a snack?"
+      ],
+      "target": "give me some {food}"
+    },
+    {
+      "id": "food_017",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you like it?"
+      ],
+      "target": "it tastes really good"
+    },
+    {
+      "id": "food_018",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Is it salty enough?"
+      ],
+      "target": "it needs more salt"
+    },
+    {
+      "id": "food_019",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want ice?"
+      ],
+      "target": "two ice cubes please"
+    },
+    {
+      "id": "food_020",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I make toast?"
+      ],
+      "target": "toast with butter please"
+    },
+    {
+      "id": "food_021",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Are you thirsty?"
+      ],
+      "target": "i am very thirsty"
+    },
+    {
+      "id": "food_022",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want it cold?"
+      ],
+      "target": "warm it a little"
+    },
+    {
+      "id": "food_023",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Should I peel the fruit?"
+      ],
+      "target": "peel the apple please"
+    },
+    {
+      "id": "food_024",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Lunch is ready."
+      ],
+      "target": "bring it to my bed"
+    },
+    {
+      "id": "food_025",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I add pepper?"
+      ],
+      "target": "no pepper for me"
+    },
+    {
+      "id": "food_026",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "How is the dal today?"
+      ],
+      "target": "it needs a little lemon"
+    },
+    {
+      "id": "food_027",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Kya khaoge?"
+      ],
+      "target": "mujhe {hi_food} chahiye"
+    },
+    {
+      "id": "food_028",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Chai piyoge?"
+      ],
+      "target": "haan adrak wali chai"
+    },
+    {
+      "id": "food_029",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Kuch piyoge?"
+      ],
+      "target": "thoda {hi_drink} do"
+    },
+    {
+      "id": "food_030",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Khana garam hai?"
+      ],
+      "target": "thoda thanda kar do"
+    },
+    {
+      "id": "food_031",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Namak theek hai?"
+      ],
+      "target": "namak zyada ho gaya"
+    },
+    {
+      "id": "food_032",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Aur roti doon?"
+      ],
+      "target": "bas ek aur"
+    },
+    {
+      "id": "food_033",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Meetha khaoge?"
+      ],
+      "target": "thodi si kheer"
+    },
+    {
+      "id": "food_034",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Pet bhar gaya?"
+      ],
+      "target": "haan pet bhar gaya"
+    },
+    {
+      "id": "med_001",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "It is time for your medicine."
+      ],
+      "target": "give me the {medicine}"
+    },
+    {
+      "id": "med_002",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Did you take your tablets?"
+      ],
+      "target": "i forgot the morning dose"
+    },
+    {
+      "id": "med_003",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I crush the tablet?"
+      ],
+      "target": "crush it and mix it"
+    },
+    {
+      "id": "med_004",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Any side effects?"
+      ],
+      "target": "my mouth feels very dry"
+    },
+    {
+      "id": "med_005",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "How are the new tablets?"
+      ],
+      "target": "they make me sleepy"
+    },
+    {
+      "id": "med_006",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I call the pharmacy?"
+      ],
+      "target": "order the refill today"
+    },
+    {
+      "id": "med_007",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Is the patch okay?"
+      ],
+      "target": "the patch is itching"
+    },
+    {
+      "id": "med_008",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I check your sugar?"
+      ],
+      "target": "check it before dinner"
+    },
+    {
+      "id": "med_009",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Your blood pressure is high."
+      ],
+      "target": "did i miss a tablet"
+    },
+    {
+      "id": "med_010",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Do you need your inhaler?"
+      ],
+      "target": "yes two puffs please"
+    },
+    {
+      "id": "med_011",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I put the eye drops in?"
+      ],
+      "target": "one drop in each eye"
+    },
+    {
+      "id": "med_012",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "The doctor changed your dose."
+      ],
+      "target": "write the new dose on the chart"
+    },
+    {
+      "id": "med_013",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Should I give the injection?"
+      ],
+      "target": "give it after breakfast"
+    },
+    {
+      "id": "med_014",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Are you in pain?"
+      ],
+      "target": "time for the {medicine}"
+    },
+    {
+      "id": "med_015",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Do you want water with it?"
+      ],
+      "target": "full glass"
+    },
+    {
+      "id": "med_016",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I set a reminder?"
+      ],
+      "target": "remind me at night"
+    },
+    {
+      "id": "med_017",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I open the pill box?"
+      ],
+      "target": "open the evening box"
+    },
+    {
+      "id": "med_018",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "The nurse is coming today."
+      ],
+      "target": "ask her about my cough"
+    },
+    {
+      "id": "med_019",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Do the tablets make you sick?"
+      ],
+      "target": "only when my stomach is empty"
+    },
+    {
+      "id": "med_020",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I take your temperature?"
+      ],
+      "target": "yes i feel warm"
+    },
+    {
+      "id": "med_021",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Is the cream working?"
+      ],
+      "target": "the rash is better now"
+    },
+    {
+      "id": "med_022",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I count your tablets?"
+      ],
+      "target": "count them twice please"
+    },
+    {
+      "id": "med_023",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Do you want the liquid medicine?"
+      ],
+      "target": "it tastes awful"
+    },
+    {
+      "id": "med_024",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "This tablet is quite big."
+      ],
+      "target": "cut it in half"
+    },
+    {
+      "id": "med_025",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Where should I keep the insulin?"
+      ],
+      "target": "keep the insulin cold"
+    },
+    {
+      "id": "med_026",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Dawai ka time hai."
+      ],
+      "target": "goli paani ke saath"
+    },
+    {
+      "id": "med_027",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Cream lagaun?"
+      ],
+      "target": "haan {hi_body} par lagao"
+    },
+    {
+      "id": "med_028",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Sugar check karun?"
+      ],
+      "target": "khane se pehle check karo"
+    },
+    {
+      "id": "med_029",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Nayi dawai kaisi lagi?"
+      ],
+      "target": "chakkar aa raha hai"
+    },
+    {
+      "id": "med_030",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Inhaler chahiye?"
+      ],
+      "target": "inhaler chahiye"
+    },
+    {
+      "id": "med_031",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Goli kha li?"
+      ],
+      "target": "subah ki goli bhool gaya"
+    },
+    {
+      "id": "med_032",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Doctor ko phone karun?"
+      ],
+      "target": "haan abhi phone karo"
+    },
+    {
+      "id": "med_033",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Neend ki goli doon?"
+      ],
+      "target": "aaj raat zaroor dena"
+    },
+    {
+      "id": "hyg_001",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you need the toilet?"
+      ],
+      "target": "yes quickly please"
+    },
+    {
+      "id": "hyg_002",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I help you wash?"
+      ],
+      "target": "wash my hair today"
+    },
+    {
+      "id": "hyg_003",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Bath or shower?"
+      ],
+      "target": "a warm shower please"
+    },
+    {
+      "id": "hyg_004",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Is the shower water okay?"
+      ],
+      "target": "it is too cold"
+    },
+    {
+      "id": "hyg_005",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I shave you?"
+      ],
+      "target": "just trim the beard"
+    },
+    {
+      "id": "hyg_006",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you want to brush now?"
+      ],
+      "target": "brush my teeth now"
+    },
+    {
+      "id": "hyg_007",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I change the pad?"
+      ],
+      "target": "yes it is wet"
+    },
+    {
+      "id": "hyg_008",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Your nails are long."
+      ],
+      "target": "cut them this evening"
+    },
+    {
+      "id": "hyg_009",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I comb your hair?"
+      ],
+      "target": "tie it back please"
+    },
+    {
+      "id": "hyg_010",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you want some lotion?"
+      ],
+      "target": "my skin is itchy"
+    },
+    {
+      "id": "hyg_011",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Should I air the room?"
+      ],
+      "target": "it smells in here"
+    },
+    {
+      "id": "hyg_012",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Time to change your clothes."
+      ],
+      "target": "the blue shirt and grey trousers"
+    },
+    {
+      "id": "hyg_013",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you need anything right now?"
+      ],
+      "target": "i need the bedpan"
+    },
+    {
+      "id": "hyg_014",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Are you done?"
+      ],
+      "target": "not yet"
+    },
+    {
+      "id": "hyg_015",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I dry your hair?"
+      ],
+      "target": "use the hair dryer"
+    },
+    {
+      "id": "hyg_016",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you want deodorant?"
+      ],
+      "target": "yes and some powder"
+    },
+    {
+      "id": "hyg_017",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I clean your glasses?"
+      ],
+      "target": "they are very smudged"
+    },
+    {
+      "id": "hyg_018",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Is the bed wet?"
+      ],
+      "target": "change the sheets please"
+    },
+    {
+      "id": "hyg_019",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I help with your mouth?"
+      ],
+      "target": "rinse my mouth please"
+    },
+    {
+      "id": "hyg_020",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Ready for your bath?"
+      ],
+      "target": "not too hot please"
+    },
+    {
+      "id": "hyg_021",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you need the commode?"
+      ],
+      "target": "yes take me now"
+    },
+    {
+      "id": "hyg_022",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I wipe your face?"
+      ],
+      "target": "use a wet cloth"
+    },
+    {
+      "id": "hyg_023",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Do you want some privacy?"
+      ],
+      "target": "close the door please"
+    },
+    {
+      "id": "hyg_024",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I cut your hair?"
+      ],
+      "target": "keep it short please"
+    },
+    {
+      "id": "hyg_025",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Your lips look dry."
+      ],
+      "target": "put some lip balm"
+    },
+    {
+      "id": "hyg_026",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Toilet jaana hai?"
+      ],
+      "target": "haan jaldi le chalo"
+    },
+    {
+      "id": "hyg_027",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Daant saaf karun?"
+      ],
+      "target": "haan brush kar do"
+    },
+    {
+      "id": "hyg_028",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Kapde badlun?"
+      ],
+      "target": "neela kurta pehna do"
+    },
+    {
+      "id": "hyg_029",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Baal bana doon?"
+      ],
+      "target": "baal peeche baandh do"
+    },
+    {
+      "id": "hyg_030",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Chehra ponchh doon?"
+      ],
+      "target": "geela kapda lao"
+    },
+    {
+      "id": "hyg_031",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Nahane ka paani rakh doon?"
+      ],
+      "target": "paani thoda garam karo"
+    },
+    {
+      "id": "hyg_032",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Chadar geeli hai?"
+      ],
+      "target": "haan chadar badal do"
+    },
+    {
+      "id": "hyg_033",
+      "domain": "hygiene",
+      "lang": "hinglish",
+      "context": [
+        "Naakhun kaat doon?"
+      ],
+      "target": "kal kaat dena"
+    },
+    {
+      "id": "soc_001",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Who should I call?"
+      ],
+      "target": "ring my {person} now"
+    },
+    {
+      "id": "soc_002",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Someone is at the door."
+      ],
+      "target": "let them come in"
+    },
+    {
+      "id": "soc_003",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall we watch something?"
+      ],
+      "target": "a funny movie please"
+    },
+    {
+      "id": "soc_004",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "How was the visit?"
+      ],
+      "target": "it made me so happy"
+    },
+    {
+      "id": "soc_005",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I read your messages?"
+      ],
+      "target": "read the new ones"
+    },
+    {
+      "id": "soc_006",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Do you want to reply?"
+      ],
+      "target": "say i love them"
+    },
+    {
+      "id": "soc_007",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "What should I tell the doctor?"
+      ],
+      "target": "tell her i am feeling much better"
+    },
+    {
+      "id": "soc_008",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall we go out today?"
+      ],
+      "target": "go to the park"
+    },
+    {
+      "id": "soc_009",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I put some photos up?"
+      ],
+      "target": "the wedding photos please"
+    },
+    {
+      "id": "soc_010",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Should I stay for a while?"
+      ],
+      "target": "sit with me please"
+    },
+    {
+      "id": "soc_011",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall we play cards?"
+      ],
+      "target": "one game of cards"
+    },
+    {
+      "id": "soc_012",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Do you want to pray now?"
+      ],
+      "target": "light the lamp please"
+    },
+    {
+      "id": "soc_013",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Your friend sent a message."
+      ],
+      "target": "send a voice reply"
+    },
+    {
+      "id": "soc_014",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall we do a video call?"
+      ],
+      "target": "call my {person} on video"
+    },
+    {
+      "id": "soc_015",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "What should I buy for her birthday?"
+      ],
+      "target": "a small gift please"
+    },
+    {
+      "id": "soc_016",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I tell them you are tired?"
+      ],
+      "target": "tell them to come back later today"
+    },
+    {
+      "id": "soc_017",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Are you happy today?"
+      ],
+      "target": "feeling good"
+    },
+    {
+      "id": "soc_018",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "You seem a bit sad."
+      ],
+      "target": "i miss my old job"
+    },
+    {
+      "id": "soc_019",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I put the news on?"
+      ],
+      "target": "only the cricket score"
+    },
+    {
+      "id": "soc_020",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Want to go to the temple?"
+      ],
+      "target": "on sunday morning please"
+    },
+    {
+      "id": "soc_021",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I invite your friends?"
+      ],
+      "target": "invite them for tea"
+    },
+    {
+      "id": "soc_022",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "What do you want to say to her?"
+      ],
+      "target": "thank you for helping"
+    },
+    {
+      "id": "soc_023",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I take a picture?"
+      ],
+      "target": "take one with my {person}"
+    },
+    {
+      "id": "soc_024",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Do you want to write a letter?"
+      ],
+      "target": "write to my {person}"
+    },
+    {
+      "id": "soc_025",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Your grandson won his match."
+      ],
+      "target": "tell him i am proud"
+    },
+    {
+      "id": "soc_026",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Kisse baat karni hai?"
+      ],
+      "target": "{hi_person} ko bulao"
+    },
+    {
+      "id": "soc_027",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Koi aaya hai."
+      ],
+      "target": "unko andar bhejo"
+    },
+    {
+      "id": "soc_028",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Kuch sunna hai?"
+      ],
+      "target": "bhajan laga do"
+    },
+    {
+      "id": "soc_029",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Aaj mood kaisa hai?"
+      ],
+      "target": "aaj mann accha hai"
+    },
+    {
+      "id": "soc_030",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Mandir chalein?"
+      ],
+      "target": "kal subah chalenge"
+    },
+    {
+      "id": "soc_031",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Kahani sunoge?"
+      ],
+      "target": "haan wahi purani kahani phir se sunao"
+    },
+    {
+      "id": "soc_032",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Photo dekhoge?"
+      ],
+      "target": "shaadi ki photo dikhao"
+    },
+    {
+      "id": "soc_033",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Kisi ko message karun?"
+      ],
+      "target": "{hi_person} ko message karo"
+    },
+    {
+      "id": "soc_034",
+      "domain": "social",
+      "lang": "hinglish",
+      "context": [
+        "Gaana lagaun?"
+      ],
+      "target": "purane gaane lagao"
+    },
+    {
+      "id": "com_001",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is it too bright?"
+      ],
+      "target": "close the curtains please"
+    },
+    {
+      "id": "com_002",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Do you want anything switched on?"
+      ],
+      "target": "switch on the {device}"
+    },
+    {
+      "id": "com_003",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is it noisy in here?"
+      ],
+      "target": "shut the door please"
+    },
+    {
+      "id": "com_004",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Are you warm enough?"
+      ],
+      "target": "another blanket"
+    },
+    {
+      "id": "com_005",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It is stuffy in here."
+      ],
+      "target": "open it a little"
+    },
+    {
+      "id": "com_006",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is the fan too strong?"
+      ],
+      "target": "slow it down please"
+    },
+    {
+      "id": "com_007",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is it too warm in here?"
+      ],
+      "target": "turn the heater down"
+    },
+    {
+      "id": "com_008",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Can you hear the TV?"
+      ],
+      "target": "make it louder please"
+    },
+    {
+      "id": "com_009",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It is getting late."
+      ],
+      "target": "lights off at ten"
+    },
+    {
+      "id": "com_010",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Where do you want to sit?"
+      ],
+      "target": "near the window please"
+    },
+    {
+      "id": "com_011",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is the chair okay?"
+      ],
+      "target": "the chair is too low"
+    },
+    {
+      "id": "com_012",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I fetch something?"
+      ],
+      "target": "bring my {object}"
+    },
+    {
+      "id": "com_013",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "What are you looking for?"
+      ],
+      "target": "where is my {object}"
+    },
+    {
+      "id": "com_014",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Your phone is beeping."
+      ],
+      "target": "yes it is dying"
+    },
+    {
+      "id": "com_015",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is the room stuffy?"
+      ],
+      "target": "let some air in"
+    },
+    {
+      "id": "com_016",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "The mosquitoes are back."
+      ],
+      "target": "switch on the repellent"
+    },
+    {
+      "id": "com_017",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I lock the door?"
+      ],
+      "target": "lock it after dinner"
+    },
+    {
+      "id": "com_018",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Too much sun on your face?"
+      ],
+      "target": "pull the blinds down"
+    },
+    {
+      "id": "com_019",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I put the AC on?"
+      ],
+      "target": "set it to low"
+    },
+    {
+      "id": "com_020",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is your hearing aid working?"
+      ],
+      "target": "the battery is low"
+    },
+    {
+      "id": "com_021",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is the bed comfortable?"
+      ],
+      "target": "the mattress is too hard"
+    },
+    {
+      "id": "com_022",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I play something to help you sleep?"
+      ],
+      "target": "play the rain sounds for sleep"
+    },
+    {
+      "id": "com_023",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I move the table?"
+      ],
+      "target": "bring it closer please"
+    },
+    {
+      "id": "com_024",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Is it too quiet?"
+      ],
+      "target": "leave the music on"
+    },
+    {
+      "id": "com_025",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I shut the window?"
+      ],
+      "target": "keep it open tonight"
+    },
+    {
+      "id": "com_026",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Pankha chalaun?"
+      ],
+      "target": "pankha dheere chalao"
+    },
+    {
+      "id": "com_027",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Batti band karun?"
+      ],
+      "target": "haan batti band karo"
+    },
+    {
+      "id": "com_028",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Thand lag rahi hai?"
+      ],
+      "target": "ek aur kambal do"
+    },
+    {
+      "id": "com_029",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Khidki kholun?"
+      ],
+      "target": "thodi si khol do"
+    },
+    {
+      "id": "com_030",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "TV ki awaaz theek hai?"
+      ],
+      "target": "awaaz thodi badhao"
+    },
+    {
+      "id": "com_031",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Garmi lag rahi hai?"
+      ],
+      "target": "ac chala do"
+    },
+    {
+      "id": "com_032",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Darwaza band karun?"
+      ],
+      "target": "haan darwaza band karo"
+    },
+    {
+      "id": "com_033",
+      "domain": "comfort",
+      "lang": "hinglish",
+      "context": [
+        "Kuch laaun?"
+      ],
+      "target": "mera {hi_object} lao"
+    },
+    {
+      "id": "com_034",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It's getting chilly in here."
+      ],
+      "target": "turn the heater on",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_035",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It's very warm now, isn't it?"
+      ],
+      "target": "switch the heater off",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_036",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Shall I do anything with the lamp?"
+      ],
+      "target": "switch off the lamp",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_037",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It's getting dark. Do you want the lamp?"
+      ],
+      "target": "put the lamp on please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_038",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "The music has been playing for an hour."
+      ],
+      "target": "stop the music now",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_039",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "It's very quiet in here."
+      ],
+      "target": "start the music please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_040",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Are you comfortable in bed?"
+      ],
+      "target": "lower the bed a little",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_041",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Can you see out of the window from there?"
+      ],
+      "target": "lift the bed a bit",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_042",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "The kettle has boiled."
+      ],
+      "target": "turn the kettle off",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "com_043",
+      "domain": "comfort",
+      "lang": "en",
+      "context": [
+        "Do you want a hot drink?"
+      ],
+      "target": "turn the kettle on please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_035",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "How is the soup?"
+      ],
+      "target": "more salt please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_036",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Is the curry too spicy for you?"
+      ],
+      "target": "no chilli please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_037",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Do you want gravy on that?"
+      ],
+      "target": "no gravy please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_038",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Are you finished eating?"
+      ],
+      "target": "take the plate away",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_039",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Shall I clear the table now?"
+      ],
+      "target": "take the tray please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_040",
+      "domain": "food",
+      "lang": "en",
+      "context": [
+        "Here's your juice. Anything else?"
+      ],
+      "target": "more ice please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_041",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Chai kaisi chahiye?"
+      ],
+      "target": "garam chai do",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_042",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Paani kaisa doon?"
+      ],
+      "target": "thanda paani do",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_043",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Khana aur doon?"
+      ],
+      "target": "haan aur do",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "food_044",
+      "domain": "food",
+      "lang": "hinglish",
+      "context": [
+        "Doodh mein cheeni doon?"
+      ],
+      "target": "cheeni mat do",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_035",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Your foot looks swollen."
+      ],
+      "target": "lift my foot please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_036",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is your arm comfortable up there?"
+      ],
+      "target": "lower my arm please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_037",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I adjust your pillow?"
+      ],
+      "target": "lift my head a little",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_038",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Is the pillow too high?"
+      ],
+      "target": "lower the pillow please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_039",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Shall I keep massaging your back?"
+      ],
+      "target": "stop the massage please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "pain_040",
+      "domain": "pain",
+      "lang": "en",
+      "context": [
+        "Ready for your exercises?"
+      ],
+      "target": "start my exercises now",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "hyg_034",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Is the water warm enough?"
+      ],
+      "target": "turn the tap off",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "hyg_035",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Ready to wash your hands?"
+      ],
+      "target": "turn the tap on please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "hyg_036",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Shall I get the shower ready?"
+      ],
+      "target": "switch the geyser on",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "hyg_037",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "The bathroom light is still on."
+      ],
+      "target": "switch off the bathroom light",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "hyg_038",
+      "domain": "hygiene",
+      "lang": "en",
+      "context": [
+        "Is the bath water too cool?"
+      ],
+      "target": "more warm water please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "soc_035",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Your grandson is on the phone."
+      ],
+      "target": "put the speaker on",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "soc_036",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "The call is very loud in here."
+      ],
+      "target": "turn the speaker off",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "soc_037",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Shall I keep reading the book to you?"
+      ],
+      "target": "stop reading now please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "soc_038",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "Do you want to see your daughter?"
+      ],
+      "target": "start the video call",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "soc_039",
+      "domain": "social",
+      "lang": "en",
+      "context": [
+        "You look tired of talking."
+      ],
+      "target": "stop the video call",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "med_034",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "It's eight o'clock."
+      ],
+      "target": "give my tablets now",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "med_035",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Is the oxygen mask comfortable?"
+      ],
+      "target": "switch the oxygen on",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "med_036",
+      "domain": "medication",
+      "lang": "en",
+      "context": [
+        "Shall I put the cream on your skin now?"
+      ],
+      "target": "more cream please",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "med_037",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Dawai abhi doon?"
+      ],
+      "target": "haan dawai do",
+      "batch": "gapfill-nov28"
+    },
+    {
+      "id": "med_038",
+      "domain": "medication",
+      "lang": "hinglish",
+      "context": [
+        "Injection abhi lagaun?"
+      ],
+      "target": "abhi mat lagao",
+      "batch": "gapfill-nov28"
+    }
+  ]
+}

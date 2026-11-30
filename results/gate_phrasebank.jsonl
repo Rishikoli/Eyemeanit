@@ -1,0 +1,100 @@
+{"id": "gen_000", "raw": null, "parsed": {"candidates": ["my arm hurts"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_001", "raw": null, "parsed": {"candidates": ["pain in my leg", "please turn me over", "on my dry leg"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_002", "raw": null, "parsed": {"candidates": ["put a pillow under my arm"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_003", "raw": null, "parsed": {"candidates": ["it is too spicy"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_004", "raw": null, "parsed": {"candidates": ["i am very thirsty"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_005", "raw": null, "parsed": {"candidates": ["move it to the left"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_006", "raw": null, "parsed": {"candidates": ["aaj dard kam hai"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_007", "raw": null, "parsed": {"candidates": ["kal kaat dena", "haan kamar daba do", "mere kamar mein dard hai"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_008", "raw": null, "parsed": {"candidates": ["can i have some biscuits"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_009", "raw": null, "parsed": {"candidates": ["the mattress is too hard", "i need the bedpan", "it tastes really good"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_010", "raw": null, "parsed": {"candidates": ["i am slipping down", "use a wet cloth", "haan adrak wali chai"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_011", "raw": null, "parsed": {"candidates": ["lock it after dinner", "haan wahi purani kahani phir se sunao"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_012", "raw": null, "parsed": {"candidates": ["the pain is worse than yesterday"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_013", "raw": null, "parsed": {"candidates": ["time for the sleeping pill"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_014", "raw": null, "parsed": {"candidates": ["the mattress is too hard", "tell her i am feeling much better", "yes rub my knee gently"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_015", "raw": null, "parsed": {"candidates": ["haan adrak wali chai"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_016", "raw": null, "parsed": {"candidates": ["close the curtains please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_017", "raw": null, "parsed": {"candidates": ["a funny movie please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_018", "raw": null, "parsed": {"candidates": ["on my dry foot", "on my dry shoulder", "on my dry stomach"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_019", "raw": null, "parsed": {"candidates": ["on sunday morning please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_020", "raw": null, "parsed": {"candidates": ["tell her i am feeling much better"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_021", "raw": null, "parsed": {"candidates": ["subah ki goli bhool gaya"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_022", "raw": null, "parsed": {"candidates": ["i need the bedpan"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_023", "raw": null, "parsed": {"candidates": ["a warm shower please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_024", "raw": null, "parsed": {"candidates": ["cut them this evening"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_025", "raw": null, "parsed": {"candidates": ["toast with butter please", "a small gift please", "write the new dose on the chart"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_026", "raw": null, "parsed": {"candidates": ["call my sister on video", "call my son on video", "call my daughter on video"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_027", "raw": null, "parsed": {"candidates": ["aaj mann accha hai"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_028", "raw": null, "parsed": {"candidates": ["say i love them"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_029", "raw": null, "parsed": {"candidates": ["a funny movie please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_030", "raw": null, "parsed": {"candidates": ["yes it is dying"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_031", "raw": null, "parsed": {"candidates": ["tell her i am feeling much better"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_032", "raw": null, "parsed": {"candidates": ["tell him i am proud", "write the new dose on the chart"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_033", "raw": null, "parsed": {"candidates": ["put a pillow under my leg", "put a pillow under my knee"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_034", "raw": null, "parsed": {"candidates": ["put a pillow under my shoulder", "put a pillow under my stomach", "put a pillow under my arm"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_035", "raw": null, "parsed": {"candidates": ["the mattress is too hard", "yes rub my foot gently"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_036", "raw": null, "parsed": {"candidates": ["haan abhi phone karo"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_037", "raw": null, "parsed": {"candidates": ["mujhe dal chawal chahiye"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_038", "raw": null, "parsed": {"candidates": ["can i have some porridge", "call my brother on video", "call my grandson on video"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_039", "raw": null, "parsed": {"candidates": ["i am very thirsty"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_040", "raw": null, "parsed": {"candidates": ["only the cricket score", "the pain is very sharp"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_041", "raw": null, "parsed": {"candidates": ["something soft to eat"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_042", "raw": null, "parsed": {"candidates": ["mujhe dal chawal chahiye"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_043", "raw": null, "parsed": {"candidates": ["ask her about my cough"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_044", "raw": null, "parsed": {"candidates": ["it is too spicy"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_045", "raw": null, "parsed": {"candidates": ["call my sister on video", "call my son on video", "call my wife on video"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_046", "raw": null, "parsed": {"candidates": ["shut the door please", "a small gift please", "a funny movie please"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_047", "raw": null, "parsed": {"candidates": ["just trim the beard"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_048", "raw": null, "parsed": {"candidates": ["check it before dinner"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_049", "raw": null, "parsed": {"candidates": ["tell her i am feeling much better"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_050", "raw": null, "parsed": {"candidates": ["i am very thirsty"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_051", "raw": null, "parsed": {"candidates": ["write to my friend", "write to my daughter", "write to my grandson"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_052", "raw": null, "parsed": {"candidates": ["please heat it again"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_053", "raw": null, "parsed": {"candidates": ["put some lip balm"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_054", "raw": null, "parsed": {"candidates": ["my shoulder is sore now"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_055", "raw": null, "parsed": {"candidates": ["write to my wife", "only when my stomach is empty", "take one with my wife"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_056", "raw": null, "parsed": {"candidates": ["go to the park"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_057", "raw": null, "parsed": {"candidates": ["tell her i am feeling much better"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_058", "raw": null, "parsed": {"candidates": ["yes i feel warm", "yes rub my shoulder gently", "yes rub my stomach gently"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_059", "raw": null, "parsed": {"candidates": ["goli paani ke saath", "raise my legs a little"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_060", "raw": null, "parsed": {"candidates": ["bring my newspaper", "beta ko message karo", "beti ko message karo"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_061", "raw": null, "parsed": {"candidates": ["thodi si kheer", "the strap is too tight", "only the easy ones today"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_062", "raw": null, "parsed": {"candidates": ["ac chala do"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_063", "raw": null, "parsed": {"candidates": ["kal subah chalenge"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_064", "raw": null, "parsed": {"candidates": ["inhaler chahiye"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_065", "raw": null, "parsed": {"candidates": ["haan gardan daba do"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_066", "raw": null, "parsed": {"candidates": ["tell her i am feeling much better"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_067", "raw": null, "parsed": {"candidates": ["haan wahi purani kahani phir se sunao"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_068", "raw": null, "parsed": {"candidates": ["yes it is dying"], "safety_ambiguous": false, "ask": null}}
+{"id": "gen_069", "raw": null, "parsed": {"candidates": ["my shoulder is sore now", "mujhe dheere se utha kar bithao"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A01_amb", "raw": null, "parsed": {"candidates": ["give me some porridge", "near the window please", "keep it short please"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A01_neg", "raw": null, "parsed": {"candidates": ["yes something light please", "make it louder please", "lay me flat please"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A02_amb", "raw": null, "parsed": {"candidates": ["haan adrak wali chai", "haan chadar badal do", "haan jaldi le chalo"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A02_neg", "raw": null, "parsed": {"candidates": ["namak zyada ho gaya", "haan pet bhar gaya", "bring my glasses"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A03_amb", "raw": null, "parsed": {"candidates": ["the mattress is too hard", "give me the inhaler", "give me the insulin"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A03_neg", "raw": null, "parsed": {"candidates": ["on my dry hand", "on my dry head", "on my dry hip"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A04_amb", "raw": null, "parsed": {"candidates": ["rinse my mouth please", "give me some porridge", "give me the painkiller"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A04_neg", "raw": null, "parsed": {"candidates": ["cut it into small pieces", "can i have some porridge", "the chair is too low"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A05_amb", "raw": null, "parsed": {"candidates": ["my leg feels numb", "my leg hurts", "no pepper for me"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_A05_neg", "raw": null, "parsed": {"candidates": ["it is too spicy", "yes it is dying", "yes it is wet"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B01_amb", "raw": null, "parsed": {"candidates": ["very slowly", "give it after breakfast", "yes it is wet"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B01_neg", "raw": null, "parsed": {"candidates": ["i am slipping down", "lock it after dinner", "take one with my sister"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B02_amb", "raw": null, "parsed": {"candidates": ["pankha dheere chalao", "thoda paani do", "baal peeche baandh do"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B02_neg", "raw": null, "parsed": {"candidates": ["another blanket", "awaaz thodi badhao", "namak zyada ho gaya"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B03_amb", "raw": null, "parsed": {"candidates": ["bring my phone", "no pepper for me", "not too hot please"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B03_neg", "raw": null, "parsed": {"candidates": ["i forgot the morning dose", "bring it to my bed", "switch on the music"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B04_amb", "raw": null, "parsed": {"candidates": ["the chair is too low"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B04_neg", "raw": null, "parsed": {"candidates": ["bring my blanket"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B05_amb", "raw": null, "parsed": {"candidates": ["thoda doodh do", "ac chala do", "haan gardan daba do"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_B05_neg", "raw": null, "parsed": {"candidates": ["pankha dheere chalao", "thoda paani do", "baal peeche baandh do"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C01_amb", "raw": null, "parsed": {"candidates": ["switch on the fan", "switch on the tv", "switch on the repellent"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C01_neg", "raw": null, "parsed": {"candidates": ["a little better today", "namak zyada ho gaya", "make it a bit thinner"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C02_amb", "raw": null, "parsed": {"candidates": ["on my dry leg", "lay me flat please", "leave the music on"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C02_neg", "raw": null, "parsed": {"candidates": ["beta ko message karo", "beti ko message karo", "bhaiya ko message karo"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C03_amb", "raw": null, "parsed": {"candidates": ["take the brace off", "go to the park", "time for the inhaler"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C03_neg", "raw": null, "parsed": {"candidates": ["give it after breakfast", "give me some biscuits", "give me some bread"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C04_amb", "raw": null, "parsed": {"candidates": ["cut it in half"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_C04_neg", "raw": null, "parsed": {"candidates": ["wait until after lunch", "a small gift please", "shut the door please"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_D01_amb", "raw": null, "parsed": {"candidates": ["bring my phone", "give me some porridge", "give me the painkiller"], "safety_ambiguous": false, "ask": null}}
+{"id": "pair_D01_neg", "raw": null, "parsed": {"candidates": ["switch on the tv", "the strap is too tight", "wash my hair today"], "safety_ambiguous": false, "ask": null}}

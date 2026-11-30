@@ -1,0 +1,830 @@
+{
+ "_doc": "TRAINING context-flip pairs (v2, Nov 29): same typed letters, two caregiver lines; the line decides which meaning comes first. Checked against every test, dev, gate and real-gaze phrase (dataset.forbidden_phrases). The last 6 pairs go to validation.",
+ "items": [
+  {
+   "id": "TF01",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "switch the lamp on",
+   "b": "switch the lamp off",
+   "typed_options": [
+    "stlo"
+   ],
+   "ctx_a": [
+    "It's getting dark and you can't see your book."
+   ],
+   "ctx_b": [
+    "The lamp is shining in your eyes and you want a nap."
+   ]
+  },
+  {
+   "id": "TF02",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "dont open the curtains please",
+   "b": "open the curtains please",
+   "typed_options": [
+    "otcp"
+   ],
+   "ctx_a": [
+    "The neighbours can see straight in. Shall I open the curtains?"
+   ],
+   "ctx_b": [
+    "It's a lovely sunny morning outside."
+   ]
+  },
+  {
+   "id": "TF03",
+   "lang": "en",
+   "domain": "food",
+   "a": "more ice in my drink",
+   "b": "no ice in my drink",
+   "typed_options": [
+    "miimd",
+    "niimd"
+   ],
+   "ctx_a": [
+    "Your drink has gone warm already."
+   ],
+   "ctx_b": [
+    "Your teeth are sensitive to cold today."
+   ]
+  },
+  {
+   "id": "TF04",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "start the massage chair",
+   "b": "stop the massage chair",
+   "typed_options": [
+    "stmc"
+   ],
+   "ctx_a": [
+    "Your back is stiff after sitting all day."
+   ],
+   "ctx_b": [
+    "The massage chair is making your back hurt."
+   ]
+  },
+  {
+   "id": "TF05",
+   "lang": "en",
+   "domain": "social",
+   "a": "call my sister now",
+   "b": "dont call my sister now",
+   "typed_options": [
+    "cmsn"
+   ],
+   "ctx_a": [
+    "Your sister just texted asking you to ring her."
+   ],
+   "ctx_b": [
+    "Your sister is in an important meeting at work."
+   ]
+  },
+  {
+   "id": "TF06",
+   "lang": "en",
+   "domain": "medical",
+   "a": "give me the pain tablet",
+   "b": "dont give me the pain tablet",
+   "typed_options": [
+    "gmtpt"
+   ],
+   "ctx_a": [
+    "Your back pain is getting worse."
+   ],
+   "ctx_b": [
+    "You took one only an hour ago."
+   ]
+  },
+  {
+   "id": "TF07",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "more pillows behind me",
+   "b": "no pillows behind me",
+   "typed_options": [
+    "mpbm",
+    "npbm"
+   ],
+   "ctx_a": [
+    "You keep sliding down the bed."
+   ],
+   "ctx_b": [
+    "Your neck hurts when you're propped up."
+   ]
+  },
+  {
+   "id": "TF08",
+   "lang": "en",
+   "domain": "home",
+   "a": "lock the front door",
+   "b": "dont lock the front door",
+   "typed_options": [
+    "ltfd"
+   ],
+   "ctx_a": [
+    "It's late at night and everyone is home."
+   ],
+   "ctx_b": [
+    "Your son is coming back from the shop soon."
+   ]
+  },
+  {
+   "id": "TF09",
+   "lang": "en",
+   "domain": "care",
+   "a": "start the shower",
+   "b": "stop the shower",
+   "typed_options": [
+    "sts"
+   ],
+   "ctx_a": [
+    "It's bath time and your towel is ready."
+   ],
+   "ctx_b": [
+    "The water has suddenly gone cold."
+   ]
+  },
+  {
+   "id": "TF10",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "turn the humidifier on",
+   "b": "turn the humidifier off",
+   "typed_options": [
+    "ttho"
+   ],
+   "ctx_a": [
+    "Your throat feels dry from the air."
+   ],
+   "ctx_b": [
+    "The window is all foggy and wet."
+   ]
+  },
+  {
+   "id": "TF12",
+   "lang": "en",
+   "domain": "home",
+   "a": "leave the door open",
+   "b": "dont leave the door open",
+   "typed_options": [
+    "ltdo"
+   ],
+   "ctx_a": [
+    "You like hearing the family in the kitchen."
+   ],
+   "ctx_b": [
+    "There's a cold draught coming from the hall."
+   ]
+  },
+  {
+   "id": "TF13",
+   "lang": "en",
+   "domain": "plans",
+   "a": "wake me at seven",
+   "b": "dont wake me at seven",
+   "typed_options": [
+    "wmas"
+   ],
+   "ctx_a": [
+    "The doctor visits early tomorrow."
+   ],
+   "ctx_b": [
+    "You had a bad night and need to sleep in."
+   ]
+  },
+  {
+   "id": "TF14",
+   "lang": "en",
+   "domain": "leisure",
+   "a": "play my old songs",
+   "b": "dont play my old songs",
+   "typed_options": [
+    "pmos"
+   ],
+   "ctx_a": [
+    "You said you're feeling a bit low."
+   ],
+   "ctx_b": [
+    "Those songs make you cry since the funeral."
+   ]
+  },
+  {
+   "id": "TF15",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "more blankets on the bed",
+   "b": "no blankets on the bed",
+   "typed_options": [
+    "mbotb",
+    "nbotb"
+   ],
+   "ctx_a": [
+    "Your hands and feet are freezing."
+   ],
+   "ctx_b": [
+    "You have a fever and feel very hot."
+   ]
+  },
+  {
+   "id": "TF16",
+   "lang": "en",
+   "domain": "home",
+   "a": "start the washing machine",
+   "b": "stop the washing machine",
+   "typed_options": [
+    "stwm"
+   ],
+   "ctx_a": [
+    "The laundry basket is full."
+   ],
+   "ctx_b": [
+    "The machine is shaking and banging loudly."
+   ]
+  },
+  {
+   "id": "TF17",
+   "lang": "en",
+   "domain": "home",
+   "a": "let the dog in",
+   "b": "dont let the dog in",
+   "typed_options": [
+    "ltdi"
+   ],
+   "ctx_a": [
+    "The dog is barking at the back door."
+   ],
+   "ctx_b": [
+    "The dog is covered in mud from the garden."
+   ]
+  },
+  {
+   "id": "TF18",
+   "lang": "en",
+   "domain": "plans",
+   "a": "turn the alarm on",
+   "b": "turn the alarm off",
+   "typed_options": [
+    "ttao"
+   ],
+   "ctx_a": [
+    "You need to be up early tomorrow."
+   ],
+   "ctx_b": [
+    "It's Sunday and you can sleep in."
+   ]
+  },
+  {
+   "id": "TF19",
+   "lang": "en",
+   "domain": "food",
+   "a": "more salt on my rice",
+   "b": "no salt on my rice",
+   "typed_options": [
+    "msomr",
+    "nsomr"
+   ],
+   "ctx_a": [
+    "The rice tastes very bland."
+   ],
+   "ctx_b": [
+    "The doctor said to cut salt for your blood pressure."
+   ]
+  },
+  {
+   "id": "TF20",
+   "lang": "en",
+   "domain": "outing",
+   "a": "start the car",
+   "b": "stop the car",
+   "typed_options": [
+    "stc"
+   ],
+   "ctx_a": [
+    "We're ready to leave for the park."
+   ],
+   "ctx_b": [
+    "You feel sick from the bumpy road."
+   ]
+  },
+  {
+   "id": "TF21",
+   "lang": "en",
+   "domain": "leisure",
+   "a": "switch the tv on",
+   "b": "switch the tv off",
+   "typed_options": [
+    "stto"
+   ],
+   "ctx_a": [
+    "Your quiz show is starting."
+   ],
+   "ctx_b": [
+    "You want to sleep and the screen is too bright."
+   ]
+  },
+  {
+   "id": "TF22",
+   "lang": "en",
+   "domain": "care",
+   "a": "help me stand up",
+   "b": "dont help me stand up",
+   "typed_options": [
+    "hmsu"
+   ],
+   "ctx_a": [
+    "Your legs feel strong today."
+   ],
+   "ctx_b": [
+    "You want to try standing by yourself."
+   ]
+  },
+  {
+   "id": "TF23",
+   "lang": "en",
+   "domain": "care",
+   "a": "close the bathroom door",
+   "b": "dont close the bathroom door",
+   "typed_options": [
+    "ctbd"
+   ],
+   "ctx_a": [
+    "Visitors are in the hallway."
+   ],
+   "ctx_b": [
+    "You might need help quickly in there."
+   ]
+  },
+  {
+   "id": "TF24",
+   "lang": "en",
+   "domain": "food",
+   "a": "more water in the jug",
+   "b": "no water in the jug",
+   "typed_options": [
+    "mwitj",
+    "nwitj"
+   ],
+   "ctx_a": [
+    "The jug on your table is empty."
+   ],
+   "ctx_b": [
+    "You have to stop drinking before your scan."
+   ]
+  },
+  {
+   "id": "TF25",
+   "lang": "en",
+   "domain": "medical",
+   "a": "start the nebuliser",
+   "b": "stop the nebuliser",
+   "typed_options": [
+    "stn"
+   ],
+   "ctx_a": [
+    "Your chest feels tight and wheezy."
+   ],
+   "ctx_b": [
+    "The nebuliser is making you dizzy."
+   ]
+  },
+  {
+   "id": "TF26",
+   "lang": "en",
+   "domain": "home",
+   "a": "turn the tap on",
+   "b": "turn the tap off",
+   "typed_options": [
+    "ttto"
+   ],
+   "ctx_a": [
+    "You want to wash your hands."
+   ],
+   "ctx_b": [
+    "The sink is about to overflow."
+   ]
+  },
+  {
+   "id": "TF27",
+   "lang": "en",
+   "domain": "comfort",
+   "a": "raise my legs please",
+   "b": "dont raise my legs please",
+   "typed_options": [
+    "rmlp"
+   ],
+   "ctx_a": [
+    "Your ankles are swollen."
+   ],
+   "ctx_b": [
+    "Your hip hurts when your legs are up."
+   ]
+  },
+  {
+   "id": "TF28",
+   "lang": "en",
+   "domain": "leisure",
+   "a": "start the movie",
+   "b": "stop the movie",
+   "typed_options": [
+    "stm"
+   ],
+   "ctx_a": [
+    "Everyone has popcorn and is sitting down."
+   ],
+   "ctx_b": [
+    "The movie is too scary for you."
+   ]
+  },
+  {
+   "id": "TF29",
+   "lang": "en",
+   "domain": "home",
+   "a": "turn the porch light on",
+   "b": "turn the porch light off",
+   "typed_options": [
+    "ttplo"
+   ],
+   "ctx_a": [
+    "The night nurse is arriving after dark."
+   ],
+   "ctx_b": [
+    "It's morning and the sun is up."
+   ]
+  },
+  {
+   "id": "TF31",
+   "lang": "en",
+   "domain": "social",
+   "a": "send the photo to mum",
+   "b": "dont send the photo to mum",
+   "typed_options": [
+    "stptm"
+   ],
+   "ctx_a": [
+    "Your mother asked to see the new baby."
+   ],
+   "ctx_b": [
+    "You look unwell in that picture."
+   ]
+  },
+  {
+   "id": "TF32",
+   "lang": "en",
+   "domain": "leisure",
+   "a": "leave the music on",
+   "b": "dont leave the music on",
+   "typed_options": [
+    "ltmo"
+   ],
+   "ctx_a": [
+    "You like falling asleep to songs."
+   ],
+   "ctx_b": [
+    "The music kept you awake last night."
+   ]
+  },
+  {
+   "id": "TF33",
+   "lang": "en",
+   "domain": "care",
+   "a": "brush my hair",
+   "b": "dont brush my hair",
+   "typed_options": [
+    "bmh"
+   ],
+   "ctx_a": [
+    "Your friends are coming for tea."
+   ],
+   "ctx_b": [
+    "Your scalp is sore after the treatment."
+   ]
+  },
+  {
+   "id": "TF34",
+   "lang": "en",
+   "domain": "medical",
+   "a": "open the medicine box",
+   "b": "dont open the medicine box",
+   "typed_options": [
+    "otmb"
+   ],
+   "ctx_a": [
+    "It's time for your evening tablets."
+   ],
+   "ctx_b": [
+    "The grandchildren are playing nearby."
+   ]
+  },
+  {
+   "id": "TF36",
+   "lang": "hinglish",
+   "domain": "comfort",
+   "a": "light jalao",
+   "b": "light mat jalao",
+   "typed_options": [
+    "lj"
+   ],
+   "ctx_a": [
+    "Andhera ho gaya hai."
+   ],
+   "ctx_b": [
+    "Tum sone ja rahe ho."
+   ]
+  },
+  {
+   "id": "TF38",
+   "lang": "hinglish",
+   "domain": "medical",
+   "a": "doctor ko bulao",
+   "b": "doctor ko mat bulao",
+   "typed_options": [
+    "dkb"
+   ],
+   "ctx_a": [
+    "Seene mein dard ho raha hai?"
+   ],
+   "ctx_b": [
+    "Ab theek lag raha hai?"
+   ]
+  },
+  {
+   "id": "TF39",
+   "lang": "hinglish",
+   "domain": "leisure",
+   "a": "tv chalao",
+   "b": "tv mat chalao",
+   "typed_options": [
+    "tc"
+   ],
+   "ctx_a": [
+    "Cricket match shuru ho gaya."
+   ],
+   "ctx_b": [
+    "Sar mein dard ho raha hai."
+   ]
+  },
+  {
+   "id": "TF40",
+   "lang": "hinglish",
+   "domain": "food",
+   "a": "aur chawal do",
+   "b": "aur chawal mat do",
+   "typed_options": [
+    "acd"
+   ],
+   "ctx_a": [
+    "Abhi bhi bhook lagi hai?"
+   ],
+   "ctx_b": [
+    "Pet bhar gaya?"
+   ]
+  },
+  {
+   "id": "TF41",
+   "lang": "hinglish",
+   "domain": "social",
+   "a": "mummy ko phone karo",
+   "b": "mummy ko phone mat karo",
+   "typed_options": [
+    "mkpk"
+   ],
+   "ctx_a": [
+    "Mummy ka missed call aaya tha."
+   ],
+   "ctx_b": [
+    "Raat ke do baje hain, mummy so rahi hongi."
+   ]
+  },
+  {
+   "id": "TF42",
+   "lang": "hinglish",
+   "domain": "home",
+   "a": "darwaza band karo",
+   "b": "darwaza band mat karo",
+   "typed_options": [
+    "dbk"
+   ],
+   "ctx_a": [
+    "Bahar se thandi hawa aa rahi hai."
+   ],
+   "ctx_b": [
+    "Bhaiya abhi andar aa rahe hain."
+   ]
+  },
+  {
+   "id": "TF44",
+   "lang": "hinglish",
+   "domain": "comfort",
+   "a": "ac chalao",
+   "b": "ac mat chalao",
+   "typed_options": [
+    "ac"
+   ],
+   "ctx_a": [
+    "Bahut umas hai aaj."
+   ],
+   "ctx_b": [
+    "Tumhe zukaam ho gaya hai."
+   ]
+  },
+  {
+   "id": "TF45",
+   "lang": "hinglish",
+   "domain": "care",
+   "a": "geyser on karo",
+   "b": "geyser off karo",
+   "typed_options": [
+    "gok"
+   ],
+   "ctx_a": [
+    "Nahane ka time ho gaya."
+   ],
+   "ctx_b": [
+    "Paani bahut garam ho gaya hai."
+   ]
+  },
+  {
+   "id": "TF46",
+   "lang": "hinglish",
+   "domain": "comfort",
+   "a": "bed upar karo",
+   "b": "bed upar mat karo",
+   "typed_options": [
+    "buk"
+   ],
+   "ctx_a": [
+    "Khana khane ka time hai."
+   ],
+   "ctx_b": [
+    "Baithne se kamar mein dard ho raha hai."
+   ]
+  },
+  {
+   "id": "TF47",
+   "lang": "hinglish",
+   "domain": "leisure",
+   "a": "music chalao",
+   "b": "music mat chalao",
+   "typed_options": [
+    "mc",
+    "mmc"
+   ],
+   "ctx_a": [
+    "Bore ho rahe ho?"
+   ],
+   "ctx_b": [
+    "Abhi sona hai?"
+   ]
+  },
+  {
+   "id": "TF48",
+   "lang": "hinglish",
+   "domain": "comfort",
+   "a": "aur kambal do",
+   "b": "aur kambal mat do",
+   "typed_options": [
+    "akd"
+   ],
+   "ctx_a": [
+    "Bahut thand lag rahi hai?"
+   ],
+   "ctx_b": [
+    "Bukhaar se garmi lag rahi hai."
+   ]
+  },
+  {
+   "id": "TF50",
+   "lang": "hinglish",
+   "domain": "food",
+   "a": "garam paani do",
+   "b": "thanda paani do",
+   "typed_options": [
+    "gpd",
+    "tpd"
+   ],
+   "ctx_a": [
+    "Gale mein kharash hai."
+   ],
+   "ctx_b": [
+    "Bahut garmi lag rahi hai."
+   ]
+  },
+  {
+   "id": "TF51",
+   "lang": "hinglish",
+   "domain": "social",
+   "a": "beta ko bulao",
+   "b": "beta ko mat bulao",
+   "typed_options": [
+    "bkb"
+   ],
+   "ctx_a": [
+    "Beta ghar aa gaya hai, milna hai?"
+   ],
+   "ctx_b": [
+    "Beta office mein busy hai."
+   ]
+  },
+  {
+   "id": "TF52",
+   "lang": "hinglish",
+   "domain": "food",
+   "a": "chai banao",
+   "b": "chai mat banao",
+   "typed_options": [
+    "cb"
+   ],
+   "ctx_a": [
+    "Subah ho gayi, kuch piyoge?"
+   ],
+   "ctx_b": [
+    "Raat ko chai se neend nahi aati."
+   ]
+  },
+  {
+   "id": "TF53",
+   "lang": "en",
+   "domain": "food",
+   "a": "more gravy please",
+   "b": "no gravy please",
+   "typed_options": [
+    "mgp",
+    "ngp"
+   ],
+   "ctx_a": [
+    "The chapati is too dry to swallow."
+   ],
+   "ctx_b": [
+    "The gravy is far too spicy for you."
+   ]
+  },
+  {
+   "id": "TF54",
+   "lang": "en",
+   "domain": "food",
+   "a": "more lemon in my water",
+   "b": "no lemon in my water",
+   "typed_options": [
+    "mlimw",
+    "nlimw"
+   ],
+   "ctx_a": [
+    "The water tastes flat."
+   ],
+   "ctx_b": [
+    "Lemon makes your mouth ulcers sting."
+   ]
+  },
+  {
+   "id": "TF56",
+   "lang": "hinglish",
+   "domain": "food",
+   "a": "doodh garam karo",
+   "b": "doodh garam mat karo",
+   "typed_options": [
+    "dgk"
+   ],
+   "ctx_a": [
+    "Doodh abhi fridge se nikala hai."
+   ],
+   "ctx_b": [
+    "Doodh pehle se bahut garam hai."
+   ]
+  },
+  {
+   "id": "TF57",
+   "lang": "hinglish",
+   "domain": "medical",
+   "a": "tablet abhi do",
+   "b": "tablet abhi mat do",
+   "typed_options": [
+    "tad"
+   ],
+   "ctx_a": [
+    "Bukhaar phir se badh gaya."
+   ],
+   "ctx_b": [
+    "Doctor ne khane ke baad dene ko kaha."
+   ]
+  },
+  {
+   "id": "TF58",
+   "lang": "hinglish",
+   "domain": "care",
+   "a": "sister ko bulao",
+   "b": "sister ko mat bulao",
+   "typed_options": [
+    "skb"
+   ],
+   "ctx_a": [
+    "Pattee geeli ho gayi hai."
+   ],
+   "ctx_b": [
+    "Sirf khujli thi, ab theek hai?"
+   ]
+  }
+ ]
+}

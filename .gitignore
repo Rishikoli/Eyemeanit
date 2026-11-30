@@ -1,0 +1,69 @@
+# ---- secrets and local environment
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+*.zip
+*.bak
+weights/
+*.gguf
+*.safetensors
+
+# ---- internal planning (not public)
+PLAN.md
+docs/volunteers/OUTREACH.md
+docs/deck/
+
+# ---- Kaggle job payloads and raw downloads (copies of the repo + logs)
+kaggle/
+results/kaggle_*/
+
+# ---- Adaption raw runs, credit ledger and upload files (rebuilt by scripts; published at submission)
+adaption_runs/
+data/build*/
+
+# ---- held-out test data: stays private until the final evaluation
+data/seeds/test_*
+data/test*/
+data/stress/test_*
+data/curve/
+
+# ---- people's data: by-hand quiz and volunteer eye-gaze sessions
+results/human_sheet*.csv
+results/human_friend_key.json
+results/human*.jsonl
+data/real_gaze/sessions*.jsonl
+data/real_gaze/prompts.json
+data/personal/
+
+# ---- figures that show gate answers (only after the by-hand quiz)
+assets/after_quiz/
+
+# ---- local tools (llama.cpp binaries, converter venv)
+tools/
+
+# ---- logs and temporary render files
+*.log
+*.tmp.html
+
+# ---- fine-tuned predictions on the held-out tests: private until the final evaluation
+results/offline/*test_*
+
+# ---- drafts published only when final (model and dataset cards still have TBD numbers)
+docs/cards/
+
+# ---- one-off and private helper scripts (nothing in README, RESULTS or PLAYBOOK depends on them)
+# personal Kaggle job queue
+scripts/kaggle_queue.sh
+# slide-deck art; the deck is private (docs/deck/)
+scripts/make_deck_assets.py
+# the by-hand quiz: sheet maker and scorer; its inputs and answers are private
+scripts/human_sheet.py
+scripts/score_human.py
+
+# ---- raw generated art (sources for the deck and the cleaned playbook icons)
+assets/src/

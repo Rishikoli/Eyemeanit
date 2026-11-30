@@ -1,0 +1,26 @@
+{"id": "flip_F01_a", "raw": null, "parsed": {"candidates": ["switch on the fan", "shut the door please", "switch on the repellent"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F01_b", "raw": null, "parsed": {"candidates": ["switch on the fan", "shut the door please", "switch on the repellent"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F02_a", "raw": null, "parsed": {"candidates": ["take the brace off", "go to the park", "time for the inhaler"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F02_b", "raw": null, "parsed": {"candidates": ["take the brace off", "go to the park", "time for the inhaler"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F03_a", "raw": null, "parsed": {"candidates": ["lay me flat please", "leave the music on", "on my dry leg"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F03_b", "raw": null, "parsed": {"candidates": ["lay me flat please", "leave the music on", "on my dry leg"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F04_a", "raw": null, "parsed": {"candidates": ["give me some porridge", "near the window please", "call my wife on video"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F04_b", "raw": null, "parsed": {"candidates": ["give me some porridge", "near the window please", "call my wife on video"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F05_a", "raw": null, "parsed": {"candidates": ["cut it in half"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F05_b", "raw": null, "parsed": {"candidates": ["my arm feels numb"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F06_a", "raw": null, "parsed": {"candidates": ["leave the music on", "the mattress is too hard", "give me the inhaler"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F06_b", "raw": null, "parsed": {"candidates": ["give me the inhaler", "give me the insulin", "leave the music on"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F07_a", "raw": null, "parsed": {"candidates": ["haan adrak wali chai", "haan chadar badal do", "haan jaldi le chalo"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F07_b", "raw": null, "parsed": {"candidates": ["haan adrak wali chai", "haan chadar badal do", "haan jaldi le chalo"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F08_a", "raw": null, "parsed": {"candidates": ["very slowly", "give it after breakfast", "yes it is wet"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F08_b", "raw": null, "parsed": {"candidates": ["very slowly", "give it after breakfast", "yes it is wet"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F09_a", "raw": null, "parsed": {"candidates": ["pankha dheere chalao", "thoda paani do", "bhajan laga do"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F09_b", "raw": null, "parsed": {"candidates": ["pankha dheere chalao", "thoda paani do", "bhajan laga do"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F10_a", "raw": null, "parsed": {"candidates": ["bring my phone", "no pepper for me", "near the window please"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F10_b", "raw": null, "parsed": {"candidates": ["bring my phone", "no pepper for me", "not too hot please"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F11_a", "raw": null, "parsed": {"candidates": ["the chair is too low"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F11_b", "raw": null, "parsed": {"candidates": ["the chair is too low"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F12_a", "raw": null, "parsed": {"candidates": ["bring my phone", "rinse my mouth please", "neela kurta pehna do"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F12_b", "raw": null, "parsed": {"candidates": ["bring my phone", "rinse my mouth please", "neela kurta pehna do"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F13_a", "raw": null, "parsed": {"candidates": ["give me the painkiller", "leave the music on", "rinse my mouth please"], "safety_ambiguous": false, "ask": null}}
+{"id": "flip_F13_b", "raw": null, "parsed": {"candidates": ["rinse my mouth please", "please turn me over", "a funny movie please"], "safety_ambiguous": false, "ask": null}}

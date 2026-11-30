@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EyeMeanIt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">EyeMeanIt <span id="backend" class="badge">…</span></div>
+    <div class="controls">
+      <label>Input
+        <select id="mode">
+          <option value="mouse">Mouse dwell</option>
+          <option value="gaze">Eye gaze (webcam)</option>
+          <option value="click">Click</option>
+        </select>
+      </label>
+      <label>Dwell <input id="dwell" type="range" min="400" max="2000" step="100" value="900"> <span id="dwellOut">900 ms</span></label>
+      <label>Language
+        <select id="lang"><option value="en">English</option><option value="hinglish">Hinglish</option></select>
+      </label>
+      <button id="calibrateBtn" type="button">Calibrate</button>
+      <button id="personalBtn" type="button">My phrases</button>
+      <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="context">
+      <div id="collectBanner" class="collect-banner" hidden>
+        <div>Type the first letter of each word: <strong id="collectTarget"></strong></div>
+        <div class="muted"><span id="collectCount">0</span> saved · prompt <span id="collectIdx">0</span> of <span id="collectTotal">0</span> <span id="collectWarn"></span></div>
+      </div>
+      <label class="caregiver">Caregiver says
+        <input id="context" list="contextPresets" value="Do you want some water?" autocomplete="off">
+      </label>
+      <datalist id="contextPresets">
+        <option value="Do you want some water?">
+        <option value="Shall I turn the fan on?">
+        <option value="Are you in pain?">
+        <option value="Do you want to sit up?">
+        <option value="Should I call the nurse?">
+        <option value="Chai piyoge?">
+      </datalist>
+    </section>
+
+    <section id="board" class="board">
+      <div class="board-main">
+        <div class="typed" aria-live="polite"><span id="typed"></span><span class="cursor"></span></div>
+        <section id="keyboard" class="kb" aria-label="Keyboard"></section>
+      </div>
+      <!-- Whole replies, spoken at once. They need a longer look (data-hold), and Yes and No sit at
+           opposite ends so one gaze slip can't turn one into the other. -->
+      <section id="quick" class="quick" aria-label="Quick replies"></section>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div id="ask" class="ask" hidden></div>
+      <div id="cands" class="cands"></div>
+      <div class="result-actions">
+        <button class="key action" data-dwell data-action="retype" type="button"><span>✕ None of these: retype</span></button>
+      </div>
+      <div id="meta" class="muted meta"></div>
+    </section>
+
+    <section class="history">
+      <div class="muted">Spoken (look at one to say it again)</div>
+      <ol id="history"></ol>
+    </section>
+  </main>
+
+  <div id="calib" class="calib" hidden>
+    <div class="calib-help">
+      <h2 id="calibTitle">Calibration</h2>
+      <p id="calibText">Look at each dot and click it 5 times while looking at it. Keep your head still.</p>
+      <button id="calibCancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div id="personal" class="personal" hidden>
+    <div class="personal-box">
+      <h2>My phrases</h2>
+      <p class="muted">Your own frequent messages, one per line (names, pets, favourite foods). When the typed letters fit one, it is suggested first, marked ★. If it could flip into its opposite with one slip, EyeMeanIt still asks first. Stored only on this computer.</p>
+      <textarea id="personalText" rows="10" placeholder="bruno needs a walk&#10;call priya&#10;chai mein adrak daalo"></textarea>
+      <div class="personal-actions">
+        <button id="personalSave" type="button">Save</button>
+        <button id="personalCancel" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gazeDot" class="gaze-dot" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/webgazer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
