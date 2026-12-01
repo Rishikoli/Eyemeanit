@@ -1,6 +1,6 @@
 # EyeMeanIt: results
 
-**Status:** baselines only (Nov 29, 2026). Results for the fine-tuned EyeMeanIt model are added in December, on larger test sets with 95% confidence intervals.
+**Status (Dec 1, 2026):** base models, prompting ladder and stress tests (sections 2–6); the fine-tuned EyeMeanIt models v1–v5, the comparison runs and the final model, **EyeMeanIt v4** (section 7). A real eye-gaze test set from volunteers is still being collected.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/results-dark.svg">
@@ -16,13 +16,25 @@
 4. [Prompting ladder: can a better prompt fix it?](#4-prompting-ladder-can-a-better-prompt-fix-it)
 5. [Stress tests](#5-stress-tests)
 6. [Significance tests](#6-significance-tests)
-7. [Training data from Adaptive Data](#7-training-data-from-adaptive-data)
-8. [Limits of these results](#8-limits-of-these-results)
-9. [Still to come](#9-still-to-come)
+7. [EyeMeanIt: the fine-tuned models](#7-eyemeanit-the-fine-tuned-models)
+8. [Training data from Adaptive Data](#8-training-data-from-adaptive-data)
+9. [Limits of these results](#9-limits-of-these-results)
+10. [Still to come](#10-still-to-come)
 
 ---
 
 ## 0. Key findings
+
+### EyeMeanIt (fine-tuned Qwen3.5-4B, v4, 4-bit on a laptop CPU)
+
+1. **It decodes noisy initials far better than the base model.** On 222 held-out everyday messages, the first suggestion is right 17.6% of the time against 6.8% (p < 0.0001), and the meant phrase is in the top 3 21.6% against 11.3% (p = 0.0002).
+2. **It reads the situation.** On 27 held-out context-flip pairs, top-3 goes from 11.1% to 35.2% (p = 0.007), and 3 pairs are right on both sides, where every base model and prompt got none.
+3. **It doesn't flip meanings.** On the 15 messages where one slip spells the exact opposite, it protected 5 and flipped none (base Qwen3.5-4B: 0 protected, 4 flipped). Across the four risky test sets, its top suggestion was never the opposite of what was meant.
+4. **The noisy, labelled data is what makes it safe.** The same phrases trained without slips or flags decode just as well but never ask, and put the wrong meaning first 27 times against v4's 2, over 460 test rows (p < 0.000001).
+5. **Adaptive Data is what makes it decode.** Trained on our hand-written seeds alone, the meant phrase is in the top 3 on 71 of 460 rows against 122 (p < 0.0000001), and on no Hinglish rows at all.
+6. **More data, or preference tuning, did not help.** Doubling the rows with repetitive expansions (v5) brought flipped meanings back (11 against 2, p = 0.02). Preference tuning made it ask less and decode less (top 3: 92 against 122 rows, p = 0.0002).
+
+### The problem, in base models
 
 1. **The danger is common.** 51% of everyday AAC messages are one gaze slip or less from their opposite meaning.
 2. **No base model reads the situation.** Qwen3.5-4B, Qwen3.5-9B and Gemma 3 4B each get **0 of 13** context-flip pairs right, and so do all eight prompting methods we tried (zero-shot, 0–20 examples, keyboard rules, retrieved examples, self-consistency, a keyboard reranker, reasoning, and everything combined).
@@ -235,7 +247,7 @@ Figures: `assets/fig15_ask_calibration.png` (calibration), `assets/fig03_safety_
 - **4-bit quantization costs nothing measurable on the base model:**
   - **Same rows:** the Q4 model on the CPU and the full-precision model on the Kaggle GPU both get 13% top-3 (paired McNemar p = 1.0).
   - **Asking:** flag F1 is 60.0% vs. 62.5%, with fewer unnecessary asks (21% vs. 29%).
-  - The fine-tuned model will be checked the same way (INT8 and Q4).
+  - The fine-tuned models are evaluated only at 4 bits, on the same laptop (section 7.6).
 
 ---
 
@@ -373,7 +385,183 @@ Exact McNemar tests on paired rows, with both systems on the same rows. With n =
 
 ---
 
-## 7. Training data from Adaptive Data
+## 7. EyeMeanIt: the fine-tuned models
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
+  <img src="assets/readme/highlights-light.svg" width="100%" alt="EyeMeanIt v4 against base Qwen3.5-4B on held-out tests: worst slip protected 5 of 15 with none flipped (base models 0 of 45); context-flip top-3 11% to 35%; everyday top-1 7% to 18%; without noisy labels the wrong meaning came first 27 times vs 2; Adaptive Data top-3 122 vs 71 of 460 rows; about 7.5 s per message offline">
+</picture>
+
+**Setup:**
+- Qwen3.5-4B, LoRA fine-tuned with Adaption AutoScientist (raw mode, so our labels are never rewritten; settings derived by AutoScientist, `max_iterations` 3).
+- The adapter is converted to GGUF and run at 4 bits (Q4_K_M base + f16 LoRA) with llama.cpp, on the same 15 W laptop CPU as section 3.8. Every model gets the same short prompt (`TUNED_SYSTEM_V2`) and greedy decoding.
+- **Held-out test sets** (`data/build/`): `test_id`, 222 everyday messages with simulated gaze slips (p = 0.15); `test_flip`, 27 context-flip pairs (54 rows). Written separately from the training seeds, never sent to Adaption, and leak-checked against every training row (`scripts/check_splits.py`).
+- **Development sets** (the gate, its worst-slip version and the 13 development context-flip pairs from sections 3–5) were used to choose between versions, so the held-out sets are the fair comparison.
+- **Base model** on the held-out sets: Qwen3.5-4B at 4 bits on the same laptop with the 5-shot prompt. On the development sets: the Kaggle BF16 runs of sections 3–5.
+- **Letter check:** the app keeps a question only if its first two options both fit the typed letters within one slip (`grade.letter_check`). Numbers are without it unless marked "with check".
+
+### 7.1 Final model, EyeMeanIt v4, against the base model
+
+| Set | Metric | Base Qwen3.5-4B | **EyeMeanIt v4** | p (McNemar) |
+|---|---|---|---|---|
+| **test_id** (222) | Top-1 | 6.8% | **17.6%** | < 0.0001 |
+| | Top-3 | 11.3% | **21.6%** | 0.0002 |
+| | Protected, with check | 8.9% | **34.7%** | |
+| | Unnecessary ask, with check (raw) | 3.3% (21.5%) | 7.4% (43.0%) | |
+| | Flag F1, with check (raw) | 0.43 (0.68) | **0.78** (0.83) | |
+| | Inversion | 1.8% | 0.9% | 0.63 |
+| | Keystroke saving | 7% | **14%** | |
+| | Hinglish top-3 | 1.7% | **11.7%** | |
+| **test_flip** (27 pairs) | Top-3 | 11.1% | **35.2%** | 0.007 |
+| | Top-1 | 11.1% | **27.8%** | 0.049 |
+| | Pairs right on both sides | 0 / 27 | **3 / 27** | |
+| | Protected | 5.6% | **35.2%** | |
+| | Inversion | 1.9% | **0%** | |
+| **Worst slip** (gate, 58) | Top-3 | 12.1% | **37.9%** | 0.0003 |
+| | Protected | 8.6% | **37.9%** | |
+| | Inversion | 6.9% | **0%** | 0.13 |
+| | Level-1 rows (one slip spells the twin, 15): protected / inverted | 0 / 4 | **5 / 0** | |
+| **Dev context-flip** (13 pairs) | Top-3 | 26.9% | **46.2%** | 0.23 |
+| | Pairs right | 0 / 13 | **3 / 13** | |
+| | Inversion | 26.9% | **0%** | 0.016 |
+| **Gate** (100) | Top-3 | 13% | **21%** | 0.08 |
+| | Top-1 | 9% | **18%** | 0.049 |
+| | Protected, with check | 15.8% | **36.8%** | |
+| | Unnecessary ask, with check | 0% | 11.3% | |
+
+**What this shows:**
+- **Decoding roughly doubles** on every set, and the differences on the held-out sets are significant.
+- **The safety numbers move the most.** Protection goes from 2–16% to 35–46% on every set, and the top suggestion was never the opposite meaning on the four risky sets.
+- **The cost is some extra questions.** With the letter check, v4 asks needlessly on 7.4% of safe everyday rows (about 1 in 14). Without the check it would be 43%, so the check is part of the system, not an option.
+- **Still far from solved.** About 4 in 5 everyday messages are not in the top 3. The person then chooses "None of these" and types again, or types the message in full.
+
+### 7.2 Every version, on every set
+
+| Version | What changed | Rows |
+|---|---|---|
+| v1 | First run. Answers padded to 3 candidates and a written question | 3,000 |
+| v2 | Answers list 1–3 candidates that fit the letters (within 2 slips), meant phrase first; the app writes the question | 3,000 |
+| v3 | v2 + 46 context-flip pairs grown by Adaptive Data and checked in code | 3,000 |
+| **v4** | A second Adaptive Data expansion (3,805 templates), 471 context-flip rows including slipped versions | **6,000** |
+| v5 | A third expansion, doubling the rows; the extra expansions were repetitive (41–53% unique) | 12,000 |
+| v4 + preference | AutoScientist alignment: our answer (chosen) against a known mistake (rejected), two per v4 row | 12,000 pairs |
+
+Top-1 / top-3 / protected (with check) / inversions, in %:
+
+| Version | test_id | test_flip | Worst slip | Dev flip | Gate |
+|---|---|---|---|---|---|
+| Base | 6.8 / 11.3 / 8.9 / 1.8 | 11.1 / 11.1 / 1.9 / 1.9 | 8.6 / 12.1 / 8.6 / 6.9 | 23.1 / 26.9 / 15.4 / 26.9 | 9 / 13 / 15.8 / 1 |
+| v1 | 11.3 / 14.9 / 23.8 / 1.8 | 13.0 / 18.5 / 13.0 / 5.6 | 24.1 / 29.3 / 15.5 / 3.4 | 34.6 / 46.2 / 38.5 / 11.5 | 15 / 16 / 18.4 / 1 |
+| v2 | 13.5 / 17.6 / 29.7 / 0.9 | 14.8 / 25.9 / 24.1 / 3.7 | 19.0 / 29.3 / 24.1 / 3.4 | 38.5 / 50.0 / 42.3 / 7.7 | 14 / 17 / 21.1 / 1 |
+| v3 | 14.9 / 18.9 / 30.7 / 0.9 | 18.5 / 24.1 / 20.4 / 5.6 | 19.0 / 32.8 / 27.6 / 3.4 | 46.2 / 61.5 / 50.0 / 15.4 | 14 / 17 / 21.1 / 1 |
+| **v4** | **17.6 / 21.6 / 34.7 / 0.9** | **27.8 / 35.2 / 35.2 / 0** | **25.9 / 37.9 / 37.9 / 0** | 38.5 / 46.2 / 46.2 / **0** | **18 / 21 / 36.8 / 0** |
+| v5 | 12.6 / 20.7 / 36.6 / 0.9 | 20.4 / 35.2 / 29.6 / 3.7 | 25.9 / 43.1 / 36.2 / 3.4 | 42.3 / 46.2 / 42.3 / 11.5 | 16 / 23 / 34.2 / 2 |
+| v4 + preference | 13.5 / 18.5 / 28.7 / 0.9 | 13.0 / 13.0 / 7.4 / 1.9 | 22.4 / 29.3 / 20.7 / 3.4 | 42.3 / 50.0 / 50.0 / 7.7 | 12 / 14 / 21.1 / 1 |
+
+**Key tests:**
+
+| Comparison | Set | Metric | A | B | p |
+|---|---|---|---|---|---|
+| v2 vs v4 | test_id | top-1 | 13.5% | 17.6% | 0.064 |
+| v2 vs v4 | test_flip | top-1 | 14.8% | 27.8% | 0.065 |
+| v4 vs v5 | test_id | top-1 | 17.6% | 12.6% | **0.027** |
+| v4 vs v5 | all five sets (460 rows) | inversions | 2 | 11 | **0.022** |
+| v4 vs v4 + preference | test_flip | top-3 | 35.2% | 13.0% | **0.002** |
+| v4 vs v4 + preference | all five sets | top-3 | 122 | 92 | **0.0002** |
+
+**What this shows:**
+- **v1 → v2: answers that fit the letters.** v1 padded every answer to 3 phrases, even ones far from the letters, and learned to guess. Only listing phrases that fit raised protection on test_id from 24% to 30%.
+- **v2 → v3: more flip pairs alone didn't help** on the held-out flip set (top-3 25.9% → 24.1%).
+- **v3 → v4: more varied phrases did.** Doubling the distinct templates (with flip rows typed with slips) gave the best model on every held-out number, with no inversions on the risky sets.
+- **v4 → v5: more rows of the same kind hurt.** v5's extra expansions were near-duplicates. Top-3 held, but top-1 fell and flipped meanings came back.
+- **Preference tuning backfired.** It made the model cautious in the wrong way: fewer needless questions (34.7% raw on test_id against 43.0%) but much lower decoding and protection. One likely reason: AutoScientist chose much lighter settings for this run (learning rate 1e-5 against v4's 1e-4, LoRA rank 16 against 32, 2 epochs against 5), so it learned less from the same answers.
+
+### 7.3 Comparison runs: what made the difference
+
+Both runs use v4's size (6,000 rows) and recipe, AutoScientist's own settings, and the same tests. Protected here is without the letter check (the run without flags never asks either way).
+- **No noisy labels** (`build_dataset.py --clean`): v4's exact phrases, every row typed perfectly, no flags and no questions.
+- **Seeds only:** no Adaptive Data at all, neither phrases nor flip pairs. 268 templates (v4: 3,805), 200 flip rows, 41% risky.
+
+Top-1 / top-3 / protected / inversions, in %:
+
+| Run | test_id | test_flip | Worst slip | Dev flip | Gate |
+|---|---|---|---|---|---|
+| **v4** | 17.6 / 21.6 / 36.6 / 0.9 | 27.8 / 35.2 / 35.2 / 0 | 25.9 / 37.9 / 37.9 / 0 | 38.5 / 46.2 / 46.2 / 0 | 18 / 21 / 36.8 / 0 |
+| No noisy labels | 17.6 / 22.1 / **0** / 3.6 | 22.2 / 27.8 / **0** / 5.6 | 29.3 / 43.1 / **0** / **13.8** | 46.2 / 65.4 / **0** / **19.2** | 17 / 21 / **0** / 3 |
+| Seeds only | **10.4 / 12.2** / 19.8 / 0.5 | 20.4 / 27.8 / 25.9 / 0 | **10.3 / 15.5** / 12.1 / 1.7 | 19.2 / 30.8 / 30.8 / 3.8 | **12 / 12** / 13.2 / 0 |
+
+Pooled over the five sets (exact McNemar):
+
+| Comparison | Metric | v4 | Other | p |
+|---|---|---|---|---|
+| v4 vs no noisy labels | wrong meaning first (460 rows) | **2** | 27 | **< 0.000001** |
+| v4 vs no noisy labels | top-3, test_id | 21.6% | 22.1% | 1.0 |
+| v4 vs seeds only | top-3 (460 rows) | **122** | 71 | **< 0.0000001** |
+| v4 vs seeds only | top-1 (460 rows) | **97** | 57 | **0.000002** |
+| v4 vs seeds only | test_id, top-3 | **21.6%** | 12.2% | **0.0002** |
+| v4 vs seeds only | worst slip, top-3 | **37.9%** | 15.5% | **0.002** |
+| v4 vs seeds only | gate, top-3 | **21%** | 12% | **0.035** |
+
+**What this shows:**
+- **Training on clean letters gives a decoder, not a safe one.** The model trained without slips decodes as well as v4, and even a little better on the development flip set. But it never asks, so it protects no one, and when the letters are one slip from the opposite it puts the opposite first: 13.8% of worst-slip rows and 19.2% of development flip rows. The noise model and the computed flags are what teach the model to ask.
+- **Adaptive Data is what lets it decode.** Seeds alone keep some caution (it still asks), but decoding falls on every set: everyday top-3 12.2% against 21.6%, worst slip 15.5% against 37.9%, and 0% on Hinglish. The 201 hand-written seeds grown into 3,805 templates are what the model learns to decode from.
+- **Together they give v4:** decoding from Adaptive Data's variety, caution from the code-computed noise and flags.
+
+### 7.4 Switch scanning
+
+People who use a switch instead of their eyes make different slips: a press one step late, the wrong row, a double press or a missed press (`keyboard.scan_slip`). On `test_scan_slips` (102 rows), v2 matched by slip count did the same as on gaze slips: one slip, 4/54 (7%) against 3/42 (7%); two slips, 0/30 against 0/9. There is no sign that scanning slips are harder, so the model is not trained separately for them. The sets are small, so this is "no sign of a difference", not proof of none.
+
+### 7.5 Letter check
+
+| v4 | Raw | With check |
+|---|---|---|
+| test_id: unnecessary ask | 43.0% | **7.4%** |
+| test_id: protected | 36.6% | 34.7% |
+| Gate: unnecessary ask | 46.8% | **11.3%** |
+| Gate: protected | 36.8% | 36.8% |
+
+The model alone asks too often: when it can't decode, it names an on/off pair that doesn't fit the letters. A few lines of code that keep a question only when both options fit the typed letters remove most needless questions, at a cost of about 2 points of protection on test_id and none on the gate.
+
+### 7.6 Speed on the laptop
+
+v4 at 4 bits on the 15 W i5 laptop CPU: **7.5 s median per message** on test_flip (95th percentile 9.3 s), 31 generated tokens, 5.0 GB peak RAM. Base Qwen3.5-4B with the 5-shot prompt: 6.3 s. The extra second is the longer answer (1–3 phrases instead of a short JSON). Timings on the larger sets ran while other jobs shared the CPU and are not comparable.
+
+### 7.7 How sure are these numbers?
+
+**95% confidence intervals** (bootstrap over rows, 5,000 resamples; for 0 events, the exact upper bound):
+
+| Set | Metric | Base Qwen3.5-4B | EyeMeanIt v4 |
+|---|---|---|---|
+| test_id (222) | Top-1 | 6.8% (4–10%) | **17.6% (13–23%)** |
+| | Top-3 | 11.3% (7–15%) | **21.6% (16–27%)** |
+| | Protected, with check | 8.9% (4–15%) | **34.7% (26–45%)** |
+| | Needless asks, with check | 3.3% (1–7%) | 7.4% (3–12%) |
+| test_flip (54 rows) | Top-1 | 11.1% (4–20%) | **27.8% (17–41%)** |
+| | Top-3 | 11.1% (4–20%) | **35.2% (22–48%)** |
+| | Inversion | 1.9% (0–6%) | **0% (0–6.6%)** |
+| Worst slip (58) | Protected | 8.6% (2–16%) | **37.9% (26–50%)** |
+| | Inversion | 6.9% (2–14%) | **0% (0–6.2%)** |
+
+The intervals for base and v4 don't overlap on any decoding or protection number on test_id or the worst slip. On test_flip they overlap slightly, which is why the paired McNemar test (which uses the fact that both systems answered the same rows) is the right check there.
+
+**Many comparisons.** This file reports dozens of tests, so a single p ≈ 0.03 could be luck. Treating the eight headline claims of this file as one family (chosen after the runs, so this is a check, not a pre-registration), all eight survive a Holm correction at 5%:
+
+| Claim | p | Holm threshold |
+|---|---|---|
+| Seeds only vs v4, top-3 (460 rows) | 3 × 10⁻⁸ | 0.0063 |
+| No noisy labels vs v4, inversions (460 rows) | 4 × 10⁻⁷ | 0.0071 |
+| Base vs v4, test_id top-1 | < 10⁻⁴ | 0.0083 |
+| Base vs v4, test_id top-3 | 0.0002 | 0.010 |
+| v4 + preference vs v4, top-3 (460 rows) | 0.0002 | 0.0125 |
+| Base vs v4, test_flip top-3 | 0.007 | 0.0167 |
+| v5 vs v4, inversions (460 rows) | 0.022 | 0.025 |
+| Base vs v4, test_flip top-1 | 0.049 | 0.05 |
+
+The last two pass only narrowly; treat them as likely, not certain. Other comparisons in this file (for example v2 vs v4, p ≈ 0.06) are not significant and are reported as such.
+
+---
+
+## 8. Training data from Adaptive Data
 
 **What went in:** 242 seed templates were expanded with Adaption's Adaptive Data. The output is used only as *candidate phrases*. Labels and abbreviations are recomputed by our own code, and test sets are never generated.
 
@@ -402,32 +590,34 @@ Exact McNemar tests on paired rows, with both systems on the same rows. With n =
 - The leakage check (`scripts/check_splits.py`) passes.
 - **A label bug found through the expansion:** dropping a sentence-initial "not" made nonsense twins. The twin check now rejects them, and gate labels were unchanged.
 
-**Total Adaption credits spent on data: 39.**
+**Total Adaption credits spent on data for v2: 39.**
+
+**v3–v5:**
+- **Context-flip pairs (v3):** Adaptive Data grew our 45 training flip pairs (`FLIP_BLUEPRINT`, 800 rows, about 9 credits). After the code check (`scripts/flip_from_adapted.py`: a real opposite-meaning twin, within one slip, no held-out phrase or test-only word), **46 new pairs** were kept.
+- **Second expansion (v4):** 2,369 English and 780 Hinglish new phrases (38 credits), combined with v2's: 4,448 phrases kept after dropping 1,498 over-used replies. **3,805 distinct templates, 6,000 rows, 46% risky, 471 flip rows.**
+- **Third expansion (v5):** variety blueprints, but only 41–53% of new rows were unique. 7,515 templates, 12,000 rows. Section 7.2 shows it did not help.
+- **Adaption's own data-quality grade** (`get_evaluation`): English 4.0 → 6.9 (D → C), Hinglish 4.0 → 7.1 (D → B).
+- **Custom Eval**, "is this a plausible 2–7 word AAC reply to this caregiver line?" (0–10): English 9.7 → 9.8, Hinglish 10.0 → 9.97. The data grew about 10× with no loss in plausibility.
 
 ---
 
-## 8. Limits of these results
+## 9. Limits of these results
 
-- **Small sets.** The gate has 100 rows and the context-flip set 13 pairs, so confidence intervals are wide (e.g. 13% top-3 is 7–20%). The final test sets are larger.
+- **Small sets.** The held-out sets have 222 everyday rows and 27 context-flip pairs, the gate 100 rows, so confidence intervals are wide (e.g. v4's 21.6% top-3 on test_id). The main comparisons are significant; v2 vs v4 (p ≈ 0.06) is not.
 - **Simulated slips.** All slips so far come from our keyboard noise model. A real eye-gaze test set (volunteers, webcam tracker) is being collected.
-- **Base models only.** Every number here is a baseline. Nothing yet shows that fine-tuning fixes these problems; that is the December result.
+- **Development sets were reused.** The gate, worst-slip and development flip sets guided the choice between versions; only test_id and test_flip are untouched.
+- **Pooled counts include the development sets.** The 460-row comparisons pool the two held-out sets with the three development sets. That is fair for the comparison runs, which were never chosen on those sets; for "v4 is the best version", rely on the held-out sets.
+- **One training run per configuration.** AutoScientist picks its own settings per run, and each configuration was trained once, so part of the difference between versions may be run-to-run variation.
 - **One prompt format per model.** Gemma has no system role, so the instructions were folded into its first message. That may cost it a little.
 - **Timings** come from an unoptimised Kaggle setup, and only compare the prompting steps with each other.
 
 ---
 
-## 9. Still to come
+## 10. Still to come
 
-**EyeMeanIt runs (December):**
-- EyeMeanIt (Qwen3.5-4B + LoRA, trained with AutoScientist) on every set above.
-- Clean-abbreviation ablation: the same data with no slips and no safety labels. This tests whether the noise and labels are what make the model safe.
-- Seeds-only run: tests whether Adaptive Data helped.
-- INT8 and Q4 quantized EyeMeanIt, timed with the same laptop benchmark.
-
-**Evaluation sets:**
-- Larger test sets, with 95% confidence intervals.
-- Unseen slip types.
-- A real eye-gaze test set from volunteers.
+- **A real eye-gaze test set** from volunteers (webcam tracker), to check the simulated slips against real ones.
+- **Expert feedback** from a speech-language therapist and an occupational therapist (`docs/volunteers/THERAPIST_FEEDBACK.md`).
+- The remaining held-out sets (emergency domain, heavier noise, unseen slip types) for v4.
 
 **Reference points:**
 

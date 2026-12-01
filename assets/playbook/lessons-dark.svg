@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 977" width="1200" height="977" role="img" aria-labelledby="title desc">
 <title id="title">EyeMeanIt playbook: what went wrong, and the fix</title>
-<desc id="desc">Four lessons: padded answers taught guessing (candidates fitting the letters 82% to 100%); random order hid the context (meant phrase first 50% to 100%); check the flag in code (needless asks 73% to 13%); read your upload back (0 credits lost).</desc>
-<rect x="1" y="1" width="1198" height="708" rx="28" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<desc id="desc">Six lessons: padded answers taught guessing (candidates fitting the letters 82% to 100%); random order hid the context (meant phrase first 50% to 100%); check the flag in code (needless asks 73% to 13%); read your upload back (0 credits lost); twice the rows made it worse (wrong meaning first 2 to 11); preference tuning backfired (top-3 right 122 to 92 of 460 rows).</desc>
+<rect x="1" y="1" width="1198" height="975" rx="28" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
 <text x="60" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="3">WHAT WENT WRONG, AND THE FIX</text>
 <rect x="60" y="102" width="530" height="245" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
 <rect x="60" y="126" width="6" height="197" rx="3" fill="#58a6ff"/>
@@ -31,6 +31,20 @@
 <text x="642" y="469" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">Raw uploads rename the columns; the</text>
 <text x="642" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">first training call failed until we did.</text>
 <text x="642" y="581" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#58a6ff"><tspan font-size="58" font-weight="800">0</tspan><tspan font-size="22" font-weight="600" fill="#9198a1"> credits lost</tspan></text>
-<text x="60" y="652" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row</text>
-<text x="60" y="678" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">development set, without and with the letter check.</text>
+<rect x="60" y="636" width="530" height="245" rx="18" fill="#25171a" stroke="#6e2b2b" stroke-width="2"/>
+<rect x="60" y="660" width="6" height="197" rx="3" fill="#ff7b72"/>
+<rect x="518" y="662" width="44" height="44" rx="9" fill="#21262d" stroke="#6e2b2b" stroke-width="1.5"/><rect x="519.5" y="700" width="41" height="4" rx="2" fill="#6e2b2b" fill-opacity="0.6"/><text x="540.0" y="691" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#e6edf3" text-anchor="middle">5</text>
+<text x="92" y="694" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#e6edf3" text-anchor="start">Twice the rows, worse</text>
+<text x="92" y="736" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">v5 doubled v4 with repetitive expansions.</text>
+<text x="92" y="764" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">Wrong meaning first, 460 test rows:</text>
+<text x="92" y="848" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ff7b72"><tspan font-size="58" font-weight="800">2 → 11</tspan><tspan font-size="22" font-weight="600" fill="#9198a1"> (p = 0.02)</tspan></text>
+<rect x="610" y="636" width="530" height="245" rx="18" fill="#25171a" stroke="#6e2b2b" stroke-width="2"/>
+<rect x="610" y="660" width="6" height="197" rx="3" fill="#ff7b72"/>
+<rect x="1068" y="662" width="44" height="44" rx="9" fill="#21262d" stroke="#6e2b2b" stroke-width="1.5"/><rect x="1069.5" y="700" width="41" height="4" rx="2" fill="#6e2b2b" fill-opacity="0.6"/><text x="1090.0" y="691" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#e6edf3" text-anchor="middle">6</text>
+<text x="642" y="694" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#e6edf3" text-anchor="start">Preference tuning backfired</text>
+<text x="642" y="736" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">12,000 chosen / rejected pairs: it asked</text>
+<text x="642" y="764" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">less and protected less. Top-3 right:</text>
+<text x="642" y="848" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ff7b72"><tspan font-size="58" font-weight="800">122 → 92</tspan><tspan font-size="22" font-weight="600" fill="#9198a1"> of 460 rows</tspan></text>
+<text x="60" y="919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row</text>
+<text x="60" y="945" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">development set, without and with the letter check. 5, 6: v5 and v4 + preference vs v4, all five test sets.</text>
 </svg>

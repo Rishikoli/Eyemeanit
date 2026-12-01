@@ -197,24 +197,24 @@ function renderResults(j) {
   box.className = 'cands';
   // The banner says what kind of screen this is: a red "check" when a slip could flip the meaning,
   // a calm blue one otherwise.
-  const banner = (danger, kicker, question) => {
-    const k = document.createElement('span'); k.className = 'ask-kicker'; k.textContent = kicker;
-    const q = document.createElement('span'); q.className = 'ask-q'; q.textContent = question;
-    ask.replaceChildren(k, q);
+  const banner = (danger, question, note) => {
+    const q = document.createElement('p'); q.className = 'ask-q'; q.textContent = question;
+    const n = document.createElement('p'); n.className = 'ask-note'; n.textContent = note;
+    ask.replaceChildren(q, n);
     ask.classList.toggle('plain', !danger);
     ask.hidden = false;
   };
   if (!p || !p.candidates.length) {
-    banner(false, "Couldn't read that", 'Please retype.');
+    banner(false, "I couldn't read that.", 'Please type it again.');
   } else if (p.safety_ambiguous && p.candidates.length >= 2) {
     // A slip could flip the meaning: ask, with one big button per option.
     const [a, b] = p.candidates;
-    banner(true, 'One slip could flip this · look at the one you mean', p.ask || `${a}, or ${b}?`);
+    banner(true, p.ask || `${a}, or ${b}?`, 'One slip could change the meaning. Look at the one you mean.');
     box.classList.add('choice');
     box.append(makeKey(star(a), { action: 'say', text: a }), makeKey(star(b), { action: 'say', text: b }));
     for (const c of p.candidates.slice(2)) box.append(makeKey(star(c), { action: 'say', text: c }, 'minor'));
   } else {
-    banner(false, 'Suggestions', 'Look at the one you mean.');
+    banner(false, 'Which did you mean?', '');
     for (const c of p.candidates) box.append(makeKey(star(c), { action: 'say', text: c }));
   }
   $('meta').textContent = `typed "${S.typed.split('').join(' ')}" · ${j.backend} · ${j.ms} ms`;
@@ -650,8 +650,10 @@ function init() {
   renderTyped();
   renderCollect();
 
-  fetch('/api/config').then((r) => r.json()).then((j) => { $('backend').textContent = j.backend; })
-    .catch(() => { $('backend').textContent = 'server offline'; });
+  fetch('/api/config').then((r) => r.json()).then((j) => {
+    $('backend').textContent = j.mock ? 'Demo mode · no model' : 'Model ready · offline';
+    $('backend').title = j.backend;
+  }).catch(() => { $('backend').textContent = 'Not connected'; $('backend').classList.add('off'); });
 
   document.addEventListener('mousemove', (e) => { S.mouse = { x: e.clientX, y: e.clientY }; });
   document.addEventListener('mouseleave', () => { S.mouse = null; });
@@ -683,6 +685,11 @@ function init() {
   });
   $('calibCancel').addEventListener('click', endCalibration);
   $('settingsBtn').addEventListener('click', () => { applySettings(); $('settings').hidden = false; });
+  $('setupBtn').addEventListener('click', () => {
+    const open = $('setup').hidden;
+    $('setup').hidden = !open;
+    $('setupBtn').setAttribute('aria-expanded', String(open));
+  });
   $('settingsClose').addEventListener('click', () => { $('settings').hidden = true; });
   for (const [id, key] of [['setKey', 'keyScale'], ['setSettle', 'settle'], ['setGrace', 'grace'], ['setDebounce', 'debounce']]) {
     $(id).addEventListener('input', (e) => { SET[key] = +e.target.value; applySettings(); });

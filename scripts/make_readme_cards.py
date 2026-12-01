@@ -20,24 +20,32 @@ MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 # number may be a list of (number, label) for side-by-side stats.
 CARDS = [
     (("n>m",), "One slip flips it",
-     "15 risky messages, typed with the slip that",
-     "flips them. Base models flipped 10 of 45.",
-     [("0 / 45", "base models protected"), ("5 / 15", "EyeMeanIt v2 protected", "ours")], "", "danger"),
-    (("A", "B"), "Letter check, in code",
-     "A question survives only if both options",
-     "fit the typed letters. Protection kept.",
-     "48% → 8%", " needless asks", "ours"),
+     "15 messages typed with the exact slip that",
+     "flips them. EyeMeanIt flipped none of them.",
+     [("0 / 45", "base models protected"), ("5 / 15", "EyeMeanIt protected", "ours")], "", "danger"),
+    (("A", "B"), "Reads the situation",
+     "Same letters, two caregiver lines, opposite",
+     "meanings. 27 held-out pairs. Top-3 right:",
+     "11% → 35%", " (p = 0.007)", "ours"),
+    (("m", "s"), "Decodes noisy initials",
+     "222 held-out everyday messages, typed with",
+     "simulated gaze slips. First suggestion right:",
+     "7% → 18%", " (p < 0.0001)", "ours"),
+    (("!",), "Noisy labels make it safe",
+     "Same phrases trained without slips or flags:",
+     "it never asks. Wrong meaning first, 460 rows:",
+     "27 → 2", " (p < 0.000001)", "ours"),
+    (("+",), "Adaptive Data helped",
+     "Our hand seeds alone vs seeds grown with",
+     "Adaptive Data. Meant phrase in the top 3:",
+     "71 → 122", " of 460 rows", "ours"),
     (("CPU",), "Offline on a laptop",
      "Qwen3.5-4B at 4 bits on a 15 W Intel i5.",
      "No GPU, no internet, 5 GB of RAM.",
-     "~6 s", " per message", "ours"),
-    (("D", "B"), "Adaptive Data quality",
-     "Adaption's grade of our expanded data,",
-     "before → after. English: D → C.",
-     "D → B", " Hinglish", "ours"),
+     "~7.5 s", " per message", "ours"),
 ]
-FOOTNOTE = ("Worst slip: 15 messages; base models Qwen3.5-4B, Qwen3.5-9B, Gemma 3 4B; EyeMeanIt v2 at 4 bits on a laptop.",
-            "Protected = asked and offered the meant phrase. Letter check: 100-row development set, model v1.")
+FOOTNOTE = ("EyeMeanIt v4 (Qwen3.5-4B + LoRA, 4-bit, laptop CPU) vs base Qwen3.5-4B. Held-out tests, never seen in training;",
+            "exact McNemar tests. Worst slip: base models Qwen3.5-4B, Qwen3.5-9B, Gemma 3 4B. Protected = asked and offered the meant phrase.")
 
 THEMES = {
     "light": {
@@ -88,22 +96,22 @@ RESULTS_CARDS = [
      "6%", "", "neutral"),
 ]
 RESULTS_FOOTNOTE = ("Base models: Qwen3.5-4B, Qwen3.5-9B, Gemma 3 4B, 5-shot, on the 100-row gate and 13 context-flip pairs.",
-                    "Fine-tuned EyeMeanIt results are added in December.")
+                    "EyeMeanIt's own results are in the panel at the top of the README and in section 7.")
 RESULTS_DESC = ("Six cards. 51% of everyday messages are one slip or less from their opposite. 0 of 13 context-flip "
                 "pairs right for every base model and prompting method. Top-3 falls from 15-22% to 0-3% after one "
                 "slip. The best-ranking method flips 31% of meanings. Qwen3.5-9B's '1%, don't ask' rows needed a "
                 "question 36% of the time. People decoding by hand got 6% top-3.")
 
-# PLAYBOOK.md panels. Numbers from the v2 build and the gate (Nov 30); update with the final run.
+# PLAYBOOK.md panels. Recipe numbers from the v4 build (the final model, Dec 1); lessons 1-3 from v1/v2, 5-6 from the v4/v5/preference comparison.
 PLAYBOOK_RECIPE = [
     (("1",), "Write seeds by hand",
      "201 short replies, each with a caregiver",
      "line, in English and Hinglish.",
      "201", " templates", "ours"),
     (("2",), "Grow with Adaptive Data",
-     "Adaption expands them about 10× in the",
+     "Adaption expands them about 19× in the",
      "same style; code filters every row.",
-     "~10×", " more templates", "ours"),
+     "~19×", " more templates", "ours"),
     (("3",), "Compute every label",
      "initials → keyboard slips → opposite",
      "twins → flag. Nothing is guessed.",
@@ -138,6 +146,14 @@ PLAYBOOK_LESSONS = [
      "Raw uploads rename the columns; the",
      "first training call failed until we did.",
      "0", " credits lost", "ours"),
+    (("5",), "Twice the rows, worse",
+     "v5 doubled v4 with repetitive expansions.",
+     "Wrong meaning first, 460 test rows:",
+     "2 → 11", " (p = 0.02)", "danger"),
+    (("6",), "Preference tuning backfired",
+     "12,000 chosen / rejected pairs: it asked",
+     "less and protected less. Top-3 right:",
+     "122 → 92", " of 460 rows", "danger"),
 ]
 
 STACK = [
@@ -189,14 +205,15 @@ def keycaps(right: int, top: int, keys: tuple[str, ...], c: dict, edge: str) -> 
     return "".join(out)
 
 
-HIGHLIGHTS_DESC = ("Four cards. One slip flips it: on 15 risky messages typed with the slip that flips them, three "
-                   "base models protected the user in 0 of 45 tries and silently flipped the meaning in 10 of 45; "
-                   "EyeMeanIt v2 protected 5 of 15. Letter "
-                   "check: needless questions 48% to 8% with protection kept. Offline: about 6 seconds per message on "
-                   "a 15 W laptop CPU. Adaptive Data: Hinglish data quality grade D to B, English D to C.")
+HIGHLIGHTS_DESC = ("Six cards, EyeMeanIt v4 against base Qwen3.5-4B on held-out tests. One slip flips it: on 15 "
+                   "messages typed with the slip that flips them, base models protected the user in 0 of 45 tries; "
+                   "EyeMeanIt protected 5 of 15 and flipped none. Context-flip top-3 11% to 35%. Everyday top-1 7% to "
+                   "18%. Trained without noisy labels, the model put the wrong meaning first 27 times vs 2. Adaptive "
+                   "Data: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone. About 7.5 s per message "
+                   "offline on a 15 W laptop CPU.")
 
 
-def highlights(c: dict, cards=None, heading="MEASURED SO FAR", title="EyeMeanIt: what we measured so far",
+def highlights(c: dict, cards=None, heading="MEASURED · HELD-OUT TESTS", title="EyeMeanIt: what we measured",
                desc=HIGHLIGHTS_DESC, footnote=None) -> str:
     cards = cards or CARDS
     foot = footnote or FOOTNOTE
@@ -281,25 +298,26 @@ def main() -> None:
         if name == "light":  # brutalist set for PLAYBOOK.md (one theme: it is a poster-like panel)
             for kind, cards, head, ttl, foot in (
                     ("recipe", PLAYBOOK_RECIPE, "THE RECIPE IN SIX STEPS", "EyeMeanIt playbook: the recipe in six steps",
-                     ("Numbers from the v2 build (Nov 30). Each step is one script; the commands are in the playbook.",)),
+                     ("Numbers from the v4 build (Dec 1), the final model. Each step is one script; the commands are in the playbook.",)),
                     ("lessons", PLAYBOOK_LESSONS, "WHAT WENT WRONG, AND THE FIX", "EyeMeanIt playbook: what went wrong, and the fix",
                      ("Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row",
-                      "development set, without and with the letter check."))):
+                      "development set, without and with the letter check. 5, 6: v5 and v4 + preference vs v4, all five test sets."))):
                 (pb / f"{kind}-brutal.svg").write_text(highlights(BRUTAL, cards, head, ttl, ttl, foot), encoding="utf-8")
         (pb / f"recipe-{name}.svg").write_text(highlights(
             c, PLAYBOOK_RECIPE, "THE RECIPE IN SIX STEPS", "EyeMeanIt playbook: the recipe in six steps",
-            "Six steps: write 201 seed templates by hand; grow them about 10x with Adaptive Data and filter in code; "
+            "Six steps: write 201 seed templates by hand; grow them about 19x with Adaptive Data and filter in code; "
             "compute every label in code; lock 640 held-out test rows that never go to Adaption; train with "
             "AutoScientist, about an hour per run; grade every system with one grader.",
-            ("Numbers from the v2 build (Nov 30). Each step is one script; the commands are in the playbook.",)),
+            ("Numbers from the v4 build (Dec 1), the final model. Each step is one script; the commands are in the playbook.",)),
             encoding="utf-8")
         (pb / f"lessons-{name}.svg").write_text(highlights(
             c, PLAYBOOK_LESSONS, "WHAT WENT WRONG, AND THE FIX", "EyeMeanIt playbook: what went wrong, and the fix",
-            "Four lessons: padded answers taught guessing (candidates fitting the letters 82% to 100%); random "
+            "Six lessons: padded answers taught guessing (candidates fitting the letters 82% to 100%); random "
             "order hid the context (meant phrase first 50% to 100%); check the flag in code (needless asks 73% to "
-            "13%); read your upload back (0 credits lost).",
+            "13%); read your upload back (0 credits lost); twice the rows made it worse (wrong meaning first 2 to "
+            "11); preference tuning backfired (top-3 right 122 to 92 of 460 rows).",
             ("Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row",
-             "development set, without and with the letter check.")),
+             "development set, without and with the letter check. 5, 6: v5 and v4 + preference vs v4, all five test sets.")),
             encoding="utf-8")
         (OUT / f"results-{name}.svg").write_text(
             highlights(c, RESULTS_CARDS, "THE PROBLEM IN NUMBERS · BASE MODELS",

@@ -46,5 +46,5 @@
 <text x="642" y="764" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">hand (base Qwen3.5-4B: 10%). Top-3 right:</text>
 <text x="642" y="848" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#e6edf3"><tspan font-size="58" font-weight="800">6%</tspan><tspan font-size="22" font-weight="600" fill="#9198a1"></tspan></text>
 <text x="60" y="919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Base models: Qwen3.5-4B, Qwen3.5-9B, Gemma 3 4B, 5-shot, on the 100-row gate and 13 context-flip pairs.</text>
-<text x="60" y="945" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Fine-tuned EyeMeanIt results are added in December.</text>
+<text x="60" y="945" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">EyeMeanIt's own results are in the panel at the top of the README and in section 7.</text>
 </svg>

@@ -40,6 +40,20 @@ DEFAULT_MODEL = "Qwen/Qwen3.5-4B"
 # brand_controls.blueprint: the system prompt for every generated completion. Without it, the pilot
 # (Nov 28, dataset 51c3b235) answered each caregiver line as an expert assistant: median ~115 words,
 # 0 of 671 rows usable as AAC replies. Examples here use no gate / context-flip / test phrase.
+# v5: same AAC style, pushed harder for variety (v4 lost 1,498 generated replies as over-used repeats).
+VARIETY = (" Every reply must be different from the others: never reuse a reply, vary the opening word, and cover "
+           "requests, refusals, feelings, people, objects, places, times and corrections.")
+AAC_BLUEPRINT_V5 = None  # set below, after AAC_BLUEPRINT
+HINGLISH_BLUEPRINT = (
+    "Write ONLY the reply of a person who cannot speak and types with their eyes on an AAC device, answering "
+    "their caregiver in natural Hinglish (Hindi in Roman letters, with everyday English words where people "
+    "really use them). Rules: first person; 2 to 7 words; all lowercase; no punctuation except an apostrophe; "
+    "no digits. Use natural Hindi word order: 'paani do', 'pankha band karo', 'abhi mat karo', never 'karo "
+    "paani'. Never explain or give advice. Vary the replies like a real person: requests, refusals ('nahi abhi "
+    "nahi'), feelings ('thoda dard hai'), people ('beta ko bulao'), corrections ('thoda aur upar'), times "
+    "('shaam ko'). Never reuse a reply; vary the first word; do not start most replies with 'haan'."
+)
+
 # v3: new training context-flip pairs, grown from our 45 hand-written TRAINING pairs (never dev or test).
 # One row = one pair. Code keeps only real one-slip opposite pairs; labels are still computed, not generated.
 FLIP_BLUEPRINT = (
@@ -154,6 +168,18 @@ class Adaption:
             self.wait_dataset(res.dataset_id)
         return res.dataset_id
 
+    def upload_preference(self, path: str | Path, name: str | None = None, wait: bool = True) -> str:
+        """Raw preference upload: `prompt`, `chosen`, `rejected` columns (scripts/build_preference.py). Free."""
+        path = Path(path)
+        kw: dict[str, Any] = {"name": name or path.stem, "processing_mode": "raw",
+                              "column_mapping": {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"}}
+        res = self.sdk.datasets.upload_file(path, **kw)
+        self._log("upload_preference", dataset_id=res.dataset_id, file=str(path), name=kw["name"],
+                  sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        if wait:
+            self.wait_dataset(res.dataset_id)
+        return res.dataset_id
+
     def wait_dataset(self, dataset_id: str, timeout: float = 3600) -> dict:
         st = self.sdk.datasets.wait_for_completion(dataset_id, timeout=timeout)
         if st.status == "failed":
@@ -242,7 +268,8 @@ class Adaption:
     def train(self, dataset_id: str, name: str, model: str = DEFAULT_MODEL, max_iterations: int = 3,
               target_win_rate: float | None = None, hyperparams: dict | None = None,
               prompt: str = "original_prompt", completion: str = "original_completion",
-              yes: bool = False) -> str:
+              yes: bool = False, training_method: str = "instruction",
+              chosen: str | None = None, rejected: str | None = None) -> str:
         """Start an AutoScientist LoRA run. A raw upload stores our `prompt`/`completion` columns as
         `original_prompt`/`original_completion` (checked Nov 29 by downloading it), hence the defaults. No augmentation (augmentation_* left at 0), since
         platform-generated rows would carry no labels. The API gives no price quote, so yes=True
@@ -250,9 +277,14 @@ class Adaption:
         if not yes:
             raise CreditGuard("AutoScientist has no price quote in the API. Check the credit balance in the "
                               "dashboard, then call again with yes=True.")
+        mapping: dict[str, Any] = {"prompt": prompt}
+        if training_method == "alignment":  # preference pairs: supervised on chosen, then preference
+            mapping |= {"chosen": chosen, "rejected": rejected}
+        else:
+            mapping["completion"] = completion
         kw: dict[str, Any] = {
-            "dataset_id": dataset_id, "model": model, "training_method": "instruction",
-            "column_mapping": {"prompt": prompt, "completion": completion},
+            "dataset_id": dataset_id, "model": model, "training_method": training_method,
+            "column_mapping": mapping,
             "max_iterations": max_iterations, "idempotency_key": self._key("train", dataset_id, name, model),
         }
         if target_win_rate is not None:
@@ -282,3 +314,5 @@ class Adaption:
         self._log("download_model", experiment_id=experiment_id, dir=str(out_dir),
                   sha256=hashlib.sha256(tgz.read_bytes()).hexdigest())
         return out_dir
+
+AAC_BLUEPRINT_V5 = AAC_BLUEPRINT + VARIETY

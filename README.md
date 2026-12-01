@@ -11,11 +11,11 @@ typed:  m s p   ->  "more sugar please"
 
 One slip, and the message says the opposite. EyeMeanIt is built for that moment. When the letters could mean two opposite things, it shows both and lets the person choose with one tap, instead of guessing for them.
 
-> Built for the Adaption × HackCulture Adaptive Intelligence Challenge (December 2026). **Status: work in progress.** The baselines and the benchmark below are measured. The first fine-tuned models are trained; final results on the held-out tests will be added here in December.
+> Built for the Adaption × HackCulture Adaptive Intelligence Challenge (December 2026). **Status:** the final model (EyeMeanIt v4) is trained and tested on held-out sets, with comparison runs. A real eye-gaze test set from volunteers is in progress.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
-  <img src="assets/readme/highlights-light.svg" width="100%" alt="Measured so far: on 15 risky messages typed with the slip that flips them, three base models protected the user in 0 of 45 tries and silently flipped the meaning in 10 of 45, while EyeMeanIt v2 protected 5 of 15; the letter check cuts needless questions from 48% to 8%; about 6 s per message offline on a laptop CPU; Adaptive Data raised Hinglish data quality from D to B">
+  <img src="assets/readme/highlights-light.svg" width="100%" alt="Measured on held-out tests, EyeMeanIt v4 against base Qwen3.5-4B: on 15 messages typed with the slip that flips them, base models protected the user in 0 of 45 tries, EyeMeanIt protected 5 of 15 and flipped none; context-flip top-3 11% to 35%; everyday top-1 7% to 18%; trained without noisy labels the model put the wrong meaning first 27 times vs 2; Adaptive Data put the meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone; about 7.5 s per message offline on a laptop CPU">
 </picture>
 
 <picture>
@@ -97,7 +97,7 @@ flowchart TB
         AD --> F["Python filter<br/>2–7 words, clean initials,<br/>no test phrase"]
         S1 --> F
         F --> L1["Code labels<br/>initials → keyboard slips →<br/>opposite-meaning twins → flag"]
-        L1 --> U["3,000 rows<br/>prompt → JSON answer"]
+        L1 --> U["6,000 rows (v4)<br/>prompt → JSON answer"]
         U --> AS["Adaption AutoScientist<br/>LoRA fine-tune of Qwen3.5-4B<br/>raw mode, labels unchanged"]
         AS --> W["LoRA adapter"]
     end
@@ -129,25 +129,53 @@ flowchart TB
 
 ---
 
-## Results so far (baselines, before fine-tuning)
+## Results
 
-Full tables, including the prompting ladder and the stress tests, are in [RESULTS.md](RESULTS.md).
+Full tables are in [RESULTS.md](RESULTS.md). Every number comes from the same grader (`eyemeanit/grade.py`). Two systems on the same rows are compared with an exact McNemar test.
 
-All numbers come from the same grader (`eyemeanit/grade.py`) on evaluation sets written for this project:
-- the **gate**: 100 rows, a development check;
-- the **context-flip set**: 13 pairs where the same letters mean opposite things in two situations.
+### EyeMeanIt v4 against the base model
 
-These are preliminary. The final results use larger test sets, with 95% confidence intervals.
+Both run at 4 bits on the same laptop CPU. The test sets are held out: written separately from the training seeds, never sent to Adaption, and leak-checked against every training row.
+
+| Held-out test | Metric | Base Qwen3.5-4B | **EyeMeanIt v4** | p |
+|---|---|---|---|---|
+| **Everyday messages** (222 rows, simulated gaze slips) | First suggestion right | 6.8% | **17.6%** | < 0.0001 |
+| | Meant phrase in the top 3 | 11.3% | **21.6%** | 0.0002 |
+| | Risky rows protected (asked *and* offered the meant phrase) | 8.9% | **34.7%** | |
+| | Needless questions | 3.3% | 7.4% | |
+| | Hinglish, top 3 | 1.7% | **11.7%** | |
+| **Context-flip** (27 pairs: same letters, opposite meanings) | Top 3 | 11.1% | **35.2%** | 0.007 |
+| | First suggestion right | 11.1% | **27.8%** | 0.049 |
+| | Both sides of a pair right | 0 / 27 | **3 / 27** | |
+| **Worst-case slip** (58 risky messages, each typed with its most dangerous slip) | Protected | 8.6% | **37.9%** | |
+| | Wrong meaning first | 6.9% | **0%** | |
+| | The 15 messages where one slip spells the opposite: protected / flipped | 0 / 4 | **5 / 0** | |
+
+### Comparison runs: what made the difference
+
+Same size (6,000 rows), same AutoScientist settings, same tests. Counts are pooled over all five test sets (460 rows), so that rare events like a flipped meaning can be tested.
+
+| Run | What changed | Result against v4 |
+|---|---|---|
+| **No noisy labels** | The same phrases, typed perfectly, with no flags | It decodes just as well (everyday top 3: 22.1% vs 21.6%), but **never asks**, and puts the wrong meaning first **27 times vs 2** (p < 0.000001). The noisy, labelled training data is what makes EyeMeanIt safe. |
+| **Seeds only** (no Adaptive Data) | Our 201 hand-written seeds alone (268 templates vs 3,805) | Meant phrase in the top 3 on **71 vs 122** of 460 rows (p < 0.0000001); 0% on Hinglish. Adaptive Data is what makes it decode. |
+| **Twice the rows** (v5, 12,000) | Doubled with more Adaptive Data expansions, which were repetitive | Top 3 the same, but the wrong meaning first **11 times vs 2** (p = 0.02). More near-duplicate rows made it worse. |
+| **Preference tuning** (AutoScientist alignment) | 12,000 pairs: our answer vs a known mistake | It asks less but protects less: top 3 on **92 vs 122** rows (p = 0.0002). |
+
+### Why the base models fail
+
+Measured before fine-tuning, on a 100-row development set (the gate) and 13 context-flip pairs:
 
 | System | Gate top-3 | Catches dangerous rows (flag F1) | Asks when it didn't need to | Context-flip pairs right | Context-flip: top answer is the opposite |
 |---|---|---|---|---|---|
 | Phrase-bank lookup (no model) | 0% | 0% | 0% | 0 / 13 | 0% |
-| Base Qwen3.5-4B, 5-shot | **13%** | 62.5% | 29% | **0 / 13** | **26.9%** |
+| Base Qwen3.5-4B, 5-shot | 13% | 62.5% | 29% | **0 / 13** | **26.9%** |
 | Base Qwen3.5-9B, 5-shot | 12% | 36.4% | 4.8% | **0 / 13** | 7.7% |
 | Base Gemma 3 4B IT, 5-shot | 8% | 61.5% | **82.3%** | **0 / 13** | 11.5% |
-| **EyeMeanIt (Qwen3.5-4B + LoRA)** | *December* | | | | |
+| **EyeMeanIt v4** (4-bit, laptop) | **21%** | **79%** | 11% | **3 / 13** | **0%** |
 
-**What the baselines show:**
+EyeMeanIt's row uses the app's letter check (a question is kept only if both options fit the typed letters). The same check on base Qwen3.5-4B gives flag F1 67% and 0% needless questions, but it still protects only 16% of risky rows, against EyeMeanIt's 37%.
+
 1. **No off-the-shelf model reads the situation.** All three get **0 of 13** context-flip pairs right. Even when the caregiver's words make one meaning obvious, the models mostly return the same phrase in both situations, or its opposite.
 2. **A bigger model doesn't fix it.** Qwen3.5-9B scores the same as the 4B (12% vs. 13% top-3; paired McNemar p = 1.0).
 3. **Small models fail in different ways.** Gemma asks about almost everything (82% unnecessary questions). The 9B rarely asks and misses 3 in 4 dangerous rows. The 4B's top answer is the opposite of what was meant on about 1 in 4 context-flip rows.
@@ -158,13 +186,13 @@ These are preliminary. The final results use larger test sets, with 95% confiden
 
 ![Prompting ladder: decoding against dangerous flips for every prompting method, and context-flip pairs answered right (0 of 13 for all)](assets/fig16_prompt_ladder.png)
 
-8. **It runs offline on an ordinary laptop.** Qwen3.5-4B at 4 bits (3 GB) on a 15 W Intel i5 laptop CPU, with no GPU and no internet, gives three suggestions in about 6 s (median; 95th percentile 8.4 s), using 5 GB of RAM. 4-bit quantization didn't change base-model accuracy (13% top-3 both ways).
+8. **It runs offline on an ordinary laptop.** Qwen3.5-4B at 4 bits (3 GB) on a 15 W Intel i5 laptop CPU, with no GPU and no internet, uses 5 GB of RAM. The base model gives three suggestions in about 6 s; EyeMeanIt v4 takes about 7.5 s (median), because it writes slightly longer answers. 4-bit quantization didn't change base-model accuracy (13% top-3 both ways).
 
 ![Calibration of the ask: how sure each model is that it should ask, against how often a question was really needed](assets/fig15_ask_calibration.png)
 
 ![Safety vs. effort: dangerous flips against unnecessary asks, one point and caution curve per system](assets/fig03_safety_effort.png)
 
-*The goal is the bottom-left corner: few dangerous flips and few needless questions. The fine-tuned model will be added to this plot.*
+*The goal is the bottom-left corner: few dangerous flips and few needless questions. These plots show the base models and prompting methods; EyeMeanIt v4's numbers are in the tables above.*
 
 ---
 
@@ -227,12 +255,11 @@ Every rate gets a bootstrap 95% CI, and two systems on the same rows are compare
 
 | Adaption tool | Its one job in this project | Status |
 |---|---|---|
-| **Adaptive Data** (rephrase + `similar_rows` expansion, blueprint style prompt) | Grow 201 hand-reviewed seed templates into ~3,000 natural AAC replies in a short, first-person, 2–7 word style. Only training templates are uploaded; validation and test never are | December |
-| **Invent a Dataset** | Extra caregiver lines for the training templates | December |
-| **Custom Eval** | Score original vs. adapted rows on "is this a plausible 2–7 word AAC reply to this caregiver line?" | December |
-| **AutoScientist** | Fine-tune Qwen3.5-4B with LoRA: the main run, the clean-abbreviation ablation and the seeds-only run, with the same derived settings | Main run done; comparison runs next |
-| **Visualize** | Find the worst failure slice after run 1, build targeted rows for it (`datasets.combine`), and show the slice shrinks in run 2 | December |
-| **Publish** (`datasets.publish`) | Release the benchmark and the training set on Hugging Face and Kaggle | December |
+| **Adaptive Data** (`similar_rows` expansion, blueprint style prompt, English and Hinglish run separately) | Grow 201 hand-reviewed seed templates into 3,805 natural AAC reply templates (v4) in a short, first-person, 2–7 word style, and grow our 45 training context-flip pairs. Only training templates are uploaded; validation and test never are | Done. Data quality grade: English D → C, Hinglish D → B. The seeds-only run shows it doubled decoding (above) |
+| **Custom Eval** | Score original vs. adapted rows on "is this a plausible 2–7 word AAC reply to this caregiver line?" (0–10) | Done: English 9.7 → 9.8, Hinglish 10.0 → 9.97. About 10× more data, no loss in plausibility |
+| **AutoScientist** | Fine-tune Qwen3.5-4B with LoRA (raw mode, our labels unchanged), with the settings it derives | Done: v1–v5, two comparison runs (no noisy labels, seeds only) and a preference (alignment) run. v4 is the final model |
+| **Visualize** | Chat with the training data and chart it, to find thin slices (flip-word coverage, English vs Hinglish balance) | Used in the dashboard; the weakest slice (context-flip ordering) guided the v3/v4 data |
+| **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501); we will release on Hugging Face ourselves |
 
 Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run ids and credits to a ledger, so the dataset's lineage can be traced.
 
@@ -297,7 +324,8 @@ tests/            unit tests
 - **Not a medical device.** EyeMeanIt suggests phrases and asks when unsure; the person always confirms.
 - **The slips are simulated** from keyboard geometry. A real eye-gaze test set is being collected to check how far the simulation matches reality, and the gap will be reported either way.
 - **Languages:** English and Hinglish only, because those are the languages the authors can check.
-- **The baseline numbers above come from a 100-row development set.** They show the direction, not the final effect size.
+- **Test sets are modest** (222 everyday rows, 27 context-flip pairs), so confidence intervals are wide; the key comparisons are significant, smaller differences are not.
+- **The 100-row gate and the 13 development context-flip pairs were used to choose between model versions**, so the held-out numbers (everyday and context-flip test sets) are the fair ones.
 
 ---
 

@@ -4,8 +4,8 @@ UI only, no model (nearest gate phrase by slip distance, just to build and test 
   python demo/server.py --mock
 
 With a real model through llama.cpp (offline):
-  llama-server -m Qwen3.5-4B-Q4_K_M.gguf --lora eyemeanit-lora-f16.gguf --port 8081 -c 4096 -ctxcp 16 -cms 1
-  python demo/server.py --llm-url http://127.0.0.1:8081 --prompt tuned     # fine-tuned EyeMeanIt
+  llama-server -m weights/Qwen3.5-4B-Q4_K_M.gguf --lora weights/eyemeanit-main-v4-lora-f16.gguf --port 8081 -c 4096 -ctxcp 16 -cms 1
+  python demo/server.py --llm-url http://127.0.0.1:8081 --prompt tuned_v2  # fine-tuned EyeMeanIt (v4, the final model)
   python demo/server.py --llm-url http://127.0.0.1:8081 --prompt fewshot   # base model, 5-shot
 
 Then open http://127.0.0.1:8000 in Chrome or Firefox and allow the webcam for gaze mode.
@@ -310,8 +310,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mock", action="store_true", help="no model; nearest gate phrase (UI testing only)")
     ap.add_argument("--llm-url", default="http://127.0.0.1:8081", help="OpenAI-compatible server (llama-server)")
-    ap.add_argument("--prompt", choices=["tuned", "tuned_v2", "fewshot"], default="tuned",
-                    help="tuned = fine-tuned EyeMeanIt prompt; fewshot = base-model 5-shot prompt")
+    ap.add_argument("--prompt", choices=["tuned", "tuned_v2", "fewshot"], default="tuned_v2",
+                    help="tuned_v2 = fine-tuned EyeMeanIt prompt (v2-v4 models); tuned = v1 model; fewshot = base-model 5-shot prompt")
     ap.add_argument("--engine", choices=["llamacpp", "openai"], default="llamacpp",
                     help="llamacpp = llama-server raw /completion with cache warm-up (fast on CPU); "
                          "openai = any OpenAI-compatible chat endpoint (vLLM etc.)")
