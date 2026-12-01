@@ -40,6 +40,7 @@ DEMO = ROOT / "demo"
 PROMPTS = ROOT / "data/real_gaze/prompts.json"
 SESSIONS = ROOT / "data/real_gaze/sessions.jsonl"
 PERSONAL = ROOT / "data/personal/phrases.json"  # the user's own phrases; stays on this computer
+GAZE_CHECKS = ROOT / "data/personal/gaze_checks.jsonl"  # gaze-test coordinates only (no video); stays here
 LANGS = {"en", "hinglish"}
 MAX_TYPED = 20
 MAX_BODY = 200_000
@@ -292,6 +293,19 @@ class Handler(SimpleHTTPRequestHandler):
 
         if self.path == "/api/personal":
             return self._json(200, {"phrases": save_personal(body.get("phrases"))})
+
+        if self.path == "/api/gazecheck":  # the 5-dot gaze test: screen coordinates only, for tuning the tracker
+            pts = body.get("targets")
+            if not isinstance(pts, list) or not 1 <= len(pts) <= 20:
+                return self._json(400, {"error": "targets: 1-20 expected"})
+            rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), **{k: body.get(k) for k in ("screen", "key_px", "summary")},
+                   "targets": [{"tx": float(p["tx"]), "ty": float(p["ty"]),
+                                "samples": [[float(a), float(b), float(c)] for a, b, c in (p.get("samples") or [])[:400]]}
+                               for p in pts]}
+            GAZE_CHECKS.parent.mkdir(parents=True, exist_ok=True)
+            with GAZE_CHECKS.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec) + "\n")
+            return self._json(200, {"ok": True})
 
         if self.path == "/api/collect":
             try:

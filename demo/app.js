@@ -472,7 +472,7 @@ function calibrate() {
   c.hidden = false;
   c.querySelectorAll('.cdot').forEach((d) => d.remove());
   try { webgazer.clearData(); } catch (e) { /* nothing yet */ }
-  S.gazeBias = null;
+  S.gazeMap = null;
   setVideo(true);
   $('calibTitle').textContent = 'Calibration';
   $('calibText').textContent = 'Centre your face in the camera box. Look at each orange dot and click it 5 times while looking at it. Keep your head still.';
@@ -496,42 +496,108 @@ function calibrate() {
   }
 }
 
+// Gaze test after calibration: 5 dots where the keyboard is, about 2 s each. From them we fit a correction map
+// (affine: fixes a shifted, stretched or tilted tracker), judge each dot with a map fitted on the other four (so the
+// number isn't flattered), and save the coordinates only (no video) to data/personal/gaze_checks.jsonl for tuning.
+const CHECK_DOTS = [[50, 52], [14, 28], [86, 28], [14, 82], [86, 82]];  // % of the screen
+const CHECK_MS = 2200, CHECK_SKIP = 600;
+
+function fitAffine(pairs) {  // least squares (mx, my) -> (tx, ty); null if degenerate or implausible
+  const solve3 = (A, b) => {
+    const m = A.map((r, i) => [...r, b[i]]);
+    for (let c = 0; c < 3; c++) {
+      let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
+      [m[c], m[p]] = [m[p], m[c]];
+      if (Math.abs(m[c][c]) < 1e-9) return null;
+      for (let r = 0; r < 3; r++) if (r !== c) { const f = m[r][c] / m[c][c]; for (let k = c; k < 4; k++) m[r][k] -= f * m[c][k]; }
+    }
+    return [0, 1, 2].map((i) => m[i][3] / m[i][i]);
+  };
+  const AtA = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], Atx = [0, 0, 0], Aty = [0, 0, 0];
+  for (const { m, t } of pairs) {
+    const v = [m.x, m.y, 1];
+    for (let i = 0; i < 3; i++) { Atx[i] += v[i] * t.x; Aty[i] += v[i] * t.y; for (let j = 0; j < 3; j++) AtA[i][j] += v[i] * v[j]; }
+  }
+  const px = solve3(AtA, Atx), py = solve3(AtA, Aty);
+  if (!px || !py || px[0] < 0.4 || px[0] > 2.5 || py[1] < 0.4 || py[1] > 2.5) return null;
+  return { a: px[0], b: px[1], c: px[2], d: py[0], e: py[1], f: py[2] };
+}
+
+function offsetMap(pairs) {
+  const dx = pairs.reduce((s, p) => s + p.t.x - p.m.x, 0) / pairs.length;
+  const dy = pairs.reduce((s, p) => s + p.t.y - p.m.y, 0) / pairs.length;
+  return { a: 1, b: 0, c: dx, d: 0, e: 1, f: dy };
+}
+
+const applyMap = (M, p) => (M ? { x: M.a * p.x + M.b * p.y + M.c, y: M.d * p.x + M.e * p.y + M.f } : p);
+
+function smoothed(samples) {  // what typing sees: the median of each 500 ms window
+  const med = (xs) => { const v = xs.slice().sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  return samples.map((s) => {
+    const w = samples.filter((q) => q.t <= s.t && s.t - q.t < SMOOTH_MS);
+    return { x: med(w.map((q) => q.x)), y: med(w.map((q) => q.y)) };
+  });
+}
+
 function measureAccuracy() {
   const c = $('calib');
   c.querySelectorAll('.cdot').forEach((d) => d.remove());
+  $('calibTitle').textContent = 'Gaze test';
+  $('calibText').textContent = 'Look at each blue dot until it moves. Keep your head still. Do not move the mouse.';
+  const dots = CHECK_DOTS.map(([x, y]) => ({ tx: (x / 100) * innerWidth, ty: (y / 100) * innerHeight, samples: [] }));
+  let i = -1;
   const t = document.createElement('div');
   t.className = 'cdot target';
-  t.style.left = '50%';
-  t.style.top = '50%';
   c.append(t);
-  $('calibTitle').textContent = 'Accuracy check';
-  $('calibText').textContent = 'Look at the blue dot for 3 seconds. Do not move the mouse.';
-  setTimeout(() => { S.measure = []; }, 700);
-  setTimeout(() => {
-    const pts = S.measure || [];
-    S.measure = null;
-    t.remove();
-    const cx = innerWidth / 2;
-    const cy = innerHeight / 2;
-    // A webcam tracker is often off by the same amount everywhere (say, always a little low). Measure that steady
-    // offset here and subtract it from every gaze point; what's left (the spread) is the real typing error.
-    const mx = pts.length ? pts.reduce((s, p) => s + p.x, 0) / pts.length : 0;
-    const my = pts.length ? pts.reduce((s, p) => s + p.y, 0) / pts.length : 0;
-    const raw = pts.length ? pts.reduce((s, p) => s + Math.hypot(p.x - cx, p.y - cy), 0) / pts.length : null;
-    const err = pts.length ? pts.reduce((s, p) => s + Math.hypot(p.x - mx, p.y - my), 0) / pts.length : null;
-    S.gazeBias = pts.length >= 5 ? { x: mx - cx, y: my - cy } : null;
-    const keyEl = document.querySelector('#keyboard .key');
-    const k = keyEl ? Math.round(keyEl.getBoundingClientRect().width) : 0;
-    S.calibErr = err === null ? null : Math.round(err);
-    S.calibrated = err !== null;
-    $('calibTitle').textContent = err === null ? 'No gaze data' : `Average error: ${S.calibErr} px`;
-    $('calibText').textContent = err === null
-      ? 'The tracker did not see your face. Check the camera and lighting, then recalibrate.'
-      : `Offset of ${Math.round(raw - err > 0 ? Math.hypot(mx - cx, my - cy) : 0)} px corrected. A key is ${k} px wide. ` + (k && err < k * 0.9
-        ? 'Good enough to type: the pointer snaps to the nearest key.'
-        : 'That is large: recalibrate, sit closer, light your face from the front, and try a bigger key size.');
-    $('calibCancel').textContent = 'Start typing';
-  }, 3700);
+  const next = () => {
+    if (i >= 0) { dots[i].samples = (S.measure || []).map((p) => ({ x: p.x, y: p.y, t: p.t })); S.measure = null; }
+    i += 1;
+    if (i === dots.length) { t.remove(); finishGazeTest(dots); return; }
+    t.style.left = CHECK_DOTS[i][0] + '%';
+    t.style.top = CHECK_DOTS[i][1] + '%';
+    setTimeout(() => { S.measure = []; }, CHECK_SKIP);
+    setTimeout(next, CHECK_MS);
+  };
+  next();
+}
+
+function finishGazeTest(dots) {
+  const kw = keyWidth();
+  const used = dots.filter((d) => d.samples.length >= 3);
+  const mean = (ss) => ({ x: ss.reduce((a, p) => a + p.x, 0) / ss.length, y: ss.reduce((a, p) => a + p.y, 0) / ss.length });
+  const pairs = used.map((d) => ({ m: mean(d.samples), t: { x: d.tx, y: d.ty }, d }));
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  // Raw: single predictions against the dot. Typing: smoothed, corrected by a map fitted WITHOUT this dot.
+  const raw = avg(used.flatMap((d) => d.samples.map((p) => dist(p, { x: d.tx, y: d.ty }))));
+  const fit = (ps) => (ps.length >= 4 ? fitAffine(ps) : null) || (ps.length ? offsetMap(ps) : null);
+  const typing = avg(pairs.flatMap((p, k) => {
+    const M = fit(pairs.filter((_, j) => j !== k));
+    return smoothed(p.d.samples).map((q) => dist(applyMap(M, q), p.t));
+  }));
+  const secs = used.reduce((a, d) => a + (d.samples.length ? (d.samples[d.samples.length - 1].t - d.samples[0].t) / 1000 : 0), 0);
+  const rate = secs ? used.reduce((a, d) => a + d.samples.length, 0) / secs : 0;
+  S.gazeMap = fit(pairs);
+  S.calibErr = typing === null ? null : Math.round(typing);
+  S.calibrated = typing !== null;
+  const summary = { raw_px: raw && Math.round(raw), typing_px: S.calibErr, rate_hz: Math.round(rate * 10) / 10,
+                    map: S.gazeMap, dots_used: used.length };
+  fetch('/api/gazecheck', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ screen: { w: innerWidth, h: innerHeight }, key_px: Math.round(kw), summary,
+      targets: dots.map((d) => ({ tx: d.tx, ty: d.ty, samples: d.samples.map((p) => [p.x, p.y, p.t]) })) }),
+  }).catch(() => { /* saving is optional */ });
+  if (typing === null) {
+    $('calibTitle').textContent = 'No gaze data';
+    $('calibText').textContent = 'The tracker did not see your face. Check the camera and lighting, then recalibrate.';
+  } else {
+    $('calibTitle').textContent = `Typing error: about ${S.calibErr} px`;
+    $('calibText').textContent = `Before correction ${Math.round(raw)} px; after correction and smoothing ${S.calibErr} px. ` +
+      `A key is ${Math.round(kw)} px wide. ` +
+      (rate < 8 ? `The tracker only gives ${rate.toFixed(0)} readings a second: close other programs. ` : '') +
+      (S.calibErr < kw * 0.75 ? 'Good enough to type.' : 'Still large: recalibrate with your face lit from the front, sit closer, or make the keys bigger.');
+  }
+  $('calibCancel').textContent = 'Start typing';
 }
 
 function endCalibration() {
@@ -581,8 +647,8 @@ function pointer(now) {
     if (!pts.length) return null;
     // Median, not mean: one wild webcam prediction can't drag the point off a key.
     const med = (xs) => { const v = xs.slice().sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
-    const b = S.gazeBias || { x: 0, y: 0 };  // the tracker's steady offset, measured in the accuracy check
-    return { x: med(pts.map((p) => p.x)) - b.x, y: med(pts.map((p) => p.y)) - b.y };
+    // corrected by the map fitted in the gaze test (shift, stretch and tilt of the tracker)
+    return applyMap(S.gazeMap, { x: med(pts.map((p) => p.x)), y: med(pts.map((p) => p.y)) });
   }
   return null;
 }
