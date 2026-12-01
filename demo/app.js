@@ -8,7 +8,9 @@ const OFFSETS = [0, 0.25, 0.75];  // same row stagger as eyemeanit/keyboard.py
 const SET = { keyScale: 1, settle: 0, grace: 180, debounce: 350, speak2: false, dwell: 900 };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('eyemeanit-settings') || '{}')); } catch (e) { /* defaults */ }
 const ARM_MS = 700;               // pause after a screen change before dwell counts again
-const SMOOTH_MS = 300;            // gaze point = mean of predictions in this window
+const SMOOTH_MS = 500;            // gaze point = median of predictions in this window (robust to single jumps)
+const SNAP = 0.75;                // gaze snaps to the nearest key within this many key widths
+const STICK = 0.3;                // ...but stays on the current key unless another is this many key widths closer
 const MAX_TYPED = 20;
 
 const $ = (id) => document.getElementById(id);
@@ -470,6 +472,7 @@ function calibrate() {
   c.hidden = false;
   c.querySelectorAll('.cdot').forEach((d) => d.remove());
   try { webgazer.clearData(); } catch (e) { /* nothing yet */ }
+  S.gazeBias = null;
   setVideo(true);
   $('calibTitle').textContent = 'Calibration';
   $('calibText').textContent = 'Centre your face in the camera box. Look at each orange dot and click it 5 times while looking at it. Keep your head still.';
@@ -510,7 +513,13 @@ function measureAccuracy() {
     t.remove();
     const cx = innerWidth / 2;
     const cy = innerHeight / 2;
-    const err = pts.length ? pts.reduce((s, p) => s + Math.hypot(p.x - cx, p.y - cy), 0) / pts.length : null;
+    // A webcam tracker is often off by the same amount everywhere (say, always a little low). Measure that steady
+    // offset here and subtract it from every gaze point; what's left (the spread) is the real typing error.
+    const mx = pts.length ? pts.reduce((s, p) => s + p.x, 0) / pts.length : 0;
+    const my = pts.length ? pts.reduce((s, p) => s + p.y, 0) / pts.length : 0;
+    const raw = pts.length ? pts.reduce((s, p) => s + Math.hypot(p.x - cx, p.y - cy), 0) / pts.length : null;
+    const err = pts.length ? pts.reduce((s, p) => s + Math.hypot(p.x - mx, p.y - my), 0) / pts.length : null;
+    S.gazeBias = pts.length >= 5 ? { x: mx - cx, y: my - cy } : null;
     const keyEl = document.querySelector('#keyboard .key');
     const k = keyEl ? Math.round(keyEl.getBoundingClientRect().width) : 0;
     S.calibErr = err === null ? null : Math.round(err);
@@ -518,9 +527,9 @@ function measureAccuracy() {
     $('calibTitle').textContent = err === null ? 'No gaze data' : `Average error: ${S.calibErr} px`;
     $('calibText').textContent = err === null
       ? 'The tracker did not see your face. Check the camera and lighting, then recalibrate.'
-      : `A key is ${k} px wide. ` + (k && err < k * 0.6
-        ? 'Good enough to type.'
-        : 'That is large: recalibrate, sit closer, and light your face from the front.');
+      : `Offset of ${Math.round(raw - err > 0 ? Math.hypot(mx - cx, my - cy) : 0)} px corrected. A key is ${k} px wide. ` + (k && err < k * 0.9
+        ? 'Good enough to type: the pointer snaps to the nearest key.'
+        : 'That is large: recalibrate, sit closer, light your face from the front, and try a bigger key size.');
     $('calibCancel').textContent = 'Start typing';
   }, 3700);
 }
@@ -570,14 +579,42 @@ function pointer(now) {
   if (S.mode === 'gaze') {
     const pts = S.gaze.filter((p) => now - p.t < SMOOTH_MS);
     if (!pts.length) return null;
-    return { x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length };
+    // Median, not mean: one wild webcam prediction can't drag the point off a key.
+    const med = (xs) => { const v = xs.slice().sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+    const b = S.gazeBias || { x: 0, y: 0 };  // the tracker's steady offset, measured in the accuracy check
+    return { x: med(pts.map((p) => p.x)) - b.x, y: med(pts.map((p) => p.y)) - b.y };
   }
   return null;
 }
 
 function targetAt(p) {
+  if (S.mode === 'gaze') return nearestKey(p);
   const el = document.elementFromPoint(p.x, p.y);
   return el ? el.closest('[data-dwell]') : null;
+}
+
+// Webcam gaze is often a key-width off, so in gaze mode the point snaps to the nearest key (distance to the key's
+// edge, 0 inside it) within SNAP key widths, and stays on the current key unless another is clearly closer.
+function nearestKey(p) {
+  const scope = !$('note').hidden ? '#noteActions' : !$('results').hidden ? '#results' : '#board, #history';
+  if (document.querySelector('.personal:not([hidden])')) return null;  // dialogs are for the caregiver's mouse
+  const sel = scope.split(',').map((x) => `${x.trim()} [data-dwell]`).join(', ');
+  const keys = [...document.querySelectorAll(sel)].filter(visible);
+  const kw = keyWidth();
+  let best = null, bestD = Infinity, curD = Infinity;
+  for (const k of keys) {
+    const r = k.getBoundingClientRect();
+    const d = Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
+    if (d < bestD) { best = k; bestD = d; }
+    if (k === cur) curD = d;
+  }
+  if (cur && curD <= SNAP * kw && curD <= bestD + STICK * kw) return cur;
+  return bestD <= SNAP * kw ? best : null;
+}
+
+function keyWidth() {
+  const k = document.querySelector('#keyboard .key');
+  return k ? k.getBoundingClientRect().width || 100 : 100;
 }
 
 function frame(now) {
