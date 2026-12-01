@@ -179,3 +179,47 @@ body.results-mode .history { display: none; }
 .settings-box label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 16px; }
 .settings-box label.toggle { flex-direction: row; align-items: center; gap: 8px; }
 .settings-box input[type=range] { width: 100%; accent-color: var(--ours); }
+
+/* ---------- therapist view ---------- */
+.therapist-box { max-width: 900px; max-height: 92vh; overflow: auto; }
+.tv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tv-head select { font: inherit; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.tv-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+.tv-tile { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: var(--paper); }
+.tv-label { font-weight: 700; font-size: 15px; }
+.tv-num { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.tv-sub, .tv-note { font-size: 14px; color: var(--muted); }
+.tv-section h3 { margin: 18px 0 6px; font-size: 18px; }
+.tv-empty { margin: 18px 0; font-size: 17px; }
+.tv-kb { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; overflow-x: auto; }
+.tv-row { display: flex; gap: 6px; }
+.tv-key { flex: 0 0 auto; width: 52px; height: 52px; border: 2px solid var(--ink); border-radius: 8px; display: grid; place-items: center; align-content: center; background: var(--panel); }
+.tv-key b { font: 700 20px var(--mono); line-height: 1; }
+.tv-key small { font-size: 11px; color: var(--ink); min-height: 1em; }
+.tv-key.s1 { background: color-mix(in srgb, var(--warn-edge) 18%, var(--panel)); }
+.tv-key.s2 { background: color-mix(in srgb, var(--warn-edge) 38%, var(--panel)); }
+.tv-key.s3 { background: color-mix(in srgb, var(--warn-edge) 62%, var(--panel)); }
+.tv-key.s4 { background: color-mix(in srgb, var(--warn-edge) 88%, var(--panel)); }
+.tv-key.few { border-style: dashed; border-color: var(--muted); }
+.tv-key.few b, .tv-key.few small { color: var(--muted); }
+.tv-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--muted); }
+.tv-sw { display: inline-flex; gap: 6px; align-items: center; }
+.tv-sw .tv-key { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
+.tv-sugg { list-style: none; padding: 0; margin: 6px 0 0; }
+.tv-sugg li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.tv-top { margin: 4px 0 0; padding-left: 22px; }
+.tv-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-btn { flex: 0 0 auto; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 10px; padding: 7px 14px; cursor: pointer; font: 700 15px var(--font); }
+.tv-btn.go { background: var(--ours); color: var(--ours-ink); border-color: var(--ours); }
+.therapist .personal-actions { flex-wrap: wrap; }
+.therapist .personal-actions button.tv-danger { color: var(--danger); border-color: var(--danger); background: var(--panel); }
+
+@media print {
+  body { overflow: visible; display: block; background: #fff; }
+  body > *:not(#therapist) { display: none !important; }
+  #therapist { position: static; background: none; display: block; }
+  .therapist-box { max-height: none; overflow: visible; border: 0; max-width: none; width: auto; padding: 0; }
+  .no-print { display: none !important; }
+  .tv-tiles { grid-template-columns: repeat(3, 1fr); }
+  .tv-key, .tv-tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

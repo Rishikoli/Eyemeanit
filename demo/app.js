@@ -5,7 +5,7 @@
 const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 const OFFSETS = [0, 0.25, 0.75];  // same row stagger as eyemeanit/keyboard.py
 // Movement settings (Settings panel; saved in localStorage). Defaults suit most users.
-const SET = { keyScale: 1, settle: 0, grace: 180, debounce: 350, speak2: false };
+const SET = { keyScale: 1, settle: 0, grace: 180, debounce: 350, speak2: false, dwell: 900 };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('eyemeanit-settings') || '{}')); } catch (e) { /* defaults */ }
 const ARM_MS = 700;               // pause after a screen change before dwell counts again
 const SMOOTH_MS = 300;            // gaze point = mean of predictions in this window
@@ -107,6 +107,7 @@ function resetTyping() {
   S.typed = '';
   S.keys = [];
   S.t0 = null;
+  S.last = null;
   renderTyped();
 }
 
@@ -129,8 +130,8 @@ function activate(el, how) {
       case 'clear': S.typed = ''; logKey('<clear>', how); break;
       case 'decode': S.collect ? saveCollect() : decode(); break;
       case 'skip': nextPrompt(); break;
-      case 'say': say(d.text, d.keep === '1'); break;
-      case 'retype': showKeyboard(); break;
+      case 'say': say(d.text, d.keep === '1', el.closest('#quick') ? 'quick' : el.closest('#history') ? 'repeat' : 'typed'); break;
+      case 'retype': track({ kind: 'none' }); showKeyboard(); break;
     }
   }
   renderTyped();
@@ -181,6 +182,7 @@ async function decode() {
   } catch (e) {
     $('waiting').hidden = true;
     $('resultActions').hidden = false;
+    track({ kind: 'fail' });
     toast('Decode failed: ' + e.message, 5000);
     showKeyboard();
   } finally {
@@ -190,6 +192,7 @@ async function decode() {
 
 function renderResults(j) {
   const p = j.pred;
+  S.last = { cands: (p && p.candidates) || [], asked: !!(p && p.safety_ambiguous && p.candidates.length >= 2), ms: j.ms };
   MINE = new Set((p && p.personal) || []);
   const box = $('cands');
   const ask = $('ask');
@@ -246,7 +249,14 @@ async function savePersonal() {
   } catch (e) { toast('Could not save: ' + e.message, 4000); }
 }
 
-function say(text, keepTyping = false) {
+// Usage log for the therapist view (demo/therapist.js): counts only, kept on this computer, never in collect mode.
+function track(ev) {
+  if (S.collect || typeof usageLog !== 'function') return;
+  const dels = S.keys.filter((k) => k.k === '<del>').length;
+  usageLog({ typed: S.typed, dels, mode: S.mode, lang: S.lang, ...(S.last || {}), ...ev });
+}
+
+function say(text, keepTyping = false, source = 'typed') {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -257,6 +267,11 @@ function say(text, keepTyping = false) {
   li.append(makeKey(text, { action: 'say', text, keep: '1', hold: '1.5' }, 'again'));
   $('history').prepend(li);
   while ($('history').children.length > 6) $('history').lastChild.remove();
+  if (source === 'typed') {
+    track({ kind: 'spoke', source, text, pick: (S.last ? S.last.cands : []).indexOf(text), totalMs: S.t0 === null ? null : Math.round(performance.now() - S.t0) });
+  } else if (!S.collect && typeof usageLog === 'function') {
+    usageLog({ kind: 'spoke', source, text, mode: S.mode, lang: S.lang });
+  }
   toast(`Said: “${text}”`, 2500);
   if (keepTyping) { arm(); return; }  // quick reply or repeat: what was typed stays
   resetTyping();
@@ -349,6 +364,7 @@ async function saveCollect() {
     });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
+    if (typeof usageLog === 'function') usageLog({ kind: 'practice', typed: S.typed, target: p.target, mode: S.mode, lang: p.lang });
     S.savedIds.add(p.id);
     S.saved = S.savedIds.size;
     toast(j.slips === 0 ? 'Saved: no slips' : j.slips == null ? 'Saved: far from the intended letters' : `Saved: ${j.slips} slip(s)`);
@@ -639,6 +655,9 @@ function applySettings() {
     $(id + 'Out').textContent = fmt(SET[key]);
   }
   $('setSpeak2').checked = SET.speak2;
+  S.dwell = SET.dwell;
+  $('dwell').value = SET.dwell;
+  $('dwellOut').textContent = `${SET.dwell} ms`;
   try { localStorage.setItem('eyemeanit-settings', JSON.stringify(SET)); } catch (e) { /* not saved */ }
 }
 
@@ -678,7 +697,7 @@ function init() {
   });
 
   $('mode').addEventListener('change', (e) => setMode(e.target.value));
-  $('dwell').addEventListener('input', (e) => { S.dwell = +e.target.value; $('dwellOut').textContent = `${S.dwell} ms`; restartScanTimer(); });
+  $('dwell').addEventListener('input', (e) => { SET.dwell = +e.target.value; applySettings(); restartScanTimer(); });
   $('lang').addEventListener('change', (e) => { S.lang = e.target.value; buildQuick(); });
   $('calibrateBtn').addEventListener('click', async () => {
     if (S.mode !== 'gaze') await setMode('gaze'); else calibrate();

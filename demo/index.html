@@ -34,6 +34,7 @@
         <button id="calibrateBtn" type="button">Calibrate eyes</button>
         <button id="personalBtn" type="button">My phrases</button>
         <button id="settingsBtn" type="button">Movement settings</button>
+        <button id="therapistBtn" type="button">Therapist view</button>
         <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
       </div>
     </div>
@@ -127,10 +128,35 @@
     </div>
   </div>
 
+  <!-- For the therapist or caregiver: how typing is going, which keys slip, and settings to try. On this computer only. -->
+  <div id="therapist" class="personal therapist" hidden>
+    <div class="personal-box therapist-box" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
+      <div class="tv-head">
+        <h2 id="tvTitle">Therapist view</h2>
+        <label class="no-print">Period
+          <select id="tvRange">
+            <option value="today">Today</option>
+            <option value="7">Last 7 days</option>
+            <option value="all">All time</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted">Counts from this computer only, never uploaded. Not a clinical assessment. As of <span id="tvDate"></span>.</p>
+      <div id="tvBody"></div>
+      <div class="personal-actions no-print">
+        <button id="tvPrint" type="button">Print or save as PDF</button>
+        <button id="tvDownload" type="button">Download data</button>
+        <button id="tvClear" type="button" class="tv-danger">Delete all records</button>
+        <button id="tvClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="gazeDot" class="gaze-dot" hidden></div>
   <div id="toast" class="toast" hidden></div>
 
   <script src="vendor/webgazer.js"></script>
   <script src="app.js"></script>
+  <script src="therapist.js"></script>
 </body>
 </html>

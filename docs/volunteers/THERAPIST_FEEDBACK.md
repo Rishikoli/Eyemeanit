@@ -11,8 +11,9 @@
 1. **2 min: the idea.** Show "no sugar" → "more sugar" and the "A, or B?" question.
 2. **10 min: they try it.** Mouse dwell first, then eye gaze (calibrate), then switch scanning (Space bar as the switch). Type 3–4 short messages each.
 3. **5 min: settings.** Key size, settle time, grace, switch press filter, "Speak needs a longer look".
-4. **10 min: questions** (below). Write their answers in their own words.
-5. **3 min: permission.** Ask whether you may quote them, and how (name and role, role only, or not at all).
+4. **5 min: therapist view** (Setup → Therapist view), after the messages they typed in step 2: the counts, the slip map, the suggested settings and the presets. Ask them to apply one suggestion and say whether they agree with it.
+5. **10 min: questions** (below). Write their answers in their own words.
+6. **3 min: permission.** Ask whether you may quote them, and how (name and role, role only, or not at all).
 
 ## Questions
 
@@ -32,6 +33,11 @@
 **Safety**
 8. Which meaning flips worry you most in real care (medicine, pain, positioning, calling for help)?
 9. Anything in the app that could cause harm or confusion?
+
+**Therapist view**
+10. Would you use this report? How often (each session, weekly)?
+11. Is the slip map useful for choosing settings? Are the suggestions and presets sensible starting points, and what would you change?
+12. What is missing that you track today (fatigue over a session, time of day, accuracy by input method)?
 
 ## After the session
 

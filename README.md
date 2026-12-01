@@ -271,13 +271,16 @@ Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run 
 
 ```bash
 python demo/server.py --mock                                   # UI only, no model
-llama-server -m Qwen3.5-4B-Q4_K_M.gguf --lora eyemeanit-lora-f16.gguf --port 8081 -c 4096 -ctxcp 16 -cms 1   # model, offline
+llama-server -m Qwen3.5-4B-Q4_K_M.gguf --lora eyemeanit-main-v4-lora-f16.gguf --port 8081 -c 4096 -ctxcp 16 -cms 1   # model, offline
 python demo/server.py --llm-url http://127.0.0.1:8081          # keyboard + decoder, warms the model cache at start
 # then open http://127.0.0.1:8000
 ```
 
-- **Modes:** mouse, gaze (9-point calibration plus an accuracy check), click, or physical keys.
+- **Modes:** mouse, gaze (9-point calibration plus an accuracy check), click, physical keys, or **switch scanning** (row-column, one switch).
 - **When the result is safety-ambiguous,** the page shows the question and two large buttons, then speaks the chosen phrase.
+- **For involuntary movement:** key size, settle time (ignore quick glances), grace (how long the eyes may wander off a key), a switch press filter, and Speak needing a longer look (Setup → Movement settings).
+- **My phrases:** the person's own frequent messages come first when the letters fit them; a phrase that could flip into its opposite still asks first.
+- **Therapist view** (Setup → Therapist view): messages spoken, how often the app asked, how often no suggestion fitted, time per message, a **slip map** of which keys the person misses (typed letters matched against what was spoken), suggested settings the therapist applies with one tap, and presets for common needs. Counts only, kept in this browser, printable; not a clinical assessment.
 - **Collect mode** saves each typed prompt to `data/real_gaze/sessions.jsonl`.
 - **Note:** webcam tracking is noisier than a clinical eye tracker. The real-gaze set is a real-world stress test, not a clinical measurement.
 
@@ -287,7 +290,7 @@ python demo/server.py --llm-url http://127.0.0.1:8081          # keyboard + deco
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q                                   # 52 tests
+.venv/bin/python -m pytest -q                                   # 55 tests
 
 # Data
 .venv/bin/python scripts/build_dataset.py                       # all splits -> data/build/
