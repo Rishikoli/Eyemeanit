@@ -99,7 +99,11 @@ def main() -> None:
             v = tuned_version(args.prompt)
             return qwen_chat(build_tuned_messages(row, v) if v else build_messages(row))
 
-        prefix = shared_prefix(render(rows[0]), render(rows[1 % len(rows)]))
+        # Warm up on the instructions only: two made-up rows that differ from the first caregiver line on (as
+        # demo/server.py does). Using two real rows put their shared caregiver line into the prefix, so the cache
+        # broke at the first row with a different line and every later row re-read all ~230 tokens (Dec 2).
+        prefix = shared_prefix(render({"context": ["a"], "typed": "ab", "lang": "en"}),
+                               render({"context": ["b"], "typed": "cd", "lang": "hinglish"}))
         t_w = time.time()
         warm = post(base + "/completion", {"prompt": prefix, "n_predict": 1, "cache_prompt": True})
         warmup = {"prefix_tokens": warm["timings"]["prompt_n"], "seconds": round(time.time() - t_w, 1)}
