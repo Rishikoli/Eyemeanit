@@ -132,6 +132,8 @@ function activate(el, how) {
       case 'skip': nextPrompt(); break;
       case 'say': say(d.text, d.keep === '1', el.closest('#quick') ? 'quick' : el.closest('#history') ? 'repeat' : 'typed'); break;
       case 'retype': track({ kind: 'none' }); showKeyboard(); break;
+      case 'note-ok': closeNote(); break;
+      case 'note-read': readNote(); break;
     }
   }
   renderTyped();
@@ -276,6 +278,56 @@ function say(text, keepTyping = false, source = 'typed') {
   if (keepTyping) { arm(); return; }  // quick reply or repeat: what was typed stays
   resetTyping();
   showKeyboard();
+}
+
+// ---------- a note from the therapist ----------
+// Written by the person's real therapist in the therapist view (therapist.js), shown once when the app opens,
+// as a calm card with one large OK. Never shown while typing; no part of it is generated.
+
+const NOTE_KEY = 'eyemeanit-note';
+function noteRead() {
+  try { return JSON.parse(localStorage.getItem(NOTE_KEY) || 'null'); } catch (e) { return null; }
+}
+function noteWrite(n) {
+  try { if (n) localStorage.setItem(NOTE_KEY, JSON.stringify(n)); else localStorage.removeItem(NOTE_KEY); } catch (e) { /* not saved */ }
+  $('noteBtn').hidden = !n;
+}
+
+function showNote() {
+  const n = noteRead();
+  if (!n || !n.text) return;
+  $('noteName').textContent = n.from || 'your therapist';
+  $('noteText').textContent = n.text;
+  // Read aloud and OK at opposite ends, so a gaze slip can't pick the wrong one.
+  $('noteActions').replaceChildren(
+    makeKey('🔊 Read aloud', { action: 'note-read' }, 'action wide'),
+    makeKey('OK', { action: 'note-ok' }, 'go wider'),
+  );
+  $('note').hidden = false;
+  arm();
+}
+
+function readNote() {
+  const n = noteRead();
+  if (!n) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(`A note from ${n.from || 'your therapist'}. ${n.text}`);
+    u.lang = S.lang === 'hinglish' ? 'hi-IN' : 'en-GB';
+    speechSynthesis.speak(u);
+  } catch (e) { /* no speech engine */ }
+  arm();
+}
+
+function closeNote() {
+  const n = noteRead();
+  if (n && !n.read) {
+    noteWrite({ ...n, read: Date.now() });
+    if (typeof usageLog === 'function') usageLog({ kind: 'note-read' });
+  }
+  try { speechSynthesis.cancel(); } catch (e) { /* nothing playing */ }
+  $('note').hidden = true;
+  arm();
 }
 
 // ---------- collect mode (real-gaze test set) ----------
@@ -569,6 +621,7 @@ const SCAN = { level: 'row', groups: [], gi: -1, ii: -1, loops: 0, timer: null, 
 const visible = (el) => el && !el.hidden && el.offsetParent !== null;
 
 function scanGroups() {
+  if (!$('note').hidden) return [...document.querySelectorAll('#noteActions .key')].map((k) => [k]);  // the note first
   if (!$('results').hidden) {  // results: each option is its own stop
     return [...document.querySelectorAll('#cands .key, #resultActions .key')].filter(visible).map((k) => [k]);
   }
@@ -684,6 +737,11 @@ function init() {
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, select, textarea') || S.calibrating) return;
     if (S.mode === 'scan' && (e.key === ' ' || e.key === 'Enter')) { scanPress(); e.preventDefault(); return; }
+    if (!$('note').hidden) {  // the note card has the keys: Enter or Escape closes it, nothing types behind it
+      if (e.key === 'Enter' || e.key === 'Escape') closeNote();
+      e.preventDefault();
+      return;
+    }
     if (!$('results').hidden) {
       if (e.key === 'Escape') { showKeyboard(); e.preventDefault(); }
       return;
@@ -724,6 +782,11 @@ function init() {
     renderCollect();
     showKeyboard();
   });
+
+  $('noteBtn').addEventListener('click', showNote);
+  $('noteBtn').hidden = !noteRead();
+  const n = noteRead();
+  if (n && !n.read) showNote();  // a new note: shown once, when the app opens
 
   requestAnimationFrame(frame);
 }

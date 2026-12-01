@@ -14,6 +14,7 @@
       EyeMeanIt
     </div>
     <div class="bar-right">
+      <button id="noteBtn" class="note-btn" type="button" hidden>Note</button>
       <span id="backend" class="status">…</span>
       <button id="setupBtn" class="setup-btn" type="button" aria-expanded="false" aria-controls="setup">Setup</button>
     </div>
@@ -149,6 +150,15 @@
         <button id="tvClear" type="button" class="tv-danger">Delete all records</button>
         <button id="tvClose" type="button">Close</button>
       </div>
+    </div>
+  </div>
+
+  <!-- A note from the person's therapist: written by a real person in the therapist view, shown once at start. -->
+  <div id="note" class="note" hidden role="dialog" aria-modal="true" aria-labelledby="noteFrom">
+    <div class="note-card">
+      <p class="note-from" id="noteFrom">A note from <span id="noteName"></span></p>
+      <p class="note-text" id="noteText"></p>
+      <div class="note-actions" id="noteActions"></div>
     </div>
   </div>
 

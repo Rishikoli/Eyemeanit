@@ -38,6 +38,7 @@
 10. Would you use this report? How often (each session, weekly)?
 11. Is the slip map useful for choosing settings? Are the suggestions and presets sensible starting points, and what would you change?
 12. What is missing that you track today (fatigue over a session, time of day, accuracy by input method)?
+13. Would you leave a short note for a client in the app ("A note from …")? What would you write, and how often?
 
 ## After the session
 

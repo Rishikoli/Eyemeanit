@@ -281,6 +281,7 @@ python demo/server.py --llm-url http://127.0.0.1:8081          # keyboard + deco
 - **For involuntary movement:** key size, settle time (ignore quick glances), grace (how long the eyes may wander off a key), a switch press filter, and Speak needing a longer look (Setup → Movement settings).
 - **My phrases:** the person's own frequent messages come first when the letters fit them; a phrase that could flip into its opposite still asks first.
 - **Therapist view** (Setup → Therapist view): messages spoken, how often the app asked, how often no suggestion fitted, time per message, a **slip map** of which keys the person misses (typed letters matched against what was spoken), suggested settings the therapist applies with one tap, presets for common needs, and **trends over time** (messages, slips and "None of these" per day, with a dashed marker wherever a setting was changed, so you can see whether it helped). Counts only, kept in this browser, printable; not a clinical assessment.
+- **A note from the therapist:** the therapist writes a short note in the therapist view; the person sees it once, in large text with the therapist's name, when the app next opens, with "Read aloud" and "OK" as large keys at opposite ends (gaze, switch or click). Written by a real person, never generated, never shown while typing.
 - **Collect mode** saves each typed prompt to `data/real_gaze/sessions.jsonl`.
 
 **Why the therapist view is flat 2D, not 3D:**

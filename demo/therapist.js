@@ -465,6 +465,8 @@ function renderTherapist() {
     }
   }
 
+  box.append(noteEditor());
+
   const pre = h('section', 'tv-section no-print');
   pre.append(h('h3', null, 'Starting points'));
   pre.append(h('p', 'tv-note', 'Presets for common needs. They are only a start: adjust them with the person in Movement settings.'));
@@ -482,6 +484,42 @@ function renderTherapist() {
     `settle ${SET.settle} ms · grace ${SET.grace} ms · switch filter ${SET.debounce} ms · Speak needs a longer look: ${SET.speak2 ? 'yes' : 'no'}.`;
   box.append(cur);
   $('tvDate').textContent = new Date().toLocaleString();
+}
+
+// The note for the person: written here by the therapist, shown to the person once when the app opens (app.js).
+function noteEditor() {
+  const sec = h('section', 'tv-section no-print');
+  sec.append(h('h3', null, 'A note for the person'));
+  sec.append(h('p', 'tv-note', 'Shown once, in large text, the next time the app opens, with your name and a "Read aloud" option. ' +
+    'Never while they type. Kept on this computer.'));
+  const n = noteRead() || {};
+  const form = h('div', 'tv-note-form');
+  const from = h('input'); from.id = 'tvNoteFrom'; from.maxLength = 40; from.placeholder = 'Your name, as the person knows you'; from.value = n.from || '';
+  from.setAttribute('aria-label', 'Your name');
+  const text = h('textarea'); text.id = 'tvNoteText'; text.rows = 3; text.maxLength = 280;
+  text.placeholder = 'For example: Try resting your eyes between words. The bigger keys are working, well done this week.';
+  text.setAttribute('aria-label', 'Note'); text.value = n.text || '';
+  const count = h('span', 'tv-note', `${text.value.length} / 280`);
+  text.addEventListener('input', () => { count.textContent = `${text.value.length} / 280`; });
+  const status = h('span', 'tv-note', !n.text ? 'No note yet.'
+    : n.read ? `Read ${new Date(n.read).toLocaleString()}.` : `Not read yet (written ${new Date(n.written).toLocaleString()}).`);
+  const save = () => {
+    const t = text.value.trim();
+    if (!t) { toast('Write a note first'); return false; }
+    noteWrite({ from: from.value.trim(), text: t, written: Date.now(), read: null });
+    usageLog({ kind: 'note-written' });
+    return true;
+  };
+  const row = h('div', 'tv-note-row');
+  row.append(
+    button('Save note', () => { if (save()) { toast('Note saved: shown when the app next opens'); renderTherapist(); } }, 'tv-btn go'),
+    button('Save and show it now', () => { if (save()) { closeTherapist(); showNote(); } }),
+    button('Remove note', () => { noteWrite(null); toast('Note removed'); renderTherapist(); }),
+    count, status,
+  );
+  form.append(from, text, row);
+  sec.append(form);
+  return sec;
 }
 
 function openTherapist() {
