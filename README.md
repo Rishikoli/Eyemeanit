@@ -280,8 +280,15 @@ python demo/server.py --llm-url http://127.0.0.1:8081          # keyboard + deco
 - **When the result is safety-ambiguous,** the page shows the question and two large buttons, then speaks the chosen phrase.
 - **For involuntary movement:** key size, settle time (ignore quick glances), grace (how long the eyes may wander off a key), a switch press filter, and Speak needing a longer look (Setup → Movement settings).
 - **My phrases:** the person's own frequent messages come first when the letters fit them; a phrase that could flip into its opposite still asks first.
-- **Therapist view** (Setup → Therapist view): messages spoken, how often the app asked, how often no suggestion fitted, time per message, a **slip map** of which keys the person misses (typed letters matched against what was spoken), suggested settings the therapist applies with one tap, and presets for common needs. Counts only, kept in this browser, printable; not a clinical assessment.
+- **Therapist view** (Setup → Therapist view): messages spoken, how often the app asked, how often no suggestion fitted, time per message, a **slip map** of which keys the person misses (typed letters matched against what was spoken), suggested settings the therapist applies with one tap, presets for common needs, and **trends over time** (messages, slips and "None of these" per day, with a dashed marker wherever a setting was changed, so you can see whether it helped). Counts only, kept in this browser, printable; not a clinical assessment.
 - **Collect mode** saves each typed prompt to `data/real_gaze/sessions.jsonl`.
+
+**Why the therapist view is flat 2D, not 3D:**
+- **A therapist needs to read numbers quickly.** In 3D, bars and keys hide each other and perspective changes their apparent size, so keys can't be compared at a glance. The flat keyboard map with "6/21" printed on each key can be read in one look.
+- **It has to print.** Therapists keep paper or PDF records, and 3D prints badly. The view prints cleanly.
+- **It runs on the same laptop as the model.** A 3D library would compete with the model for the CPU and slow down decoding, and add a large download to an app that works offline.
+- **Accessibility and consistency.** Flat views work with screen readers, high contrast and dark mode, and match the rest of the app's flat, keycap design. Every chart also has a table view.
+- **Evidence, not decoration.** A clear 2D slip map from a real session says more than a 3D chart.
 - **Note:** webcam tracking is noisier than a clinical eye tracker. The real-gaze set is a real-world stress test, not a clinical measurement.
 
 ---

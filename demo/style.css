@@ -23,6 +23,7 @@
   --danger-tint: #fbeceb;
   --warn-soft: #fbf0cf;
   --warn-edge: #c9a227;
+  --slip-line: #8f700f;  /* the slip-rate trend line: darker than --warn-edge so a 2px line reads on paper */
   --dot: rgba(179, 38, 30, 0.75);
   --font: "Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "Atkinson Hyperlegible", ui-monospace, Menlo, monospace;
@@ -32,7 +33,7 @@
     --paper: #121315; --panel: #1b1d21; --ink: #ece7de; --muted: #a29f98; --rule: #34363b;
     --key: #1f2226; --key-border: #8d9199; --action: #2a2d32;
     --ours: #5aa9e6; --ours-ink: #0d1117; --ours-tint: #16283a; --fill: #5aa9e6; --fill-soft: rgba(90, 169, 230, 0.25);
-    --danger: #ff7b72; --danger-tint: #2a1716; --warn-soft: #2b2410; --warn-edge: #8a6d16; --dot: rgba(255, 123, 114, 0.8);
+    --danger: #ff7b72; --danger-tint: #2a1716; --warn-soft: #2b2410; --warn-edge: #8a6d16; --slip-line: #d4ad3a; --dot: rgba(255, 123, 114, 0.8);
   }
 }
 
@@ -209,6 +210,20 @@ body.results-mode .history { display: none; }
 .tv-sugg li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
 .tv-top { margin: 4px 0 0; padding-left: 22px; }
 .tv-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-chart { margin: 8px 0 4px; }
+.tv-chart figcaption { font-weight: 700; font-size: 15px; }
+.tv-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tv-grid { stroke: var(--rule); stroke-width: 1; }
+.tv-axis { font: 12px var(--font); fill: var(--muted); }
+.tv-value { font: 700 13px var(--font); fill: var(--ink); }
+.tv-mark { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tv-mark-label { font: 700 12px var(--font); fill: var(--ink); }
+.tv-dot { stroke: var(--panel); stroke-width: 2; }
+.tv-hit { fill: transparent; }
+.tv-hit:hover { fill: var(--fill-soft); }
+.tv-table summary { cursor: pointer; font-size: 14px; color: var(--muted); margin-top: 6px; }
+.tv-table table { border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+.tv-table th, .tv-table td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--rule); }
 .tv-btn { flex: 0 0 auto; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 10px; padding: 7px 14px; cursor: pointer; font: 700 15px var(--font); }
 .tv-btn.go { background: var(--ours); color: var(--ours-ink); border-color: var(--ours); }
 .therapist .personal-actions { flex-wrap: wrap; }
@@ -221,5 +236,6 @@ body.results-mode .history { display: none; }
   .therapist-box { max-height: none; overflow: visible; border: 0; max-width: none; width: auto; padding: 0; }
   .no-print { display: none !important; }
   .tv-tiles { grid-template-columns: repeat(3, 1fr); }
+  .tv-chart { break-inside: avoid; }
   .tv-key, .tv-tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

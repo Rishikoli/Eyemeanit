@@ -134,13 +134,13 @@ function summarize(range, from = 0) {
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(v * 100) / 100));
 
-function setSettings(values, mode) {
+function setSettings(values, mode, label) {
   Object.assign(SET, values);
   applySettings();
   if (mode && S.mode !== mode) setMode(mode);
   // Suggestions start again from messages typed with the new settings, so one tap can't keep escalating them.
   try { localStorage.setItem(CHANGED_KEY, String(Date.now())); } catch (e) { /* not saved */ }
-  usageLog({ kind: 'settings', values: { ...SET }, mode: mode || S.mode });
+  usageLog({ kind: 'settings', label: label || 'Settings changed', values: { ...SET }, mode: mode || S.mode });
 }
 
 function lastChange() {
@@ -163,34 +163,34 @@ function suggestions(range) {
   if (sl.letters && rate >= 0.15 && sl.kinds.near >= Math.max(3, 0.4 * sl.slips) && SET.keyScale < 1.4) {
     const v = clamp(SET.keyScale + 0.1, 0.8, 1.4);
     out.push({ text: `${pct(sl.kinds.near, sl.letters)} of letters landed on a neighbouring key. Bigger keys may help.`,
-               label: `Key size ${Math.round(v * 100)}%`, apply: () => setSettings({ keyScale: v }) });
+               label: `Key size ${Math.round(v * 100)}%`, apply: (lab) => setSettings({ keyScale: v }, null, lab) });
   }
   if (sl.kinds.drop >= 3 && sl.kinds.drop >= 0.3 * sl.slips) {
     if (scan) {
       const v = clamp(SET.dwell + 200, 400, 2000);
       out.push({ text: `Letters were missed ${sl.kinds.drop} times. A slower scan gives more time to press.`,
-                 label: `Scan step ${v} ms`, apply: () => setSettings({ dwell: v }) });
+                 label: `Scan step ${v} ms`, apply: (lab) => setSettings({ dwell: v }, null, lab) });
     } else {
       const v = clamp(SET.grace + 100, 100, 800);
       out.push({ text: `Letters were missed ${sl.kinds.drop} times: the eyes may leave the key before it is typed. A longer grace keeps the key while the eyes wander.`,
-                 label: `Grace ${v} ms`, apply: () => setSettings({ grace: v }) });
+                 label: `Grace ${v} ms`, apply: (lab) => setSettings({ grace: v }, null, lab) });
     }
   }
   if (sl.kinds.double >= 3) {
     if (scan) {
       const v = clamp(SET.debounce + 150, 100, 1200);
       out.push({ text: `Letters were typed twice ${sl.kinds.double} times. Ignoring presses that come very close together may help.`,
-                 label: `Ignore presses under ${v} ms`, apply: () => setSettings({ debounce: v }) });
+                 label: `Ignore presses under ${v} ms`, apply: (lab) => setSettings({ debounce: v }, null, lab) });
     } else {
       const v = clamp(SET.dwell + 150, 400, 2000);
       out.push({ text: `Letters were typed twice ${sl.kinds.double} times. A slightly longer dwell may help.`,
-                 label: `Dwell ${v} ms`, apply: () => setSettings({ dwell: v }) });
+                 label: `Dwell ${v} ms`, apply: (lab) => setSettings({ dwell: v }, null, lab) });
     }
   }
   if (r.typed >= MIN_MSGS && r.dels != null && r.dels >= 1.5 && !scan) {
     const v = clamp(SET.settle + 100, 0, 800);
     out.push({ text: `About ${r.dels.toFixed(1)} letters deleted per message. Ignoring quick glances over keys may reduce mistakes.`,
-               label: `Settle time ${v} ms`, apply: () => setSettings({ settle: v }) });
+               label: `Settle time ${v} ms`, apply: (lab) => setSettings({ settle: v }, null, lab) });
   }
   if (r.decoded >= MIN_MSGS && r.none / r.decoded >= 0.4) {
     out.push({ text: `"None of these" was chosen on ${pct(r.none, r.decoded)} of messages. Adding the person's frequent messages to My phrases makes them come first.`,
@@ -259,6 +259,141 @@ function describePair(k) {
   return `${k[0]} typed as ${k[2]}`;
 }
 
+// ---------- trends over time (2D small multiples, one axis each; markers = settings applied here) ----------
+
+const DAY = 864e5;
+const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function dailySeries(range) {
+  const ev = usageRead().filter((e) => e.t >= since(range));
+  const days = new Map();
+  for (const e of ev) {
+    const d = dayStart(e.t);
+    if (!days.has(d)) days.set(d, []);
+    days.get(d).push(e);
+  }
+  const rows = [...days.keys()].sort((a, b) => a - b).map((d) => {
+    const es = days.get(d);
+    const typed = es.filter((e) => e.kind === 'spoke' && e.source === 'typed');
+    const none = es.filter((e) => e.kind === 'none').length;
+    const sl = slipStats([...typed, ...es.filter((e) => e.kind === 'practice')]);
+    return {
+      day: d,
+      spoke: es.filter((e) => e.kind === 'spoke').length,
+      slip: sl.letters >= 5 ? sl.slips / sl.letters : null,      // too few letters: no point, a gap
+      none: typed.length + none >= 2 ? none / (typed.length + none) : null,
+      time: median(typed.map((e) => e.totalMs)),
+    };
+  });
+  const marks = ev.filter((e) => e.kind === 'settings').map((e) => ({ t: e.t, label: e.label || 'Settings changed' }));
+  return { rows, marks };
+}
+
+function chart({ rows, marks }, key, { title, color, fmt, bar, max, pct }) {
+  const W = 780, H = 150, L = 44, R = 12, T = 30, B = 24;
+  const fig = h('figure', 'tv-chart');
+  fig.append(h('figcaption', null, title));
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title });
+  const t0 = rows[0].day, t1 = rows[rows.length - 1].day + DAY;
+  const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
+  const vals = rows.map((r) => r[key]).filter((v) => v != null);
+  const hi = Math.max(0, ...vals);
+  // a round top value: percentages up to the next 10%, counts up to the next 5
+  const top = max || (pct ? Math.max(0.1, Math.ceil(hi * 1.1 * 10) / 10) : Math.max(5, Math.ceil(hi * 1.1 / 5) * 5));
+  const y = (v) => T + (1 - v / top) * (H - T - B);
+  // recessive grid: zero line and one line at the top value
+  for (const v of [0, top]) {
+    svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'tv-grid' }));
+    svg.append(sv('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'tv-axis' }, fmt(v)));
+  }
+  const slot = (W - L - R) / rows.length;
+  // settings markers: a dashed rule at the moment a change was applied, labelled
+  marks.forEach((m, i) => {
+    if (m.t < t0 || m.t > t1) return;
+    const mx = x(m.t);
+    svg.append(sv('line', { x1: mx, x2: mx, y1: T - 6, y2: H - B, class: 'tv-mark' }));
+    svg.append(sv('text', { x: Math.min(mx + 4, W - R - 4), y: T - 10, 'text-anchor': mx > W - 160 ? 'end' : 'start', class: 'tv-mark-label' }, m.label));
+  });
+  if (bar) {
+    rows.forEach((r) => {
+      if (!r[key]) return;
+      const cx = x(r.day + DAY / 2), bw = Math.min(28, slot * 0.6), yy = y(r[key]);
+      svg.append(sv('path', { d: `M${cx - bw / 2},${H - B} V${yy + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${H - B} Z`, fill: color }));
+    });
+  } else {
+    let d = '';
+    rows.forEach((r, i) => {
+      if (r[key] == null) { d += ' '; return; }
+      const cmd = i && rows[i - 1][key] != null ? 'L' : 'M';
+      d += `${cmd}${x(r.day + DAY / 2).toFixed(1)},${y(r[key]).toFixed(1)} `;
+    });
+    svg.append(sv('path', { d, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    rows.forEach((r) => {
+      if (r[key] == null) return;
+      svg.append(sv('circle', { cx: x(r.day + DAY / 2), cy: y(r[key]), r: 4.5, fill: color, class: 'tv-dot' }));
+    });
+  }
+  // the last value is labelled directly; every day has a hover target with its value
+  const last = [...rows].reverse().find((r) => r[key] != null);
+  if (last) svg.append(sv('text', { x: x(last.day + DAY / 2), y: y(last[key]) - 9, 'text-anchor': 'middle', class: 'tv-value' }, fmt(last[key])));
+  rows.forEach((r, i) => {
+    const hit = sv('rect', { x: L + i * slot, y: T - 6, width: slot, height: H - T - B + 6, class: 'tv-hit' });
+    hit.append(sv('title', null, `${new Date(r.day).toLocaleDateString()}: ${r[key] == null ? 'too few messages' : fmt(r[key])}`));
+    svg.append(hit);
+  });
+  // day labels: first, last, and evenly between when there is room
+  const every = Math.ceil(rows.length / 7);
+  rows.forEach((r, i) => {
+    if (i % every && i !== rows.length - 1) return;
+    svg.append(sv('text', { x: x(r.day + DAY / 2), y: H - 6, 'text-anchor': 'middle', class: 'tv-axis' },
+      new Date(r.day).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })));
+  });
+  fig.append(svg);
+  return fig;
+}
+
+function trends(range) {
+  const sec = h('section', 'tv-section');
+  sec.append(h('h3', null, 'Over time'));
+  const data = dailySeries(range);
+  if (data.rows.length < 2) {
+    sec.append(h('p', 'tv-note', 'Trends appear after two days of use. Choose "Last 7 days" or "All time" to see them.'));
+    return sec;
+  }
+  sec.append(h('p', 'tv-note', 'One point per day. Dashed lines mark settings applied from this view, so you can see whether a change helped.'));
+  const pc = (v) => `${Math.round(v * 100)}%`;
+  sec.append(
+    chart(data, 'spoke', { title: 'Messages spoken per day', color: 'var(--ours)', fmt: (v) => String(Math.round(v)), bar: true }),
+    chart(data, 'slip', { title: 'Letters that slipped', color: 'var(--slip-line)', fmt: pc, pct: true }),
+    chart(data, 'none', { title: '"None of these" chosen', color: 'var(--ink)', fmt: pc, pct: true }),
+  );
+  const det = h('details', 'tv-table');
+  det.append(h('summary', null, 'Show as a table'));
+  const tb = h('table');
+  const hr = h('tr');
+  for (const c of ['Day', 'Messages', 'Slipped', '"None of these"', 'Median time', 'Settings applied']) hr.append(h('th', null, c));
+  tb.append(hr);
+  for (const r of data.rows) {
+    const tr = h('tr');
+    const applied = data.marks.filter((m) => dayStart(m.t) === r.day).map((m) => m.label).join('; ');
+    for (const c of [new Date(r.day).toLocaleDateString(), String(r.spoke), r.slip == null ? '–' : pc(r.slip),
+                     r.none == null ? '–' : pc(r.none), r.time == null ? '–' : `${Math.round(r.time / 1000)} s`, applied || '']) {
+      tr.append(h('td', null, c));
+    }
+    tb.append(tr);
+  }
+  det.append(tb);
+  sec.append(det);
+  return sec;
+}
+
 function renderTherapist() {
   const range = $('tvRange') ? $('tvRange').value : 'today';
   const r = summarize(range);
@@ -280,6 +415,7 @@ function renderTherapist() {
       tile('Corrections', r.dels == null ? '–' : r.dels.toFixed(1), 'letters deleted per typed message'),
     );
     box.append(tiles);
+    box.append(trends(range));
 
     const sl = r.slip;
     const map = h('section', 'tv-section');
@@ -313,7 +449,7 @@ function renderTherapist() {
     for (const s of suggestions(range)) {
       const li = h('li');
       li.append(h('span', null, s.text));
-      if (s.apply) li.append(button(s.label, () => { s.apply(); toast(`Applied: ${s.label}`); renderTherapist(); }, 'tv-btn go no-print'));
+      if (s.apply) li.append(button(s.label, () => { s.apply(s.label); toast(`Applied: ${s.label}`); renderTherapist(); }, 'tv-btn go no-print'));
       ul.append(li);
     }
     sug.append(ul);
@@ -334,7 +470,7 @@ function renderTherapist() {
   pre.append(h('p', 'tv-note', 'Presets for common needs. They are only a start: adjust them with the person in Movement settings.'));
   const row = h('div', 'tv-presets');
   for (const [name, desc, values, mode] of PRESETS) {
-    const b = button(name, () => { setSettings(values, mode); toast(`Preset applied: ${name}`); renderTherapist(); });
+    const b = button(name, () => { setSettings(values, mode, `Preset: ${name}`); toast(`Preset applied: ${name}`); renderTherapist(); });
     b.title = desc;
     row.append(b);
   }
