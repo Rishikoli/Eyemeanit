@@ -332,6 +332,51 @@ function closeNote() {
   arm();
 }
 
+// ---------- Listen: the caregiver says their line instead of typing it ----------
+// Recorded here, transcribed offline by the demo server (Whisper), never saved. A caregiver control: it is not a
+// dwell key, so the person can't set it off by looking at it.
+
+const LISTEN = { rec: null, chunks: [], stream: null, timer: null };
+
+function listenUI(state) {
+  const b = $('listenBtn');
+  b.classList.toggle('rec', state === 'rec');
+  b.disabled = state === 'busy';
+  b.textContent = state === 'rec' ? '■ Stop' : state === 'busy' ? 'Writing…' : '🎤 Listen';
+}
+
+async function toggleListen() {
+  if (LISTEN.rec) { LISTEN.rec.stop(); return; }
+  if (S.lang !== 'en') { toast('Listening works in English for now', 3500); return; }
+  try {
+    LISTEN.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) { toast('No microphone: ' + e.message, 4000); return; }
+  const rec = new MediaRecorder(LISTEN.stream);
+  LISTEN.rec = rec;
+  LISTEN.chunks = [];
+  rec.ondataavailable = (e) => { if (e.data.size) LISTEN.chunks.push(e.data); };
+  rec.onstop = async () => {
+    clearTimeout(LISTEN.timer);
+    LISTEN.stream.getTracks().forEach((t) => t.stop());
+    LISTEN.rec = null;
+    listenUI('busy');
+    const blob = new Blob(LISTEN.chunks, { type: rec.mimeType || 'audio/webm' });
+    try {
+      const r = await fetch('/api/transcribe', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || r.status);
+      if (j.text) { $('context').value = j.text; toast(`Heard: “${j.text}”`, 2500); } else toast("Didn't catch that. Try again.");
+    } catch (e) {
+      toast('Listening failed: ' + e.message, 4000);
+    } finally {
+      listenUI('idle');
+    }
+  };
+  rec.start();
+  listenUI('rec');
+  LISTEN.timer = setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, 8000);  // a line is a few seconds
+}
+
 // ---------- collect mode (real-gaze test set) ----------
 
 const CONSENT = 'Before you start (please read):\n\n' +
@@ -828,12 +873,13 @@ function init() {
   fetch('/api/config').then((r) => r.json()).then((j) => {
     $('backend').textContent = j.mock ? 'Demo mode · no model' : 'Model ready · offline';
     $('backend').title = j.backend;
+    $('listenBtn').hidden = !j.listen;
   }).catch(() => { $('backend').textContent = 'Not connected'; $('backend').classList.add('off'); });
 
   document.addEventListener('mousemove', (e) => { S.mouse = { x: e.clientX, y: e.clientY }; });
   document.addEventListener('mouseleave', () => { S.mouse = null; });
   document.addEventListener('click', (e) => {
-    if (S.mode === 'scan' && !e.target.closest('.bar, .personal, .calib')) { scanPress(); return; }  // a click = the switch
+    if (S.mode === 'scan' && !e.target.closest('.bar, .personal, .calib, .listen')) { scanPress(); return; }  // a click = the switch
     const el = e.target.closest('[data-dwell]');
     if (el && !S.calibrating) activate(el, 'click');
   });
@@ -887,6 +933,7 @@ function init() {
   });
 
   $('noteBtn').addEventListener('click', showNote);
+  $('listenBtn').addEventListener('click', (e) => { e.preventDefault(); toggleListen(); });
   $('noteBtn').hidden = !noteRead();
   const n = noteRead();
   if (n && !n.read) showNote();  // a new note: shown once, when the app opens

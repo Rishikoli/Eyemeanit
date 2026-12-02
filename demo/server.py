@@ -9,6 +9,7 @@ With a real model through llama.cpp (offline):
   python demo/server.py --llm-url http://127.0.0.1:8081 --prompt fewshot   # base model, 5-shot
 
 Then open http://127.0.0.1:8000 in Chrome or Firefox and allow the webcam for gaze mode.
+Listen (the caregiver speaks instead of typing their line): pip install faster-whisper, and ffmpeg; offline, English.
 
 The prompt comes from eyemeanit/prompt.py, the same code the baselines and the training rows use.
 Collect mode appends one row per typed phrase to data/real_gaze/sessions.jsonl (the real-gaze test set).
@@ -24,6 +25,8 @@ import urllib.request
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import re
+import subprocess
+import threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -44,6 +47,7 @@ GAZE_CHECKS = ROOT / "data/personal/gaze_checks.jsonl"  # gaze-test coordinates 
 LANGS = {"en", "hinglish"}
 MAX_TYPED = 20
 MAX_BODY = 200_000
+MAX_AUDIO = 4_000_000  # about a minute of browser audio; a caregiver's line is a few seconds
 
 
 # ---------- input cleaning ----------
@@ -232,10 +236,52 @@ def make_record(body: dict) -> dict:
     }
 
 
+# ---------- hearing the caregiver ----------
+
+class Listener:
+    """The caregiver's line, heard instead of typed: offline speech-to-text (faster-whisper, Whisper base.en).
+
+    Loads in the background at start-up. Audio is decoded with ffmpeg and transcribed in memory; nothing is
+    saved. English only for now. Needs `pip install faster-whisper` and ffmpeg; without them the app simply
+    has no Listen button.
+    """
+    MODEL = "base.en"
+
+    def __init__(self) -> None:
+        self.model = None
+        self.error = None
+        self.lock = threading.Lock()
+        threading.Thread(target=self._load, daemon=True).start()
+
+    def _load(self) -> None:
+        try:
+            from faster_whisper import WhisperModel
+            self.model = WhisperModel(self.MODEL, device="cpu", compute_type="int8", cpu_threads=4)
+        except Exception as e:  # not installed, or the model can't be fetched: listening is just unavailable
+            self.error = f"{type(e).__name__}: {e}"
+            print(f"listening off: {self.error}", file=sys.stderr)
+
+    @property
+    def ready(self) -> bool:
+        return self.model is not None
+
+    def transcribe(self, audio: bytes) -> str:
+        if self.model is None:
+            raise RuntimeError(self.error or "still loading, try again in a few seconds")
+        import numpy as np
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-ar", "16000",
+                              "-f", "s16le", "pipe:1"], input=audio, capture_output=True, check=True, timeout=30).stdout
+        pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        with self.lock:
+            segments, _ = self.model.transcribe(pcm, language="en", beam_size=1, vad_filter=True)
+            return " ".join(seg.text.strip() for seg in segments).strip()
+
+
 # ---------- HTTP ----------
 
 class Handler(SimpleHTTPRequestHandler):
     decoder = None  # set in main()
+    listener = None  # set in main(); None when listening is off
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DEMO), **kwargs)
@@ -256,7 +302,8 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == "/api/personal":
             return self._json(200, {"phrases": load_personal()})
         if self.path == "/api/config":
-            return self._json(200, {"backend": self.decoder.name, "mock": isinstance(self.decoder, MockDecoder)})
+            return self._json(200, {"backend": self.decoder.name, "mock": isinstance(self.decoder, MockDecoder),
+                                    "listen": self.listener is not None and self.listener.error is None})
         url = urlparse(self.path)
         if url.path == "/api/prompts":
             # Resume per volunteer: only the prompts THIS participant has already saved.
@@ -270,6 +317,20 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
+        if self.path == "/api/transcribe":  # raw audio from the browser's recorder, not JSON
+            if self.listener is None:
+                return self._json(503, {"error": "listening is off"})
+            if not 0 < n <= MAX_AUDIO:
+                return self._json(413, {"error": "audio missing or too long"})
+            audio = self.rfile.read(n)
+            t0 = time.perf_counter()
+            try:
+                text = self.listener.transcribe(audio)
+            except RuntimeError as e:
+                return self._json(503, {"error": str(e)})
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                return self._json(400, {"error": "could not read the audio"})
+            return self._json(200, {"text": text[:300], "ms": round((time.perf_counter() - t0) * 1000)})
         if n > MAX_BODY:
             return self._json(413, {"error": "body too large"})
         try:
@@ -332,7 +393,10 @@ def main() -> None:
     ap.add_argument("--model", default=None, help="model name to send, if the server needs one")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--no-listen", action="store_true", help="no Listen button (offline speech-to-text for the caregiver)")
     a = ap.parse_args()
+    if not a.no_listen:
+        Handler.listener = Listener()
     if a.mock:
         Handler.decoder = MockDecoder()
     elif a.engine == "llamacpp":

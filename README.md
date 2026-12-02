@@ -283,6 +283,7 @@ python demo/server.py --mock          # the app alone, no model (for trying the 
 **It is polite to the computer it runs on:** `start.py` runs the model at low priority, so other programs always go first, and uses all logical CPUs but four (at most eight), leaving room for the eye tracker. On the i5 that is 8 threads: 5.8 s per message against 7.5 s with llama.cpp's default of 2, with identical answers. `--threads N` and `--priority normal` override it.
 
 - **Modes:** mouse, gaze (9-point calibration plus an accuracy check), click, physical keys, or **switch scanning** (row-column, one switch).
+- **Listen:** the caregiver presses 🎤 Listen and says their line; it is transcribed offline (Whisper base.en through faster-whisper, about 1 s on the laptop CPU) and becomes the context the model reads. Audio is never saved. English only for now. Optional: `pip install -r requirements-listen.txt` and ffmpeg.
 - **When the result is safety-ambiguous,** the page shows the question and two large buttons, then speaks the chosen phrase.
 - **For involuntary movement:** key size, settle time (ignore quick glances), grace (how long the eyes may wander off a key), a switch press filter, and Speak needing a longer look (Setup → Movement settings).
 - **My phrases:** the person's own frequent messages come first when the letters fit them; a phrase that could flip into its opposite still asks first.

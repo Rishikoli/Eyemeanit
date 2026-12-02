@@ -252,3 +252,10 @@ body.results-mode .history { display: none; }
 .tv-note-form { display: grid; gap: 8px; }
 .tv-note-form input, .tv-note-form textarea { font: 17px var(--font); padding: 8px 10px; border: 2px solid var(--key-border); border-radius: 10px; background: var(--paper); color: var(--ink); width: 100%; }
 .tv-note-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---------- Listen: the caregiver speaks their line ---------- */
+.bubble.them { position: relative; }
+.bubble.them:has(.listen:not([hidden])) input { padding-right: 120px; }
+.listen { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: 2px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 14px; font: 700 15px var(--font); cursor: pointer; }
+.listen.rec { background: var(--danger); border-color: var(--danger); color: #fff; }
+.listen:disabled { opacity: 0.6; cursor: wait; }
