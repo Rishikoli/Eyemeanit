@@ -524,7 +524,18 @@ The model alone asks too often: when it can't decode, it names an on/off pair th
 
 ### 7.6 Speed on the laptop
 
-v4 at 4 bits on the 15 W i5 laptop CPU: **7.5 s median per message** on test_flip (95th percentile 9.3 s), 31 generated tokens, 5.0 GB peak RAM. Base Qwen3.5-4B with the 5-shot prompt: 6.3 s. The extra second is the longer answer (1–3 phrases instead of a short JSON). Timings on the larger sets ran while other jobs shared the CPU and are not comparable.
+v4 at 4 bits on the 15 W i5 laptop CPU (12 logical CPUs: 4 performance, 8 efficiency), 31 generated tokens, 5.0 GB peak RAM. Median seconds per message on the first 10 test_flip rows; the answers were identical at every thread count:
+
+| Threads | 2 (llama.cpp's default here) | 4 | 6 | **8** | 10 |
+|---|---|---|---|---|---|
+| Seconds per message | 7.5 | 6.9 | 6.8 | **5.8** | 5.6 |
+| Writing speed (tokens/s) | 6.3 | 6.8 | 6.8 | 7.5 | 7.7 |
+
+`scripts/start.py` uses 8 here (all logical CPUs but four, at most eight), at low priority. In the app, three live messages took 4.5–5.6 s.
+
+**Merging the adapter into the model does not work at 4 bits.** Merged and re-quantized to Q4_K_M, the model lost most of what v4 learned (test_flip top-3 35.2% → 13.0%, 0 of 54 answers the same): the adapter's changes are about the size of 4-bit rounding. The adapter stays separate, at full precision, on the 4-bit base.
+
+Earlier timings of the larger sets (about 19 s on test_id) were inflated by a cache bug in the benchmark script's warm-up, since fixed; accuracy was unaffected.
 
 ### 7.7 How sure are these numbers?
 
@@ -558,6 +569,23 @@ The intervals for base and v4 don't overlap on any decoding or protection number
 | Base vs v4, test_flip top-1 | 0.049 | 0.05 |
 
 The last two pass only narrowly; treat them as likely, not certain. Other comparisons in this file (for example v2 vs v4, p ≈ 0.06) are not significant and are reported as such.
+
+### 7.8 The other held-out sets, and where it fails
+
+Same setup as 7.1 (4-bit, laptop, with the letter check). None of these phrases or slip types were used to choose a model version.
+
+| Held-out set | What is different | Base top-1 / top-3 | **v4** top-1 / top-3 | p (top-3) | Protected: base → v4 |
+|---|---|---|---|---|---|
+| **Heavier noise** (222) | 25% slip rate instead of 15% | 6.8% / 10.8% | **14.0% / 18.9%** | **0.001** | 13.8% → **39.4%** |
+| Switch-scanning slips (102) | Scanning errors (a step late, wrong row, double or missed press); every row has a slip, 1.85 on average | 0% / 0% | 3.9% / 3.9% | 0.13 | – |
+| Unseen slip types (102) | Swapped neighbours and keys two away, which training never makes | 0% / 0% | 3.9% / 3.9% | 0.13 | – |
+| Emergency messages (40) | A topic never seen in training | 2.5% / 5.0% | 5.0% / 10.0% | 0.63 | – |
+
+**What this shows:**
+- **More of the same noise: it degrades gracefully.** At a 25% slip rate, v4 keeps most of its advantage (top-3 18.9% against 21.6% at 15%) and protects more risky rows than at normal noise.
+- **Every row slipped, or slipped in a new way: it mostly fails.** On scanning slips and unseen slip types, both systems are near zero; v4 is slightly ahead, but not significantly. These rows all contain at least one slip, often two, and decoding a slipped message is the hardest case for every system (base models get 0–3% top-3 after one slip, section 3.2). Section 7.4 found that, matched by the number of slips, scanning slips are no harder than gaze slips for the model; the low scores come from how many slips these rows have.
+- **A new topic: weak.** On emergency messages, a domain never in training, v4 doubles the base model but only to 10%.
+- **The honest summary:** EyeMeanIt is a large improvement on the kind of messages and noise it was trained for, and stays ahead under heavier noise; it does not yet generalise to new slip types or new topics. When it can't decode, the person chooses "None of these" and types again, which is the safe fallback, and the inversion rate stays at or below the base model's on every set.
 
 ---
 
@@ -617,7 +645,6 @@ The last two pass only narrowly; treat them as likely, not certain. Other compar
 
 - **A real eye-gaze test set** from volunteers (webcam tracker), to check the simulated slips against real ones.
 - **Expert feedback** from a speech-language therapist and an occupational therapist (`docs/volunteers/THERAPIST_FEEDBACK.md`).
-- The remaining held-out sets (emergency domain, heavier noise, unseen slip types) for v4.
 
 **Reference points:**
 

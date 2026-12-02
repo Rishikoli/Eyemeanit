@@ -190,7 +190,7 @@ EyeMeanIt's row uses the app's letter check (a question is kept only if both opt
 
 ![Prompting ladder: decoding against dangerous flips for every prompting method, and context-flip pairs answered right (0 of 13 for all)](assets/fig16_prompt_ladder.png)
 
-8. **It runs offline on an ordinary laptop.** Qwen3.5-4B at 4 bits (3 GB) on a 15 W Intel i5 laptop CPU, with no GPU and no internet, uses 5 GB of RAM. The base model gives three suggestions in about 6 s; EyeMeanIt v4 takes about 7.5 s (median), because it writes slightly longer answers. 4-bit quantization didn't change base-model accuracy (13% top-3 both ways).
+8. **It runs offline on an ordinary laptop.** Qwen3.5-4B at 4 bits (3 GB) on a 15 W Intel i5 laptop CPU, with no GPU and no internet, uses 5 GB of RAM. EyeMeanIt v4 gives its answer in about 5–6 s with 8 threads (7.5 s with llama.cpp's default of 2 threads; same answers). 4-bit quantization didn't change base-model accuracy (13% top-3 both ways).
 
 ![Calibration of the ask: how sure each model is that it should ask, against how often a question was really needed](assets/fig15_ask_calibration.png)
 
@@ -274,11 +274,13 @@ Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run 
 `demo/` is a browser keyboard driven by your webcam (WebGazer.js), with dwell selection. It doubles as the tool for collecting the real eye-gaze test set.
 
 ```bash
-python demo/server.py --mock                                   # UI only, no model
-llama-server -m Qwen3.5-4B-Q4_K_M.gguf --lora eyemeanit-main-v4-lora-f16.gguf --port 8081 -c 4096 -ctxcp 16 -cms 1   # model, offline
-python demo/server.py --llm-url http://127.0.0.1:8081          # keyboard + decoder, warms the model cache at start
-# then open http://127.0.0.1:8000
+python scripts/start.py --open        # model + app in one command, then open http://127.0.0.1:8000
+python demo/server.py --mock          # the app alone, no model (for trying the interface)
 ```
+
+**What it needs:** a laptop CPU (no GPU, no internet), about **5 GB of free memory** (the model stays loaded), and llama.cpp's `llama-server` (in `tools/` or on the PATH). It takes **about 5 s per message** on a 15 W Intel i5 and is idle between messages.
+
+**It is polite to the computer it runs on:** `start.py` runs the model at low priority, so other programs always go first, and uses all logical CPUs but four (at most eight), leaving room for the eye tracker. On the i5 that is 8 threads: 5.8 s per message against 7.5 s with llama.cpp's default of 2, with identical answers. `--threads N` and `--priority normal` override it.
 
 - **Modes:** mouse, gaze (9-point calibration plus an accuracy check), click, physical keys, or **switch scanning** (row-column, one switch).
 - **When the result is safety-ambiguous,** the page shows the question and two large buttons, then speaks the chosen phrase.
@@ -347,6 +349,7 @@ tests/            unit tests
 - **Not a medical device.** EyeMeanIt suggests phrases and asks when unsure; the person always confirms.
 - **The slips are simulated** from keyboard geometry. A real eye-gaze test set is being collected to check how far the simulation matches reality, and the gap will be reported either way.
 - **Languages:** English and Hinglish only, because those are the languages the authors can check.
+- **It doesn't generalise far yet.** It stays well ahead of the base model at a heavier slip rate (top-3 18.9% vs 10.8%, p = 0.001), but on slip types it never saw, on switch-scanning slips with every row slipped, and on a topic never in training (emergency messages), both are near the floor (4–10% top-3). Details in RESULTS.md section 7.8.
 - **Test sets are modest** (222 everyday rows, 27 context-flip pairs), so confidence intervals are wide; the key comparisons are significant, smaller differences are not.
 - **The 100-row gate and the 13 development context-flip pairs were used to choose between model versions**, so the held-out numbers (everyday and context-flip test sets) are the fair ones.
 
