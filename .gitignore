@@ -68,3 +68,6 @@ scripts/score_human.py
 
 # ---- raw generated art (sources for the deck and the cleaned playbook icons)
 assets/src/
+
+# speed sweeps run on held-out test_flip rows: private like the other test predictions
+results/offline/speed_*
