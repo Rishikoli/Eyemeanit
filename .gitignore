@@ -71,3 +71,6 @@ assets/src/
 
 # speed sweeps run on held-out test_flip rows: private like the other test predictions
 results/offline/speed_*
+
+# benchmark package built from the private test sets (published on Hugging Face, not GitHub)
+release/
