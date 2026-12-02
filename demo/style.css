@@ -373,14 +373,27 @@ body.results-mode .board { display: none; }
 
 /* ---------- the pond scene: only while waiting and behind a note, never behind the keys ---------- */
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; z-index: 0; pointer-events: none; }
-.waiting { position: relative; overflow: hidden; border-radius: var(--r); min-height: 46vh; justify-content: center; }
-.waiting > :not(.scene) { position: relative; z-index: 1; }
+.waiting { min-height: 46vh; justify-content: center; }
 .waiting .wait-typed { background: var(--paper); padding: 10px 16px; border-radius: var(--r); }
 .waiting .wait-text { background: var(--paper); color: var(--ink); padding: 6px 14px; border-radius: var(--r); }
 .note .scene { position: fixed; }
 .note-card { position: relative; z-index: 1; background: var(--paper); border-radius: var(--r); padding: clamp(20px, 4vh, 40px); }
-.waiting .scene { object-position: 50% 88%; }
-.side-scene { position: relative; flex: 1 1 0; min-height: 0; max-height: 210px; border-radius: var(--r); overflow: hidden; }
-.side-scene .scene { object-position: 50% 92%; }
-.side > .panel { flex-shrink: 0; }
-.side-scene.tiny { visibility: hidden; }
+/* hands-free calibration dot: glides to each spot, shrinks while the eyes land, then fills while it records */
+.cdot.cal { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: var(--fill); border: 4px solid var(--key-ink); cursor: default;
+  opacity: 1; transition: left 0.45s ease-in-out, top 0.45s ease-in-out, transform 0.9s ease-out; transform: scale(1.5); }
+.cdot.cal::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--key-ink); }
+.cdot.cal.rec { transform: scale(0.8); background: var(--danger); }
+
+/* ---------- the pond behind the whole app ---------- */
+:root { --veil: rgba(31, 18, 34, 0.42); --glass: rgba(31, 18, 34, 0.88); }
+:root[data-theme="light"] { --veil: rgba(251, 246, 238, 0.35); --glass: rgba(251, 246, 238, 0.92); }
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.bg .scene { object-position: 50% 100%; }
+.bg::after { content: ""; position: absolute; inset: 0; background: var(--veil); }
+body.no-bg .bg { display: none; }
+/* text that sits on the picture gets a solid tinted backing (no blur) */
+.bar { background: var(--glass); }
+.side { background: var(--glass); border-radius: var(--r); padding: 4px 14px; align-self: flex-start; max-height: 100%; overflow: auto; }
+.bubble.me { background: var(--glass); }
+.say-label { background: var(--glass); padding: 4px 8px; border-radius: 6px; }
+.results > h2, .results .ask-title, #meta, .results .muted { background: var(--glass); border-radius: 6px; padding: 2px 8px; align-self: flex-start; }

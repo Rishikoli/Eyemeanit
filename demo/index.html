@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="bg" aria-hidden="true"><canvas id="bgScene" class="scene"></canvas></div>
   <!-- Top bar: brand, tabs for the caregiver and therapist, settings. The person typing never needs it. -->
   <header class="bar">
     <div class="brand">
@@ -31,7 +32,8 @@
       <div class="controls">
         <button id="therapistBtn" type="button">Therapist view</button>
         <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
-        <span class="muted credit">Symbols: Mulberry Symbols (CC BY-SA 4.0)</span>
+        <label class="toggle"><input id="bgToggle" type="checkbox" checked> Background picture</label>
+        <span class="muted credit">Symbols: Mulberry Symbols (CC BY-SA 4.0) · Background: Pixel Sakura Pond pack</span>
       </div>
     </div>
   </header>
@@ -87,7 +89,6 @@
       <section id="results" class="results" hidden aria-live="polite">
         <!-- While the model works (about 5 s on a laptop): show what was typed and a progress bar, nothing to look at by mistake. -->
         <div id="waiting" class="waiting" hidden>
-          <canvas id="waitScene" class="scene" aria-hidden="true"></canvas>
           <div id="waitTyped" class="wait-typed"></div>
           <div class="wait-text">Working out what you mean<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
           <div class="wait-bar"><span id="waitFill"></span></div>
@@ -132,7 +133,6 @@
         <ol id="history"></ol>
         <p class="muted empty-hint">Spoken messages appear here; look at one to say it again.</p>
       </section>
-      <div class="side-scene" aria-hidden="true"><canvas id="sideScene" class="scene"></canvas></div>
     </aside>
   </div>
 

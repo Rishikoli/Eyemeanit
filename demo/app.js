@@ -249,7 +249,7 @@ async function decode() {
   $('meta').textContent = '';
   $('resultActions').hidden = true;
   $('waiting').hidden = false;
-  sceneStart($('waitScene'));
+  bgAnimate(true);
   keycaps($('waitTyped'), S.typed);
   showResults();  // visible first: browsers don't animate an element that is still hidden
   const fill = $('waitFill');  // the bar runs for about as long as the last answer took
@@ -268,12 +268,12 @@ async function decode() {
     if (!r.ok) throw new Error(j.error || r.status);
     S.lastMs = Math.round(performance.now() - t0);
     $('waiting').hidden = true;
-    sceneStop($('waitScene'));
+    bgAnimate(false);
     $('resultActions').hidden = false;
     renderResults(j);
   } catch (e) {
     $('waiting').hidden = true;
-    sceneStop($('waitScene'));
+    bgAnimate(false);
     $('resultActions').hidden = false;
     track({ kind: 'fail' });
     toast('Decode failed: ' + e.message, 5000);
@@ -392,8 +392,8 @@ function noteWrite(n) {
   $('noteBtn').hidden = !n;
 }
 
-// A calm pixel-art pond (third-party art, see vendor/scene/NOTICE.txt). Shown only while the model works and
-// behind a note: never behind the keys, where it would compete with the person's gaze. Night scene in dark mode.
+// A calm pixel-art pond (third-party art, see vendor/scene/NOTICE.txt) behind the app, under a tint so text stays
+// readable. Night scene in dark mode, day in light. Can be switched off in Setup.
 const SCENE = {};
 function sceneImg() {
   const k = document.documentElement.dataset.theme === 'light' ? 'day' : 'night';
@@ -424,6 +424,14 @@ function sceneStart(cv, frozen = false) {  // frozen: draw one frame and stop (t
   requestAnimationFrame(tick);
 }
 function sceneStop(cv) { cv.dataset.run = '0'; }
+// The page background: a still frame while the person types (motion beside the keys pulls the eyes away), moving
+// only while the model works, when nobody is aiming at a key.
+function bgAnimate(on) {
+  const cv = $('bgScene');
+  sceneStop(cv);
+  if (document.body.classList.contains('no-bg')) return;
+  requestAnimationFrame(() => sceneStart(cv, !on));
+}
 
 function showNote() {
   const n = noteRead();
@@ -629,7 +637,11 @@ async function startGaze() {
       await webgazer.setRegression('ridge').setGazeListener(onGaze)
         .begin(() => toast('Webcam not available. Allow camera access and reload.', 6000));
       webgazer.showPredictionPoints(false);
-      webgazer.applyKalmanFilter(true);
+      // WebGazer trains on every mouse move and click by default, assuming the eyes follow the cursor. In eye
+      // typing they don't, so that quietly feeds it wrong answers. It learns only from our calibration dots.
+      webgazer.removeMouseEventListeners();
+      // Its Kalman filter made the estimate trail the eyes by 1-1.5 s; our 500 ms median already removes jitter.
+      webgazer.applyKalmanFilter(false);
       S.gazeStarted = true;
     } else {
       webgazer.resume();
@@ -645,8 +657,16 @@ function setVideo(on) {
   try { webgazer.showVideoPreview(on).showFaceOverlay(on).showFaceFeedbackBox(on); } catch (e) { /* not started */ }
 }
 
+// Hands-free calibration: one dot at a time moves round the screen (extra dots where the keyboard is). Each dot
+// gives the eyes time to land, then records ~25 readings while the person looks at it. No clicking: someone with
+// CP may not be able to click 45 times, and clicking pulls the eyes to the hand.
+const CAL_DOTS = [[50, 50], [8, 8], [50, 8], [92, 8], [71, 30], [29, 30], [8, 50], [29, 71], [71, 71], [92, 50],
+  [92, 92], [50, 92], [8, 92]];  // % of the screen
+const CAL_SETTLE = 1000, CAL_RECORD = 1400, CAL_START = 3000;
+
 function calibrate() {
   const c = $('calib');
+  stopCalTimers();
   S.calibrating = true;
   c.hidden = false;
   c.querySelectorAll('.cdot').forEach((d) => d.remove());
@@ -654,52 +674,54 @@ function calibrate() {
   S.gazeMap = null;
   setVideo(true);
   $('calibTitle').textContent = 'Calibration';
-  $('calibText').textContent = 'Centre your face in the camera box. Look at each orange dot and click it 5 times while looking at it. Keep your head still.';
+  $('calibText').textContent = 'Centre your face in the camera box and keep your head still. A dot will move round ' +
+    'the screen: just follow it with your eyes. No clicking needed. About 35 seconds.';
   $('calibCancel').textContent = 'Cancel';
-  let left = 9;
-  for (const y of [8, 50, 92]) {
-    for (const x of [8, 50, 92]) {
-      const d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'cdot';
-      d.style.left = x + '%';
-      d.style.top = y + '%';
-      let n = 0;
-      d.addEventListener('click', () => {
-        n += 1;
-        d.style.setProperty('--n', n);
-        if (n >= 5) { d.classList.add('done'); if (--left === 0) measureAccuracy(); }
-      });
-      c.append(d);
-    }
-  }
+  const d = document.createElement('div');
+  d.className = 'cdot cal';
+  d.style.left = '50%'; d.style.top = '50%';
+  c.append(d);
+  let i = 0;
+  const step = () => {
+    if (!S.calibrating) return;
+    if (i === CAL_DOTS.length) { d.remove(); measureAccuracy(); return; }
+    const [x, y] = CAL_DOTS[i++];
+    d.classList.remove('rec');
+    d.style.left = x + '%'; d.style.top = y + '%';
+    S.calTimer = setTimeout(() => {
+      d.classList.add('rec');
+      const px = (x / 100) * innerWidth, py = (y / 100) * innerHeight;
+      S.calRec = setInterval(() => { try { webgazer.recordScreenPosition(px, py, 'click'); } catch (e) { /* not ready */ } }, 60);
+      S.calTimer = setTimeout(() => { clearInterval(S.calRec); S.calRec = null; step(); }, CAL_RECORD);
+    }, CAL_SETTLE);
+  };
+  S.calTimer = setTimeout(step, CAL_START);  // time to read the line and centre the face
 }
 
-// Gaze test after calibration: 5 dots where the keyboard is, about 2 s each. From them we fit a correction map
-// (affine: fixes a shifted, stretched or tilted tracker), judge each dot with a map fitted on the other four (so the
-// number isn't flattered), and save the coordinates only (no video) to data/personal/gaze_checks.jsonl for tuning.
-const CHECK_DOTS = [[50, 52], [14, 28], [86, 28], [14, 82], [86, 82]];  // % of the screen
-const CHECK_MS = 2200, CHECK_SKIP = 600;
+function stopCalTimers() {
+  clearTimeout(S.calTimer); clearInterval(S.calRec);
+  S.calTimer = null; S.calRec = null;
+}
 
-function fitAffine(pairs) {  // least squares (mx, my) -> (tx, ty); null if degenerate or implausible
-  const solve3 = (A, b) => {
-    const m = A.map((r, i) => [...r, b[i]]);
-    for (let c = 0; c < 3; c++) {
-      let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
-      [m[c], m[p]] = [m[p], m[c]];
-      if (Math.abs(m[c][c]) < 1e-9) return null;
-      for (let r = 0; r < 3; r++) if (r !== c) { const f = m[r][c] / m[c][c]; for (let k = c; k < 4; k++) m[r][k] -= f * m[c][k]; }
-    }
-    return [0, 1, 2].map((i) => m[i][3] / m[i][i]);
+// Gaze test after calibration: 5 dots where the keyboard is, about 2.6 s each. From them we pick a correction (none,
+// a shift, or a per-axis stretch and shift), judging each dot with a map fitted on the other four so the number isn't
+// flattered, and keep it only if it beats no correction. Coordinates only (no video) go to
+// data/personal/gaze_checks.jsonl for tuning. (A full affine map overfitted 5 dots and made typing worse.)
+const CHECK_DOTS = [[50, 52], [14, 28], [86, 28], [14, 82], [86, 82]];  // % of the screen
+const CHECK_MS = 2600, CHECK_SKIP = 1000;  // the estimate needs about a second to arrive at a new dot
+
+function axisMap(pairs) {  // per-axis stretch + shift: 2 numbers per axis, stable with 4-5 dots
+  const fit1 = (xs, ys) => {
+    const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    const sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0), sxy = xs.reduce((a, x, k) => a + (x - mx) * (ys[k] - my), 0);
+    if (sxx < 1) return null;
+    const k = sxy / sxx;
+    return k < 0.4 || k > 2.5 ? null : [k, my - k * mx];
   };
-  const AtA = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], Atx = [0, 0, 0], Aty = [0, 0, 0];
-  for (const { m, t } of pairs) {
-    const v = [m.x, m.y, 1];
-    for (let i = 0; i < 3; i++) { Atx[i] += v[i] * t.x; Aty[i] += v[i] * t.y; for (let j = 0; j < 3; j++) AtA[i][j] += v[i] * v[j]; }
-  }
-  const px = solve3(AtA, Atx), py = solve3(AtA, Aty);
-  if (!px || !py || px[0] < 0.4 || px[0] > 2.5 || py[1] < 0.4 || py[1] > 2.5) return null;
-  return { a: px[0], b: px[1], c: px[2], d: py[0], e: py[1], f: py[2] };
+  const fx = fit1(pairs.map((p) => p.m.x), pairs.map((p) => p.t.x));
+  const fy = fit1(pairs.map((p) => p.m.y), pairs.map((p) => p.t.y));
+  if (!fx || !fy) return null;
+  return { a: fx[0], b: 0, c: fx[1], d: 0, e: fy[0], f: fy[1] };
 }
 
 function offsetMap(pairs) {
@@ -749,18 +771,23 @@ function finishGazeTest(dots) {
   const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
   // Raw: single predictions against the dot. Typing: smoothed, corrected by a map fitted WITHOUT this dot.
   const raw = avg(used.flatMap((d) => d.samples.map((p) => dist(p, { x: d.tx, y: d.ty }))));
-  const fit = (ps) => (ps.length >= 4 ? fitAffine(ps) : null) || (ps.length ? offsetMap(ps) : null);
-  const typing = avg(pairs.flatMap((p, k) => {
+  // Each candidate correction is scored leave-one-out; "none" competes too, so a map is used only if it helps.
+  const fits = { none: () => null, shift: (ps) => (ps.length ? offsetMap(ps) : null),
+                 stretch: (ps) => (ps.length >= 3 ? axisMap(ps) || offsetMap(ps) : offsetMap(ps)) };
+  const score = (fit) => avg(pairs.flatMap((p, k) => {
     const M = fit(pairs.filter((_, j) => j !== k));
     return smoothed(p.d.samples).map((q) => dist(applyMap(M, q), p.t));
   }));
+  let best = 'none', typing = score(fits.none);
+  for (const k of ['shift', 'stretch']) { const e = score(fits[k]); if (e !== null && e < typing * 0.95) { best = k; typing = e; } }
+  const fit = fits[best];
   const secs = used.reduce((a, d) => a + (d.samples.length ? (d.samples[d.samples.length - 1].t - d.samples[0].t) / 1000 : 0), 0);
   const rate = secs ? used.reduce((a, d) => a + d.samples.length, 0) / secs : 0;
   S.gazeMap = fit(pairs);
   S.calibErr = typing === null ? null : Math.round(typing);
   S.calibrated = typing !== null;
   const summary = { raw_px: raw && Math.round(raw), typing_px: S.calibErr, rate_hz: Math.round(rate * 10) / 10,
-                    map: S.gazeMap, dots_used: used.length };
+                    correction: best, map: S.gazeMap, dots_used: used.length, calibration: 'auto13', kalman: false };
   fetch('/api/gazecheck', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ screen: { w: innerWidth, h: innerHeight }, key_px: Math.round(kw), summary,
@@ -771,7 +798,8 @@ function finishGazeTest(dots) {
     $('calibText').textContent = 'The tracker did not see your face. Check the camera and lighting, then recalibrate.';
   } else {
     $('calibTitle').textContent = `Typing error: about ${S.calibErr} px`;
-    $('calibText').textContent = `Before correction ${Math.round(raw)} px; after correction and smoothing ${S.calibErr} px. ` +
+    $('calibText').textContent = `Single readings ${Math.round(raw)} px off; after smoothing` +
+      (best === 'none' ? ' (no correction needed)' : ' and correction') + ` ${S.calibErr} px. ` +
       `A key is ${Math.round(kw)} px wide. ` +
       (rate < 8 ? `The tracker only gives ${rate.toFixed(0)} readings a second: close other programs. ` : '') +
       (S.calibErr < kw * 0.75 ? 'Good enough to type.' : 'Still large: recalibrate with your face lit from the front, sit closer, or make the keys bigger.');
@@ -780,6 +808,7 @@ function finishGazeTest(dots) {
 }
 
 function endCalibration() {
+  stopCalTimers();
   $('calib').hidden = true;
   S.measure = null;
   S.calibrating = false;
@@ -1082,7 +1111,10 @@ function init() {
   $('noteForBtn').addEventListener('click', () => tvOpen('#tvNoteText'));
   // Light or dark, and Focus (bigger keys, no side panel): remembered on this computer.
   const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
-  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = ico(t === 'light' ? 'moon' : 'sun'); pref('eyemeanit-theme', t); sceneStop($('sideScene')); sceneStart($('sideScene'), true); };
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = ico(t === 'light' ? 'moon' : 'sun'); pref('eyemeanit-theme', t); bgAnimate(false); };
+  const setBg = (on) => { document.body.classList.toggle('no-bg', !on); $('bgToggle').checked = on; pref('eyemeanit-bg', on ? '1' : '0'); bgAnimate(false); };
+  setBg(pref('eyemeanit-bg') !== '0');
+  $('bgToggle').addEventListener('change', (e) => setBg(e.target.checked));
   setTheme(pref('eyemeanit-theme') || 'dark');
   $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
   const setFocus = (on) => { document.body.classList.toggle('focus', on); $('focusBtn').setAttribute('aria-pressed', String(on)); pref('eyemeanit-focus', on ? '1' : '0'); };
@@ -1097,6 +1129,3 @@ function init() {
 }
 
 init();
-sceneStart($('sideScene'), true);
-// the side window only takes leftover space; hide it when that is too small to read as a picture
-new ResizeObserver(([e]) => e.target.classList.toggle('tiny', e.contentRect.height < 90)).observe(document.querySelector('.side-scene'));
