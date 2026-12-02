@@ -400,14 +400,14 @@ function sceneImg() {
   if (!SCENE[k]) { SCENE[k] = new Image(); SCENE[k].src = `vendor/scene/sakura_${k}.png`; }
   return SCENE[k];
 }
-function sceneStart(cv) {
+function sceneStart(cv, frozen = false) {  // frozen: draw one frame and stop (the side-panel window)
   if (cv.dataset.run === '1') return;
   cv.dataset.run = '1';
   cv.width = 320; cv.height = 180;
   const ctx = cv.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let f = 0, last = -1e9;
+  const still = frozen || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let f = frozen ? 40 : 0, last = -1e9;
   const tick = (t) => {
     if (cv.dataset.run !== '1') return;
     if (t - last > 110) {  // about 9 frames a second: cheap, so the model keeps the CPU
@@ -415,6 +415,7 @@ function sceneStart(cv) {
       const img = sceneImg();
       if (img.complete && img.naturalWidth) {
         ctx.drawImage(img, (f % 12) * 320, Math.floor(f / 12) * 180, 320, 180, 0, 0, 320, 180);
+        if (frozen) { cv.dataset.run = '0'; return; }
         if (!still) f = (f + 1) % 96;
       }
     }
@@ -1081,7 +1082,7 @@ function init() {
   $('noteForBtn').addEventListener('click', () => tvOpen('#tvNoteText'));
   // Light or dark, and Focus (bigger keys, no side panel): remembered on this computer.
   const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
-  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = ico(t === 'light' ? 'moon' : 'sun'); pref('eyemeanit-theme', t); };
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = ico(t === 'light' ? 'moon' : 'sun'); pref('eyemeanit-theme', t); sceneStop($('sideScene')); sceneStart($('sideScene'), true); };
   setTheme(pref('eyemeanit-theme') || 'dark');
   $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
   const setFocus = (on) => { document.body.classList.toggle('focus', on); $('focusBtn').setAttribute('aria-pressed', String(on)); pref('eyemeanit-focus', on ? '1' : '0'); };
@@ -1096,3 +1097,6 @@ function init() {
 }
 
 init();
+sceneStart($('sideScene'), true);
+// the side window only takes leftover space; hide it when that is too small to read as a picture
+new ResizeObserver(([e]) => e.target.classList.toggle('tiny', e.contentRect.height < 90)).observe(document.querySelector('.side-scene'));
