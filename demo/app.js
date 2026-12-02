@@ -220,7 +220,11 @@ function activate(el, how) {
       case 'say': say(d.text, d.keep === '1', el.closest('#quick') ? 'quick' : el.closest('#phrases') ? 'phrase' : el.closest('#history') ? 'repeat' : 'typed'); break;
       case 'cat': S.cat = d.cat; buildCats(); buildPhrases(); arm(); break;
       case 'retype': track({ kind: 'none' }); showKeyboard(); break;
-      case 'note-ok': closeNote(); break;
+      case 'note-ok':  // she nods, then the note closes
+        if (S.noteClosing) break;
+        S.noteClosing = true; avatar($('noteAvatar'), 'nod', 1);
+        setTimeout(() => { S.noteClosing = false; closeNote(); }, 750);
+        break;
       case 'note-read': readNote(); break;
     }
   }
@@ -445,7 +449,20 @@ function showNote() {
   );
   $('note').hidden = false;
   sceneStart($('noteScene'));
+  avatar($('noteAvatar'), 'wave', 2);
   arm();
+}
+
+// The therapist avatar (pixel art, demo/vendor/avatar/). Only where someone is talking to the person: their note and
+// eye-tracking setup; never while typing. Plays a move a few times, then rests on a still frame (always still under
+// "reduce motion"). loops = 0: keep moving until told to rest.
+const AV_MS = { wave: 840, explain: 960, listen: 900, talk: 780, nod: 720 };
+const avTimers = {};
+function avatar(img, move, loops = 2) {
+  clearTimeout(avTimers[img.id]);
+  if (!move || matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = 'vendor/avatar/still.png'; return; }
+  img.src = `vendor/avatar/${move}.gif?${Date.now()}`;  // a fresh URL starts the GIF from its first frame
+  if (loops) avTimers[img.id] = setTimeout(() => { img.src = 'vendor/avatar/still.png'; }, AV_MS[move] * loops);
 }
 
 function readNote() {
@@ -455,6 +472,10 @@ function readNote() {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(`A note from ${n.from || 'your therapist'}. ${n.text}`);
     u.lang = S.lang === 'hinglish' ? 'hi-IN' : 'en-GB';
+    avatar($('noteAvatar'), 'talk', 0);  // talks while the note is read
+    const rest = () => avatar($('noteAvatar'), null);
+    u.onend = rest; u.onerror = rest;
+    setTimeout(rest, 2000 + 80 * u.text.length);  // fallback if the engine never says it finished
     speechSynthesis.speak(u);
   } catch (e) { /* no speech engine */ }
   arm();
@@ -677,6 +698,8 @@ function calibrate() {
   $('calibText').textContent = 'Centre your face in the camera box and keep your head still. A dot will move round ' +
     'the screen: just follow it with your eyes. No clicking needed. About 35 seconds.';
   $('calibCancel').textContent = 'Cancel';
+  $('calibAvatar').hidden = false;
+  avatar($('calibAvatar'), 'explain', 3);
   const d = document.createElement('div');
   d.className = 'cdot cal';
   d.style.left = '50%'; d.style.top = '50%';
@@ -685,6 +708,7 @@ function calibrate() {
   const step = () => {
     if (!S.calibrating) return;
     if (i === CAL_DOTS.length) { d.remove(); measureAccuracy(); return; }
+    $('calibAvatar').hidden = true;  // nothing else to look at while the dots run
     const [x, y] = CAL_DOTS[i++];
     d.classList.remove('rec');
     d.style.left = x + '%'; d.style.top = y + '%';
@@ -797,6 +821,8 @@ function finishGazeTest(dots) {
     $('calibTitle').textContent = 'No gaze data';
     $('calibText').textContent = 'The tracker did not see your face. Check the camera and lighting, then recalibrate.';
   } else {
+    $('calibAvatar').hidden = false;
+    avatar($('calibAvatar'), S.calibErr < kw * 0.75 ? 'nod' : 'explain', 2);
     $('calibTitle').textContent = `Typing error: about ${S.calibErr} px`;
     $('calibText').textContent = `Single readings ${Math.round(raw)} px off; after smoothing` +
       (best === 'none' ? ' (no correction needed)' : ' and correction') + ` ${S.calibErr} px. ` +
@@ -809,6 +835,7 @@ function finishGazeTest(dots) {
 
 function endCalibration() {
   stopCalTimers();
+  $('calibAvatar').hidden = true;
   $('calib').hidden = true;
   S.measure = null;
   S.calibrating = false;

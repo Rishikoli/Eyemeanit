@@ -397,3 +397,11 @@ body.no-bg .bg { display: none; }
 .bubble.me { background: var(--glass); }
 .say-label { background: var(--glass); padding: 4px 8px; border-radius: 6px; }
 .results > h2, .results .ask-title, #meta, .results .muted { background: var(--glass); border-radius: 6px; padding: 2px 8px; align-self: flex-start; }
+
+/* ---------- therapist avatar: only on the note and in eye-tracking setup ---------- */
+.avatar-px { image-rendering: pixelated; width: 160px; height: 160px; display: block; transform: scaleX(-1); }  /* mirrored: she sits left of the text and gestures towards it */
+.avatar-px[hidden] { display: none; }
+.calib-help .avatar-px { position: absolute; right: 100%; top: -8px; width: 112px; height: 112px; margin-right: 8px; }
+.note { gap: clamp(8px, 1.5vw, 20px); }
+.note-avatar { position: relative; z-index: 1; width: clamp(160px, 18vw, 260px); height: auto; aspect-ratio: 1; flex: 0 0 auto; align-self: center; }
+@media (max-width: 900px) { .note-avatar, .calib-help .avatar-px { display: none; } }

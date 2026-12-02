@@ -138,6 +138,7 @@
 
   <div id="calib" class="calib" hidden>
     <div class="calib-help">
+      <img id="calibAvatar" class="avatar-px" src="vendor/avatar/still.png" alt="" hidden>
       <h2 id="calibTitle">Calibration</h2>
       <p id="calibText">Look at each dot and click it 5 times while looking at it. Keep your head still.</p>
       <button id="calibCancel" type="button">Cancel</button>
@@ -196,6 +197,7 @@
   <!-- A note from the person's therapist: written by a real person in the therapist view, shown once at start. -->
   <div id="note" class="note" hidden role="dialog" aria-modal="true" aria-labelledby="noteFrom">
     <canvas id="noteScene" class="scene" aria-hidden="true"></canvas>
+    <img id="noteAvatar" class="avatar-px note-avatar" src="vendor/avatar/still.png" alt="">
     <div class="note-card">
       <p class="note-from" id="noteFrom">A note from <span id="noteName"></span></p>
       <p class="note-text" id="noteText"></p>
