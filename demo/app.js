@@ -94,6 +94,7 @@ const CATS = [['daily', 'Daily', 'home'], ['medical', 'Medical', 'plus'], ['feel
 function buildPhrases() {
   const box = $('phrases');
   box.innerHTML = '';
+  box.dataset.cat = S.cat;
   const items = S.cat === 'mine'
     ? S.mine.slice(0, 6).map((t) => [null, t])
     : ((PHRASES[S.lang] || PHRASES.en)[S.cat] || []);
@@ -118,10 +119,12 @@ function buildPhrases() {
 function buildCats() {
   const bar = $('cats');
   bar.innerHTML = '';
+  const lab = document.createElement('span'); lab.className = 'say-label'; lab.textContent = 'Say it fast';
+  bar.append(lab);
   for (const [id, label, icon] of CATS) bar.append(makeKey(label, { action: 'cat', cat: id }, S.cat === id ? 'on' : '', icon));
   const grow = document.createElement('span'); grow.className = 'grow';
   const guide = document.createElement('button');
-  guide.type = 'button'; guide.className = 'guide-btn'; guide.id = 'guideBtn'; guide.innerHTML = ico('eye') + 'Start guidance';
+  guide.type = 'button'; guide.className = 'guide-btn'; guide.id = 'guideBtn'; guide.innerHTML = ico('eye') + 'Set up eye tracking';
   guide.title = 'Set up eye control: calibrate, then a gaze test';
   guide.addEventListener('click', async () => { if (S.mode !== 'gaze') await setMode('gaze'); else calibrate(); });
   bar.append(grow, guide);
@@ -351,6 +354,11 @@ function say(text, keepTyping = false, source = 'typed') {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = S.lang === 'hinglish' ? 'hi-IN' : 'en-GB';
+    const me = document.querySelector('.bubble.me');
+    me.classList.add('speaking');
+    const stop = () => me.classList.remove('speaking');
+    u.onend = stop; u.onerror = stop;
+    setTimeout(stop, 1500 + 90 * text.length);  // fallback if the engine never fires onend
     speechSynthesis.speak(u);
   } catch (e) { /* no speech engine: still log it */ }
   const li = document.createElement('li');

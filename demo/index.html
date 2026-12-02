@@ -58,6 +58,7 @@
             <span class="who">You</span>
             <span class="typed" aria-live="polite"><span id="typed"></span><span class="cursor"></span></span>
           </span>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <datalist id="contextPresets">
           <option value="Do you want some water?">
@@ -87,7 +88,7 @@
         <!-- While the model works (about 5 s on a laptop): show what was typed and a progress bar, nothing to look at by mistake. -->
         <div id="waiting" class="waiting" hidden>
           <div id="waitTyped" class="wait-typed"></div>
-          <div class="wait-text">Working out what you mean</div>
+          <div class="wait-text">Working out what you mean<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
           <div class="wait-bar"><span id="waitFill"></span></div>
         </div>
         <div id="ask" class="ask" hidden></div>
@@ -102,7 +103,7 @@
     <!-- Side panel for the caregiver: eye control at a glance, quick access, and what was said. -->
     <aside class="side" aria-label="Controls">
       <section class="panel">
-        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Eye control</h2>
+        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Typing</h2>
         <label class="field"><span id="dwellLabel">Dwell time</span> <span id="dwellOut" class="pill">900 ms</span>
           <input id="dwell" type="range" min="400" max="2000" step="100" value="900">
         </label>
@@ -119,7 +120,7 @@
         </label>
       </section>
       <section class="panel">
-        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Quick access</h2>
+        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Setup</h2>
         <button id="settingsBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Movement settings</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <button id="calibrateBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Calibrate eyes</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <button id="noteForBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Note for the person</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
