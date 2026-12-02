@@ -370,3 +370,13 @@ body.results-mode .board { display: none; }
   .wave i, .listen.rec, .cands .key, .dots i { animation: none !important; }
   .wave i { height: 60%; }
 }
+
+/* ---------- the pond scene: only while waiting and behind a note, never behind the keys ---------- */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; z-index: 0; pointer-events: none; }
+.waiting { position: relative; overflow: hidden; border-radius: var(--r); min-height: 46vh; justify-content: center; }
+.waiting > :not(.scene) { position: relative; z-index: 1; }
+.waiting .wait-typed { background: var(--paper); padding: 10px 16px; border-radius: var(--r); }
+.waiting .wait-text { background: var(--paper); color: var(--ink); padding: 6px 14px; border-radius: var(--r); }
+.note .scene { position: fixed; }
+.note-card { position: relative; z-index: 1; background: var(--paper); border-radius: var(--r); padding: clamp(20px, 4vh, 40px); }
+.waiting .scene { object-position: 50% 88%; }

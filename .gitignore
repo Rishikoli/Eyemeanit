@@ -74,3 +74,6 @@ results/offline/speed_*
 
 # benchmark package built from the private test sets (published on Hugging Face, not GitHub)
 release/
+
+# ---- third-party art pack (only the two scene sheets the app uses are kept, in demo/vendor/scene/)
+Pixel_Sakura_Pond_Pack_v1*/

@@ -1,0 +1,6 @@
+Pixel Sakura Pond: Day & Night Animated Background Pack (v1.0), third-party pixel art.
+
+These two scene sheets are licensed for use inside apps (see LICENSE.txt). They are NOT covered by
+this repository's open licence: do not reuse, redistribute or repackage them on their own.
+EyeMeanIt shows them only while it is working out a message and behind a note for the person,
+never behind the keyboard.

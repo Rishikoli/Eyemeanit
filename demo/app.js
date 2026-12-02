@@ -249,6 +249,7 @@ async function decode() {
   $('meta').textContent = '';
   $('resultActions').hidden = true;
   $('waiting').hidden = false;
+  sceneStart($('waitScene'));
   keycaps($('waitTyped'), S.typed);
   showResults();  // visible first: browsers don't animate an element that is still hidden
   const fill = $('waitFill');  // the bar runs for about as long as the last answer took
@@ -267,10 +268,12 @@ async function decode() {
     if (!r.ok) throw new Error(j.error || r.status);
     S.lastMs = Math.round(performance.now() - t0);
     $('waiting').hidden = true;
+    sceneStop($('waitScene'));
     $('resultActions').hidden = false;
     renderResults(j);
   } catch (e) {
     $('waiting').hidden = true;
+    sceneStop($('waitScene'));
     $('resultActions').hidden = false;
     track({ kind: 'fail' });
     toast('Decode failed: ' + e.message, 5000);
@@ -389,6 +392,38 @@ function noteWrite(n) {
   $('noteBtn').hidden = !n;
 }
 
+// A calm pixel-art pond (third-party art, see vendor/scene/NOTICE.txt). Shown only while the model works and
+// behind a note: never behind the keys, where it would compete with the person's gaze. Night scene in dark mode.
+const SCENE = {};
+function sceneImg() {
+  const k = document.documentElement.dataset.theme === 'light' ? 'day' : 'night';
+  if (!SCENE[k]) { SCENE[k] = new Image(); SCENE[k].src = `vendor/scene/sakura_${k}.png`; }
+  return SCENE[k];
+}
+function sceneStart(cv) {
+  if (cv.dataset.run === '1') return;
+  cv.dataset.run = '1';
+  cv.width = 320; cv.height = 180;
+  const ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let f = 0, last = -1e9;
+  const tick = (t) => {
+    if (cv.dataset.run !== '1') return;
+    if (t - last > 110) {  // about 9 frames a second: cheap, so the model keeps the CPU
+      last = t;
+      const img = sceneImg();
+      if (img.complete && img.naturalWidth) {
+        ctx.drawImage(img, (f % 12) * 320, Math.floor(f / 12) * 180, 320, 180, 0, 0, 320, 180);
+        if (!still) f = (f + 1) % 96;
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function sceneStop(cv) { cv.dataset.run = '0'; }
+
 function showNote() {
   const n = noteRead();
   if (!n || !n.text) return;
@@ -400,6 +435,7 @@ function showNote() {
     makeKey('OK', { action: 'note-ok' }, 'go wider'),
   );
   $('note').hidden = false;
+  sceneStart($('noteScene'));
   arm();
 }
 
@@ -423,6 +459,7 @@ function closeNote() {
   }
   try { speechSynthesis.cancel(); } catch (e) { /* nothing playing */ }
   $('note').hidden = true;
+  sceneStop($('noteScene'));
   arm();
 }
 
