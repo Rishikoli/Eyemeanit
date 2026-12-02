@@ -150,7 +150,6 @@ body.focus .quick { --q: calc(min(8.6vw, 12.4vh) * var(--kscale, 1)); }
 .panel-title { font-weight: 700; font-size: 15px; margin: 0 0 6px 4px; }
 .phrases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .phrases .key { width: auto; height: calc(min(5.6vw, 8.9vh) * 1.1 * var(--kscale, 1)); flex-direction: column; gap: 2px; font-size: clamp(13px, 1.9vh, 16px); line-height: 1.1; text-align: center; padding: 4px 6px; }
-.phrases .key .pic { font-size: 1.9em; line-height: 1; }
 .phrases .key.empty { cursor: default; opacity: 0.7; font-weight: 400; }
 .cats { display: flex; gap: 10px; align-items: center; }
 .cats .key { width: auto; height: calc(min(5.6vw, 8.9vh) * 0.72); padding: 0 18px; font-size: clamp(14px, 2.1vh, 18px); background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-bottom-width: 3px; border-radius: 999px; }
@@ -304,3 +303,18 @@ body.results-mode .board { display: none; }
 .listen { flex: 0 0 auto; border: 2px solid var(--key-ink); background: transparent; color: var(--key-ink); border-radius: 999px; padding: 6px 16px; font: 700 15px var(--font); cursor: pointer; }
 .listen.rec { background: var(--danger); border-color: var(--danger); color: #fff; }
 .listen:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- icons (line icons, no emoji) and AAC symbols ---------- */
+.key .ico { width: 0.9em; height: 0.9em; flex: 0 0 auto; position: relative; z-index: 1; }
+.quick .key .ico { width: 0.95em; height: 0.95em; }
+.round-btn .ico { width: 20px; height: 20px; }
+.avatar .ico { width: 22px; height: 22px; }
+.panel-head { display: flex; align-items: center; gap: 8px; }
+.panel-head .ico, .access .ico { width: 18px; height: 18px; }
+.access > span { display: inline-flex; align-items: center; gap: 10px; }
+.listen, .guide-btn { display: inline-flex; align-items: center; gap: 8px; }
+.listen .ico, .guide-btn .ico { width: 18px; height: 18px; }
+.phrases .key { flex-direction: row; justify-content: flex-start; gap: 8px; text-align: left; padding: 4px 8px; }
+.phrases .key img.pic { height: 86%; width: auto; max-width: 46%; object-fit: contain; flex: 0 0 auto; position: relative; z-index: 1; pointer-events: none; }
+.phrases .key .ico { width: 1.6em; height: 1.6em; }
+.credit { font-size: 12px; }

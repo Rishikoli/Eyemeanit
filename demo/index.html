@@ -23,14 +23,15 @@
     <div class="bar-right">
       <span id="backend" class="status">…</span>
       <button id="noteBtn" class="note-btn" type="button" hidden>Note</button>
-      <button id="focusBtn" class="round-btn" type="button" title="Focus: hide the side panel and phrases for bigger keys" aria-pressed="false">⤢</button>
-      <button id="setupBtn" class="round-btn" type="button" aria-expanded="false" aria-controls="setup" title="Settings">⚙</button>
-      <button id="themeBtn" class="round-btn" type="button" title="Light or dark">☾</button>
+      <button id="focusBtn" class="round-btn" type="button" title="Focus: hide the side panel and phrases for bigger keys" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button id="setupBtn" class="round-btn" type="button" aria-expanded="false" aria-controls="setup" title="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button id="themeBtn" class="round-btn" type="button" title="Light or dark"></button>
     </div>
     <div id="setup" class="setup" hidden>
       <div class="controls">
         <button id="therapistBtn" type="button">Therapist view</button>
         <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
+        <span class="muted credit">Symbols: Mulberry Symbols (CC BY-SA 4.0)</span>
       </div>
     </div>
   </header>
@@ -44,15 +45,15 @@
         </div>
         <!-- The conversation: the caregiver's line, then the person's reply right above the keys. -->
         <label class="bubble them">
-          <span class="avatar" aria-hidden="true">👤</span>
+          <span class="avatar" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
           <span class="bubble-body">
             <span class="who">Caregiver</span>
             <input id="context" list="contextPresets" value="Do you want some water?" autocomplete="off" aria-label="What the caregiver said">
           </span>
-          <button id="listenBtn" class="listen" type="button" hidden title="The caregiver says their line; it is written here (offline)">🎤 Listen</button>
+          <button id="listenBtn" class="listen" type="button" hidden title="The caregiver says their line; it is written here (offline)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Listen</button>
         </label>
         <div class="bubble me">
-          <span class="avatar" aria-hidden="true">🙂</span>
+          <span class="avatar" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
           <span class="bubble-body">
             <span class="who">You</span>
             <span class="typed" aria-live="polite"><span id="typed"></span><span class="cursor"></span></span>
@@ -101,7 +102,7 @@
     <!-- Side panel for the caregiver: eye control at a glance, quick access, and what was said. -->
     <aside class="side" aria-label="Controls">
       <section class="panel">
-        <h2 class="panel-head">👁 Eye control</h2>
+        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Eye control</h2>
         <label class="field"><span id="dwellLabel">Dwell time</span> <span id="dwellOut" class="pill">900 ms</span>
           <input id="dwell" type="range" min="400" max="2000" step="100" value="900">
         </label>
@@ -118,14 +119,14 @@
         </label>
       </section>
       <section class="panel">
-        <h2 class="panel-head">⚡ Quick access</h2>
-        <button id="settingsBtn" class="access" type="button">☰ Movement settings <span>›</span></button>
-        <button id="calibrateBtn" class="access" type="button">◎ Calibrate eyes <span>›</span></button>
-        <button id="noteForBtn" class="access" type="button">✎ Note for the person <span>›</span></button>
-        <button id="personalBtn" class="access" type="button">★ My phrases <span>›</span></button>
+        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Quick access</h2>
+        <button id="settingsBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Movement settings</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="calibrateBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Calibrate eyes</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="noteForBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Note for the person</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="personalBtn" class="access" type="button"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>My phrases</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </section>
       <section class="panel history">
-        <h2 class="panel-head">↺ Said before</h2>
+        <h2 class="panel-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Said before</h2>
         <ol id="history"></ol>
         <p class="muted empty-hint">Spoken messages appear here; look at one to say it again.</p>
       </section>
@@ -143,7 +144,7 @@
   <div id="personal" class="personal" hidden>
     <div class="personal-box">
       <h2>My phrases</h2>
-      <p class="muted">Your own frequent messages, one per line (names, pets, favourite foods). When the typed letters fit one, it is suggested first, marked ★. If it could flip into its opposite with one slip, EyeMeanIt still asks first. Stored only on this computer.</p>
+      <p class="muted">Your own frequent messages, one per line (names, pets, favourite foods). When the typed letters fit one, it is suggested first, marked with a star. If it could flip into its opposite with one slip, EyeMeanIt still asks first. Stored only on this computer.</p>
       <textarea id="personalText" rows="10" placeholder="bruno needs a walk&#10;call priya&#10;chai mein adrak daalo"></textarea>
       <div class="personal-actions">
         <button id="personalSave" type="button">Save</button>

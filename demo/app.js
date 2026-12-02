@@ -24,12 +24,35 @@ const S = {
 
 // ---------- building blocks ----------
 
-function makeKey(label, data, cls = '') {
+// Line icons (no emoji): one consistent set, drawn in the text colour so they work in light and dark.
+const ICONS = {
+  check: '<path d="M5 12l5 5L20 7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  help: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  del: '<path d="M20 6H9l-5 6 5 6h11z"/><path d="M12 10l4 4M16 10l-4 4"/>',
+  speak: '<path d="M8 5l11 7-11 7z"/>',
+  sound: '<path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  heart: '<path d="M12 20c-4-3-7-6-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 14 16 17 12 20z"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 20"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+};
+const ico = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+function makeKey(label, data, cls = '', icon = null) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = ('key ' + cls).trim();
   b.dataset.dwell = '';
   Object.assign(b.dataset, data);
+  if (icon) b.insertAdjacentHTML('beforeend', ico(icon));
   const s = document.createElement('span');
   s.textContent = label;
   b.append(s);
@@ -38,45 +61,49 @@ function makeKey(label, data, cls = '') {
 
 // Whole replies, spoken at once. data-hold = how many dwell times they need (a longer look).
 const QUICK = {
-  en: [['✓ Yes', 'yes', 'yes'], ['⏸️ Wait', 'wait please', 'wait'], ['🛟 Help', 'I need help', 'help'], ['✕ No', 'no', 'no']],
-  hinglish: [['✓ Haan', 'haan', 'yes'], ['⏸️ Ruko', 'ruko', 'wait'], ['🛟 Madad', 'mujhe madad chahiye', 'help'], ['✕ Nahi', 'nahi', 'no']],
+  en: [['Yes', 'yes', 'yes', 'check'], ['Wait', 'wait please', 'wait', 'pause'], ['Help', 'I need help', 'help', 'help'], ['No', 'no', 'no', 'x']],
+  hinglish: [['Haan', 'haan', 'yes', 'check'], ['Ruko', 'ruko', 'wait', 'pause'], ['Madad', 'mujhe madad chahiye', 'help', 'help'], ['Nahi', 'nahi', 'no', 'x']],
 };
 
 function buildQuick() {
   const q = $('quick');
   q.innerHTML = '';
-  for (const [label, text, cls] of QUICK[S.lang] || QUICK.en) {
-    q.append(makeKey(label, { action: 'say', text, keep: '1', hold: '1.5' }, 'quick-key ' + cls));
+  for (const [label, text, cls, icon] of QUICK[S.lang] || QUICK.en) {
+    q.append(makeKey(label, { action: 'say', text, keep: '1', hold: '1.5' }, 'quick-key ' + cls, icon));
   }
 }
 
-// Whole phrases with pictures, by topic. A longer look (data-hold) speaks one; "My phrases" are the person's own.
+// Whole phrases with pictures, by topic. The pictures are Mulberry Symbols (AAC symbols for adults; CC BY-SA 4.0,
+// demo/vendor/symbols/LICENSE.txt), bundled so the app stays offline. A longer look (data-hold) speaks one.
 const PHRASES = {
   en: {
-    daily: [['💧', 'Water please'], ['🍽️', "I'm hungry"], ['😴', "I'm tired"], ['🚻', 'Toilet please'], ['🤕', "I'm in pain"], ['🙂', "I'm okay"]],
-    medical: [['💊', 'My medicine please'], ['👩‍⚕️', 'Call the nurse'], ['🤢', 'I feel sick'], ['🥵', "I'm too hot"], ['🥶', "I'm too cold"], ['😮‍💨', "I can't breathe well"]],
-    feelings: [['😊', "I'm happy"], ['😢', "I'm sad"], ['😟', "I'm worried"], ['😠', "I'm angry"], ['😐', "I'm bored"], ['❤️', 'Thank you']],
-    people: [['👩', 'Call mum'], ['👨', 'Call dad'], ['🧑‍🤝‍🧑', 'Call my friend'], ['👵', 'Call grandma'], ['🧑‍⚕️', 'Call the doctor'], ['📞', 'Call my family']],
+    daily: [['water', 'Water please'], ['hungry', "I'm hungry"], ['tired', "I'm tired"], ['toilet', 'Toilet please'], ['pain', "I'm in pain"], ['okay', "I'm okay"]],
+    medical: [['medicine', 'My medicine please'], ['nurse', 'Call the nurse'], ['sick', 'I feel sick'], ['hot', "I'm too hot"], ['cold', "I'm too cold"], ['breathe', "I can't breathe well"]],
+    feelings: [['happy', "I'm happy"], ['sad', "I'm sad"], ['worried', "I'm worried"], ['angry', "I'm angry"], ['bored', "I'm bored"], ['thanks', 'Thank you']],
+    people: [['mum', 'Call mum'], ['dad', 'Call dad'], ['friend', 'Call my friend'], ['grandma', 'Call grandma'], ['doctor', 'Call the doctor'], ['family', 'Call my family']],
   },
   hinglish: {
-    daily: [['💧', 'paani chahiye'], ['🍽️', 'bhookh lagi hai'], ['😴', 'neend aa rahi hai'], ['🚻', 'bathroom jaana hai'], ['🤕', 'dard ho raha hai'], ['🙂', 'main theek hoon']],
-    medical: [['💊', 'dawai do'], ['👩‍⚕️', 'nurse ko bulao'], ['🤢', 'ulti jaisa lag raha hai'], ['🥵', 'bahut garmi hai'], ['🥶', 'bahut thand hai'], ['😮‍💨', 'saans lene mein dikkat hai']],
-    feelings: [['😊', 'main khush hoon'], ['😢', 'main udaas hoon'], ['😟', 'mujhe chinta hai'], ['😠', 'mujhe gussa hai'], ['😐', 'main bore ho raha hoon'], ['❤️', 'shukriya']],
-    people: [['👩', 'mummy ko bulao'], ['👨', 'papa ko bulao'], ['🧑‍🤝‍🧑', 'dost ko bulao'], ['👵', 'dadi ko bulao'], ['🧑‍⚕️', 'doctor ko bulao'], ['📞', 'ghar pe phone karo']],
+    daily: [['water', 'paani chahiye'], ['hungry', 'bhookh lagi hai'], ['tired', 'neend aa rahi hai'], ['toilet', 'bathroom jaana hai'], ['pain', 'dard ho raha hai'], ['okay', 'main theek hoon']],
+    medical: [['medicine', 'dawai do'], ['nurse', 'nurse ko bulao'], ['sick', 'ulti jaisa lag raha hai'], ['hot', 'bahut garmi hai'], ['cold', 'bahut thand hai'], ['breathe', 'saans lene mein dikkat hai']],
+    feelings: [['happy', 'main khush hoon'], ['sad', 'main udaas hoon'], ['worried', 'mujhe chinta hai'], ['angry', 'mujhe gussa hai'], ['bored', 'main bore ho raha hoon'], ['thanks', 'shukriya']],
+    people: [['mum', 'mummy ko bulao'], ['dad', 'papa ko bulao'], ['friend', 'dost ko bulao'], ['grandma', 'dadi ko bulao'], ['doctor', 'doctor ko bulao'], ['family', 'ghar pe phone karo']],
   },
 };
-const CATS = [['daily', '🏠 Daily'], ['medical', '➕ Medical'], ['feelings', '❤️ Feelings'], ['people', '👥 People'], ['mine', '✎ My phrases']];
+const CATS = [['daily', 'Daily', 'home'], ['medical', 'Medical', 'plus'], ['feelings', 'Feelings', 'heart'], ['people', 'People', 'users'], ['mine', 'My phrases', 'star']];
 
 function buildPhrases() {
   const box = $('phrases');
   box.innerHTML = '';
   const items = S.cat === 'mine'
-    ? S.mine.slice(0, 6).map((t) => ['★', t])
+    ? S.mine.slice(0, 6).map((t) => [null, t])
     : ((PHRASES[S.lang] || PHRASES.en)[S.cat] || []);
   for (const [pic, text] of items) {
-    const k = makeKey(text, { action: 'say', text: text.toLowerCase(), keep: '1', hold: '1.5' }, 'tile');
-    const p = document.createElement('span'); p.className = 'pic'; p.textContent = pic; p.setAttribute('aria-hidden', 'true');
-    k.prepend(p);
+    const k = makeKey(text, { action: 'say', text: text.toLowerCase(), keep: '1', hold: '1.5' }, 'tile', pic ? null : 'star');
+    if (pic) {
+      const img = document.createElement('img');
+      img.className = 'pic'; img.src = `vendor/symbols/${pic}.svg`; img.alt = ''; img.draggable = false;
+      k.prepend(img);
+    }
     box.append(k);
   }
   if (!items.length) {
@@ -91,10 +118,10 @@ function buildPhrases() {
 function buildCats() {
   const bar = $('cats');
   bar.innerHTML = '';
-  for (const [id, label] of CATS) bar.append(makeKey(label, { action: 'cat', cat: id }, S.cat === id ? 'on' : ''));
+  for (const [id, label, icon] of CATS) bar.append(makeKey(label, { action: 'cat', cat: id }, S.cat === id ? 'on' : '', icon));
   const grow = document.createElement('span'); grow.className = 'grow';
   const guide = document.createElement('button');
-  guide.type = 'button'; guide.className = 'guide-btn'; guide.id = 'guideBtn'; guide.textContent = '✦ Start guidance';
+  guide.type = 'button'; guide.className = 'guide-btn'; guide.id = 'guideBtn'; guide.innerHTML = ico('eye') + 'Start guidance';
   guide.title = 'Set up eye control: calibrate, then a gaze test';
   guide.addEventListener('click', async () => { if (S.mode !== 'gaze') await setMode('gaze'); else calibrate(); });
   bar.append(grow, guide);
@@ -122,10 +149,10 @@ function buildKeyboard() {
   spacer.className = 'spacer';
   row.append(
     makeKey('Clear all', { action: 'clear', hold: '2' }, 'action wide danger'),
-    makeKey('⌫ Delete', { action: 'del' }, 'action wide'),
+    makeKey('Delete', { action: 'del' }, 'action wide', 'del'),
     makeKey('Skip', { action: 'skip' }, 'action wide'),
     spacer,
-    makeKey('Speak ✓', { action: 'decode' }, 'go wider'),
+    makeKey('Speak', { action: 'decode' }, 'go wider', 'speak'),
   );
   kb.append(row);
 }
@@ -274,11 +301,11 @@ function renderResults(j) {
     const [a, b] = p.candidates;
     banner(true, p.ask || `${a}, or ${b}?`, 'One slip could change the meaning. Look at the one you mean.');
     box.classList.add('choice');
-    box.append(makeKey(star(a), { action: 'say', text: a }), makeKey(star(b), { action: 'say', text: b }));
-    for (const c of p.candidates.slice(2)) box.append(makeKey(star(c), { action: 'say', text: c }, 'minor'));
+    box.append(candKey(a), candKey(b));
+    for (const c of p.candidates.slice(2)) box.append(candKey(c, 'minor'));
   } else {
     banner(false, 'Which did you mean?', '');
-    for (const c of p.candidates) box.append(makeKey(star(c), { action: 'say', text: c }));
+    for (const c of p.candidates) box.append(candKey(c));
   }
   $('meta').textContent = `typed "${S.typed.split('').join(' ')}" · ${j.backend} · ${j.ms} ms`;
   arm();
@@ -286,7 +313,8 @@ function renderResults(j) {
 
 // Personal phrases are marked with a star (the text spoken is unchanged).
 let MINE = new Set();
-function star(c) { return MINE.has(c) ? '★ ' + c : c; }
+// the person's own phrase, marked with a star icon (the text spoken is unchanged)
+function candKey(c, cls = '') { return makeKey(c, { action: 'say', text: c }, cls, MINE.has(c) ? 'star' : null); }
 
 async function openPersonal() {
   try {
@@ -360,7 +388,7 @@ function showNote() {
   $('noteText').textContent = n.text;
   // Read aloud and OK at opposite ends, so a gaze slip can't pick the wrong one.
   $('noteActions').replaceChildren(
-    makeKey('🔊 Read aloud', { action: 'note-read' }, 'action wide'),
+    makeKey('Read aloud', { action: 'note-read' }, 'action wide', 'sound'),
     makeKey('OK', { action: 'note-ok' }, 'go wider'),
   );
   $('note').hidden = false;
@@ -400,7 +428,7 @@ function listenUI(state) {
   const b = $('listenBtn');
   b.classList.toggle('rec', state === 'rec');
   b.disabled = state === 'busy';
-  b.textContent = state === 'rec' ? '■ Stop' : state === 'busy' ? 'Writing…' : '🎤 Listen';
+  b.innerHTML = state === 'rec' ? ico('stop') + 'Stop' : state === 'busy' ? 'Writing…' : ico('mic') + 'Listen';
 }
 
 async function toggleListen() {
@@ -489,7 +517,7 @@ function renderCollect() {
   keyFor('data-action="del"').hidden = S.collect;
   keyFor('data-action="clear"').hidden = S.collect;
   keyFor('data-action="skip"').hidden = !S.collect;
-  keyFor('data-action="decode"').firstChild.textContent = S.collect ? 'Save ✓' : 'Speak ✓';
+  keyFor('data-action="decode"').querySelector('span').textContent = S.collect ? 'Save' : 'Speak';
   $('context').readOnly = S.collect;
   if (!S.collect) return;
   const p = S.prompts[S.pIdx];
@@ -1008,7 +1036,7 @@ function init() {
   $('noteForBtn').addEventListener('click', () => tvOpen('#tvNoteText'));
   // Light or dark, and Focus (bigger keys, no side panel): remembered on this computer.
   const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
-  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').textContent = t === 'light' ? '☾' : '☀'; pref('eyemeanit-theme', t); };
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = ico(t === 'light' ? 'moon' : 'sun'); pref('eyemeanit-theme', t); };
   setTheme(pref('eyemeanit-theme') || 'dark');
   $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
   const setFocus = (on) => { document.body.classList.toggle('focus', on); $('focusBtn').setAttribute('aria-pressed', String(on)); pref('eyemeanit-focus', on ? '1' : '0'); };

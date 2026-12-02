@@ -368,5 +368,7 @@ SpeakFaster showed that a language model can turn eye-typed initials into phrase
 ## Acknowledgements
 
 - [WebGazer.js](https://webgazer.cs.brown.edu/) (Brown University), vendored in `demo/vendor/` under its own licence (GPLv3).
+- [Mulberry Symbols](https://mulberrysymbols.org/) by Steve Lee, the AAC symbols on the quick-phrase tiles, bundled in `demo/vendor/symbols/` under CC BY-SA 4.0.
+- [Atkinson Hyperlegible](https://brailleinstitute.org/freefont) (Braille Institute), the app's typeface, bundled in `demo/vendor/fonts/` under the SIL Open Font License.
 - Base models: Qwen3.5 (Apache-2.0) and Gemma 3 (Gemma Terms of Use, used for evaluation only).
 - Built for the Adaption × HackCulture Adaptive Intelligence Challenge.
