@@ -644,7 +644,7 @@ Same setup as 7.1 (4-bit, laptop, with the letter check). None of these phrases 
 ## 10. Still to come
 
 - **A real eye-gaze test set** from volunteers (webcam tracker), to check the simulated slips against real ones.
-- **Expert feedback** from a speech-language therapist and an occupational therapist (`docs/volunteers/THERAPIST_FEEDBACK.md`).
+- **A review by speech and language therapists and occupational therapists**, planned after the hackathon (session guide ready: `docs/volunteers/THERAPIST_FEEDBACK.md`). No clinician has reviewed EyeMeanIt yet.
 
 **Reference points:**
 

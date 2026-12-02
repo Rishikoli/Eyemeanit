@@ -347,6 +347,7 @@ tests/            unit tests
 ## Limitations
 
 - **Not a medical device.** EyeMeanIt suggests phrases and asks when unsure; the person always confirms.
+- **No clinician has reviewed it yet.** The design follows published AAC research (SpeakFaster; Valencia et al., CHI 2023, on keeping the person in control of their words) and accessibility practice: large, high-contrast keys, no scrolling, risky choices far apart, switch scanning and movement settings. The therapist view and notes are built for speech and language therapists and occupational therapists, but none has used them yet; a review is planned after the hackathon (`docs/volunteers/THERAPIST_FEEDBACK.md`).
 - **The slips are simulated** from keyboard geometry. A real eye-gaze test set is being collected to check how far the simulation matches reality, and the gap will be reported either way.
 - **Languages:** English and Hinglish only, because those are the languages the authors can check.
 - **It doesn't generalise far yet.** It stays well ahead of the base model at a heavier slip rate (top-3 18.9% vs 10.8%, p = 0.001), but on slip types it never saw, on switch-scanning slips with every row slipped, and on a topic never in training (emergency messages), both are near the floor (4–10% top-3). Details in RESULTS.md section 7.8.
