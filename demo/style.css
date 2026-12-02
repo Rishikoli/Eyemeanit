@@ -66,10 +66,14 @@ p { margin: 0; }
 .tab { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 16px; cursor: pointer; }
 .tab:hover { background: var(--ours-tint); }
 .tab.active { background: var(--ours); color: var(--ours-ink); }
+.tab { display: inline-flex; align-items: center; gap: 8px; }
+.ico { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bar-right { display: flex; align-items: center; gap: 8px; }
 .round-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); font-size: 19px; cursor: pointer; display: grid; place-items: center; }
 .round-btn[aria-pressed="true"], .round-btn[aria-expanded="true"] { background: var(--ours); color: var(--ours-ink); }
-.status { font-size: 14px; color: var(--muted); }
+.status { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #6dd36a; margin-right: 7px; vertical-align: middle; }
+.status.off::before { background: var(--danger); }
 .status.off { color: var(--danger); }
 .setup { position: absolute; right: 18px; top: 100%; z-index: 30; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; margin-top: 6px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 15px; }

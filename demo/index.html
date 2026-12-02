@@ -14,13 +14,14 @@
       <span class="brand-text"><b>EyeMeanIt</b><small>Speak with your eyes</small></span>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <button id="tabCommunicate" class="tab active" type="button">💬 Communicate</button>
-      <button id="tabPhrases" class="tab" type="button">▦ Phrases</button>
-      <button id="tabTherapy" class="tab" type="button">🪷 Therapy</button>
-      <button id="tabProgress" class="tab" type="button">📊 Progress</button>
-      <button id="tabNotes" class="tab" type="button">📝 Notes</button>
+      <button id="tabCommunicate" class="tab active" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Communicate</button>
+      <button id="tabPhrases" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Phrases</button>
+      <button id="tabTherapy" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4-3-7-6-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 14 16 17 12 20z"/></svg>Therapy</button>
+      <button id="tabProgress" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V8M19 19V4"/></svg>Progress</button>
+      <button id="tabNotes" class="tab" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Notes</button>
     </nav>
     <div class="bar-right">
+      <span id="backend" class="status">…</span>
       <button id="noteBtn" class="note-btn" type="button" hidden>Note</button>
       <button id="focusBtn" class="round-btn" type="button" title="Focus: hide the side panel and phrases for bigger keys" aria-pressed="false">⤢</button>
       <button id="setupBtn" class="round-btn" type="button" aria-expanded="false" aria-controls="setup" title="Settings">⚙</button>
@@ -28,12 +29,8 @@
     </div>
     <div id="setup" class="setup" hidden>
       <div class="controls">
-        <label>Language
-          <select id="lang"><option value="en">English</option><option value="hinglish">Hinglish</option></select>
-        </label>
         <button id="therapistBtn" type="button">Therapist view</button>
         <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
-        <span id="backend" class="status">…</span>
       </div>
     </div>
   </header>
@@ -115,6 +112,9 @@
             <option value="click">Click</option>
             <option value="scan">Switch scanning</option>
           </select>
+        </label>
+        <label class="field row-field">Language
+          <select id="lang"><option value="en">English</option><option value="hinglish">Hinglish</option></select>
         </label>
       </section>
       <section class="panel">
