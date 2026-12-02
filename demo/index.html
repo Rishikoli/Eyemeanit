@@ -7,95 +7,130 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Slim bar: the person typing never needs it. Everything a caregiver sets up lives in the Setup drawer. -->
+  <!-- Top bar: brand, tabs for the caregiver and therapist, settings. The person typing never needs it. -->
   <header class="bar">
     <div class="brand">
       <span class="mark" aria-hidden="true"><span>n</span><span class="slip">m</span></span>
-      EyeMeanIt
+      <span class="brand-text"><b>EyeMeanIt</b><small>Speak with your eyes</small></span>
     </div>
+    <nav class="tabs" aria-label="Sections">
+      <button id="tabCommunicate" class="tab active" type="button">💬 Communicate</button>
+      <button id="tabPhrases" class="tab" type="button">▦ Phrases</button>
+      <button id="tabTherapy" class="tab" type="button">🪷 Therapy</button>
+      <button id="tabProgress" class="tab" type="button">📊 Progress</button>
+      <button id="tabNotes" class="tab" type="button">📝 Notes</button>
+    </nav>
     <div class="bar-right">
       <button id="noteBtn" class="note-btn" type="button" hidden>Note</button>
-      <span id="backend" class="status">…</span>
-      <button id="setupBtn" class="setup-btn" type="button" aria-expanded="false" aria-controls="setup">Setup</button>
+      <button id="focusBtn" class="round-btn" type="button" title="Focus: hide the side panel and phrases for bigger keys" aria-pressed="false">⤢</button>
+      <button id="setupBtn" class="round-btn" type="button" aria-expanded="false" aria-controls="setup" title="Settings">⚙</button>
+      <button id="themeBtn" class="round-btn" type="button" title="Light or dark">☾</button>
     </div>
     <div id="setup" class="setup" hidden>
       <div class="controls">
-        <label>Input
-          <select id="mode">
-            <option value="mouse">Mouse dwell</option>
-            <option value="gaze">Eye gaze (webcam)</option>
-            <option value="click">Click</option>
-            <option value="scan">Switch scanning</option>
-          </select>
-        </label>
-        <label><span id="dwellLabel">Dwell</span> <input id="dwell" type="range" min="400" max="2000" step="100" value="900"> <span id="dwellOut">900 ms</span></label>
         <label>Language
           <select id="lang"><option value="en">English</option><option value="hinglish">Hinglish</option></select>
         </label>
-        <button id="calibrateBtn" type="button">Calibrate eyes</button>
-        <button id="personalBtn" type="button">My phrases</button>
-        <button id="settingsBtn" type="button">Movement settings</button>
         <button id="therapistBtn" type="button">Therapist view</button>
         <label class="toggle"><input id="collect" type="checkbox"> Collect test data</label>
+        <span id="backend" class="status">…</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="context">
-      <div id="collectBanner" class="collect-banner" hidden>
-        <div>Type the first letter of each word: <strong id="collectTarget"></strong></div>
-        <div class="muted"><span id="collectCount">0</span> saved · prompt <span id="collectIdx">0</span> of <span id="collectTotal">0</span> <span id="collectWarn"></span></div>
-      </div>
-      <!-- The conversation, one row: the caregiver's line on the left, the person's reply on the right. -->
-      <label class="bubble them">
-        <span class="who">Caregiver</span>
-        <input id="context" list="contextPresets" value="Do you want some water?" autocomplete="off" aria-label="What the caregiver said">
-        <button id="listenBtn" class="listen" type="button" hidden title="The caregiver says their line; it is written here (offline)">🎤 Listen</button>
-      </label>
-      <div class="bubble me">
-        <span class="who">You</span>
-        <div class="typed" aria-live="polite"><span id="typed"></span><span class="cursor"></span></div>
-      </div>
-      <datalist id="contextPresets">
-        <option value="Do you want some water?">
-        <option value="Shall I turn the fan on?">
-        <option value="Are you in pain?">
-        <option value="Do you want to sit up?">
-        <option value="Should I call the nurse?">
-        <option value="Chai piyoge?">
-      </datalist>
-    </section>
+  <div class="layout">
+    <main>
+      <section class="context">
+        <div id="collectBanner" class="collect-banner" hidden>
+          <div>Type the first letter of each word: <strong id="collectTarget"></strong></div>
+          <div class="muted"><span id="collectCount">0</span> saved · prompt <span id="collectIdx">0</span> of <span id="collectTotal">0</span> <span id="collectWarn"></span></div>
+        </div>
+        <!-- The conversation: the caregiver's line, then the person's reply right above the keys. -->
+        <label class="bubble them">
+          <span class="avatar" aria-hidden="true">👤</span>
+          <span class="bubble-body">
+            <span class="who">Caregiver</span>
+            <input id="context" list="contextPresets" value="Do you want some water?" autocomplete="off" aria-label="What the caregiver said">
+          </span>
+          <button id="listenBtn" class="listen" type="button" hidden title="The caregiver says their line; it is written here (offline)">🎤 Listen</button>
+        </label>
+        <div class="bubble me">
+          <span class="avatar" aria-hidden="true">🙂</span>
+          <span class="bubble-body">
+            <span class="who">You</span>
+            <span class="typed" aria-live="polite"><span id="typed"></span><span class="cursor"></span></span>
+          </span>
+        </div>
+        <datalist id="contextPresets">
+          <option value="Do you want some water?">
+          <option value="Shall I turn the fan on?">
+          <option value="Are you in pain?">
+          <option value="Do you want to sit up?">
+          <option value="Should I call the nurse?">
+          <option value="Chai piyoge?">
+        </datalist>
+      </section>
 
-    <section id="board" class="board">
-      <div class="board-main">
-        <section id="keyboard" class="kb" aria-label="Keyboard"></section>
-      </div>
-      <!-- Whole replies, spoken at once. They need a longer look (data-hold), and Yes and No sit at
-           opposite ends so one gaze slip can't turn one into the other. -->
-      <section id="quick" class="quick" aria-label="Quick replies"></section>
-    </section>
+      <section id="board" class="board">
+        <div class="board-top">
+          <section id="keyboard" class="kb" aria-label="Keyboard"></section>
+          <!-- Whole replies, spoken at once. They need a longer look (data-hold), and Yes and No sit at
+               opposite ends so one gaze slip can't turn one into the other. -->
+          <section id="quick" class="quick" aria-label="Quick replies"></section>
+        </div>
+        <!-- Whole phrases with pictures, by topic; a longer look speaks one. -->
+        <section class="phrase-panel" aria-label="Quick phrases">
+          <div id="phrases" class="phrases"></div>
+        </section>
+        <nav id="cats" class="cats" aria-label="Phrase topics"></nav>
+      </section>
 
-    <section id="results" class="results" hidden aria-live="polite">
-      <!-- While the model works (about 5 s on a laptop): show what was typed and a progress bar, nothing to look at by mistake. -->
-      <div id="waiting" class="waiting" hidden>
-        <div id="waitTyped" class="wait-typed"></div>
-        <div class="wait-text">Working out what you mean</div>
-        <div class="wait-bar"><span id="waitFill"></span></div>
-      </div>
-      <div id="ask" class="ask" hidden></div>
-      <div id="cands" class="cands"></div>
-      <div id="resultActions" class="result-actions">
-        <button class="key action" data-dwell data-action="retype" type="button"><span>None of these, type again</span></button>
-      </div>
-      <div id="meta" class="muted meta"></div>
-    </section>
+      <section id="results" class="results" hidden aria-live="polite">
+        <!-- While the model works (about 5 s on a laptop): show what was typed and a progress bar, nothing to look at by mistake. -->
+        <div id="waiting" class="waiting" hidden>
+          <div id="waitTyped" class="wait-typed"></div>
+          <div class="wait-text">Working out what you mean</div>
+          <div class="wait-bar"><span id="waitFill"></span></div>
+        </div>
+        <div id="ask" class="ask" hidden></div>
+        <div id="cands" class="cands"></div>
+        <div id="resultActions" class="result-actions">
+          <button class="key action" data-dwell data-action="retype" type="button"><span>None of these, type again</span></button>
+        </div>
+        <div id="meta" class="muted meta"></div>
+      </section>
+    </main>
 
-    <section class="history">
-      <div class="muted">Said before</div>
-      <ol id="history"></ol>
-    </section>
-  </main>
+    <!-- Side panel for the caregiver: eye control at a glance, quick access, and what was said. -->
+    <aside class="side" aria-label="Controls">
+      <section class="panel">
+        <h2 class="panel-head">👁 Eye control</h2>
+        <label class="field"><span id="dwellLabel">Dwell time</span> <span id="dwellOut" class="pill">900 ms</span>
+          <input id="dwell" type="range" min="400" max="2000" step="100" value="900">
+        </label>
+        <label class="field row-field">Input
+          <select id="mode">
+            <option value="mouse">Mouse (dwell)</option>
+            <option value="gaze">Eye (webcam)</option>
+            <option value="click">Click</option>
+            <option value="scan">Switch scanning</option>
+          </select>
+        </label>
+      </section>
+      <section class="panel">
+        <h2 class="panel-head">⚡ Quick access</h2>
+        <button id="settingsBtn" class="access" type="button">☰ Movement settings <span>›</span></button>
+        <button id="calibrateBtn" class="access" type="button">◎ Calibrate eyes <span>›</span></button>
+        <button id="noteForBtn" class="access" type="button">✎ Note for the person <span>›</span></button>
+        <button id="personalBtn" class="access" type="button">★ My phrases <span>›</span></button>
+      </section>
+      <section class="panel history">
+        <h2 class="panel-head">↺ Said before</h2>
+        <ol id="history"></ol>
+        <p class="muted empty-hint">Spoken messages appear here; look at one to say it again.</p>
+      </section>
+    </aside>
+  </div>
 
   <div id="calib" class="calib" hidden>
     <div class="calib-help">

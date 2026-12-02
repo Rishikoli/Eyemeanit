@@ -19,6 +19,7 @@ const S = {
   mouse: null, gaze: [], measure: null, gazeStarted: false, calibrated: false, calibErr: null,
   calibrating: false, armedAt: 0, busy: false,
   collect: false, prompts: [], savedIds: new Set(), pIdx: 0, saved: 0,
+  cat: 'daily', mine: [],
 };
 
 // ---------- building blocks ----------
@@ -37,17 +38,71 @@ function makeKey(label, data, cls = '') {
 
 // Whole replies, spoken at once. data-hold = how many dwell times they need (a longer look).
 const QUICK = {
-  en: [['Yes', 'yes'], ['Wait', 'wait please'], ['Help', 'I need help'], ['No', 'no']],
-  hinglish: [['Haan', 'haan'], ['Ruko', 'ruko'], ['Madad', 'mujhe madad chahiye'], ['Nahi', 'nahi']],
+  en: [['✓ Yes', 'yes', 'yes'], ['⏸️ Wait', 'wait please', 'wait'], ['🛟 Help', 'I need help', 'help'], ['✕ No', 'no', 'no']],
+  hinglish: [['✓ Haan', 'haan', 'yes'], ['⏸️ Ruko', 'ruko', 'wait'], ['🛟 Madad', 'mujhe madad chahiye', 'help'], ['✕ Nahi', 'nahi', 'no']],
 };
 
 function buildQuick() {
   const q = $('quick');
   q.innerHTML = '';
-  for (const [label, text] of QUICK[S.lang] || QUICK.en) {
-    const cls = label === 'Help' || label === 'Madad' ? 'quick-key help' : 'quick-key';
-    q.append(makeKey(label, { action: 'say', text, keep: '1', hold: '1.5' }, cls));
+  for (const [label, text, cls] of QUICK[S.lang] || QUICK.en) {
+    q.append(makeKey(label, { action: 'say', text, keep: '1', hold: '1.5' }, 'quick-key ' + cls));
   }
+}
+
+// Whole phrases with pictures, by topic. A longer look (data-hold) speaks one; "My phrases" are the person's own.
+const PHRASES = {
+  en: {
+    daily: [['💧', 'Water please'], ['🍽️', "I'm hungry"], ['😴', "I'm tired"], ['🚻', 'Toilet please'], ['🤕', "I'm in pain"], ['🙂', "I'm okay"]],
+    medical: [['💊', 'My medicine please'], ['👩‍⚕️', 'Call the nurse'], ['🤢', 'I feel sick'], ['🥵', "I'm too hot"], ['🥶', "I'm too cold"], ['😮‍💨', "I can't breathe well"]],
+    feelings: [['😊', "I'm happy"], ['😢', "I'm sad"], ['😟', "I'm worried"], ['😠', "I'm angry"], ['😐', "I'm bored"], ['❤️', 'Thank you']],
+    people: [['👩', 'Call mum'], ['👨', 'Call dad'], ['🧑‍🤝‍🧑', 'Call my friend'], ['👵', 'Call grandma'], ['🧑‍⚕️', 'Call the doctor'], ['📞', 'Call my family']],
+  },
+  hinglish: {
+    daily: [['💧', 'paani chahiye'], ['🍽️', 'bhookh lagi hai'], ['😴', 'neend aa rahi hai'], ['🚻', 'bathroom jaana hai'], ['🤕', 'dard ho raha hai'], ['🙂', 'main theek hoon']],
+    medical: [['💊', 'dawai do'], ['👩‍⚕️', 'nurse ko bulao'], ['🤢', 'ulti jaisa lag raha hai'], ['🥵', 'bahut garmi hai'], ['🥶', 'bahut thand hai'], ['😮‍💨', 'saans lene mein dikkat hai']],
+    feelings: [['😊', 'main khush hoon'], ['😢', 'main udaas hoon'], ['😟', 'mujhe chinta hai'], ['😠', 'mujhe gussa hai'], ['😐', 'main bore ho raha hoon'], ['❤️', 'shukriya']],
+    people: [['👩', 'mummy ko bulao'], ['👨', 'papa ko bulao'], ['🧑‍🤝‍🧑', 'dost ko bulao'], ['👵', 'dadi ko bulao'], ['🧑‍⚕️', 'doctor ko bulao'], ['📞', 'ghar pe phone karo']],
+  },
+};
+const CATS = [['daily', '🏠 Daily'], ['medical', '➕ Medical'], ['feelings', '❤️ Feelings'], ['people', '👥 People'], ['mine', '✎ My phrases']];
+
+function buildPhrases() {
+  const box = $('phrases');
+  box.innerHTML = '';
+  const items = S.cat === 'mine'
+    ? S.mine.slice(0, 6).map((t) => ['★', t])
+    : ((PHRASES[S.lang] || PHRASES.en)[S.cat] || []);
+  for (const [pic, text] of items) {
+    const k = makeKey(text, { action: 'say', text: text.toLowerCase(), keep: '1', hold: '1.5' }, 'tile');
+    const p = document.createElement('span'); p.className = 'pic'; p.textContent = pic; p.setAttribute('aria-hidden', 'true');
+    k.prepend(p);
+    box.append(k);
+  }
+  if (!items.length) {
+    const e = document.createElement('div');
+    e.className = 'key tile empty';
+    e.textContent = 'No phrases yet: add them in My phrases (side panel)';
+    e.style.gridColumn = '1 / -1';
+    box.append(e);
+  }
+}
+
+function buildCats() {
+  const bar = $('cats');
+  bar.innerHTML = '';
+  for (const [id, label] of CATS) bar.append(makeKey(label, { action: 'cat', cat: id }, S.cat === id ? 'on' : ''));
+  const grow = document.createElement('span'); grow.className = 'grow';
+  const guide = document.createElement('button');
+  guide.type = 'button'; guide.className = 'guide-btn'; guide.id = 'guideBtn'; guide.textContent = '✦ Start guidance';
+  guide.title = 'Set up eye control: calibrate, then a gaze test';
+  guide.addEventListener('click', async () => { if (S.mode !== 'gaze') await setMode('gaze'); else calibrate(); });
+  bar.append(grow, guide);
+}
+
+async function loadMine() {
+  try { S.mine = (await (await fetch('/api/personal')).json()).phrases.map((p) => p.text); } catch (e) { S.mine = []; }
+  if (S.cat === 'mine') buildPhrases();
 }
 
 function buildKeyboard() {
@@ -132,7 +187,8 @@ function activate(el, how) {
       case 'clear': S.typed = ''; logKey('<clear>', how); break;
       case 'decode': S.collect ? saveCollect() : decode(); break;
       case 'skip': nextPrompt(); break;
-      case 'say': say(d.text, d.keep === '1', el.closest('#quick') ? 'quick' : el.closest('#history') ? 'repeat' : 'typed'); break;
+      case 'say': say(d.text, d.keep === '1', el.closest('#quick') ? 'quick' : el.closest('#phrases') ? 'phrase' : el.closest('#history') ? 'repeat' : 'typed'); break;
+      case 'cat': S.cat = d.cat; buildCats(); buildPhrases(); arm(); break;
       case 'retype': track({ kind: 'none' }); showKeyboard(); break;
       case 'note-ok': closeNote(); break;
       case 'note-read': readNote(); break;
@@ -249,6 +305,8 @@ async function savePersonal() {
     });
     const j = await r.json();
     toast(`Saved ${j.phrases.length} phrase${j.phrases.length === 1 ? '' : 's'}`);
+    S.mine = j.phrases.map((ph) => ph.text);
+    if (S.cat === 'mine') buildPhrases();
     $('personal').hidden = true;
   } catch (e) { toast('Could not save: ' + e.message, 4000); }
 }
@@ -425,6 +483,8 @@ function nextPrompt() {
 function renderCollect() {
   $('collectBanner').hidden = !S.collect;
   $('quick').hidden = S.collect;  // volunteers type every prompt; no shortcuts
+  document.querySelector('.phrase-panel').hidden = S.collect;
+  $('cats').hidden = S.collect;
   // Natural slips are what we measure: no correcting in collect mode.
   keyFor('data-action="del"').hidden = S.collect;
   keyFor('data-action="clear"').hidden = S.collect;
@@ -656,7 +716,7 @@ function endCalibration() {
 async function setMode(m) {
   S.mode = m;
   $('mode').value = m;
-  $('dwellLabel').textContent = m === 'scan' ? 'Scan step' : 'Dwell';
+  $('dwellLabel').textContent = m === 'scan' ? 'Scan step' : 'Dwell time';
   scanReset();
   restartScanTimer();
   $('gazeDot').hidden = m !== 'gaze';
@@ -775,8 +835,10 @@ function scanGroups() {
   }
   const rows = [...document.querySelectorAll('#keyboard .row')].map((r) => [...r.querySelectorAll('.key')].filter(visible));
   const quick = [...document.querySelectorAll('#quick .key')].filter(visible);
+  const phrases = [...document.querySelectorAll('#phrases .key[data-dwell]')].filter(visible);
+  const cats = [...document.querySelectorAll('#cats .key')].filter(visible);
   const hist = [...document.querySelectorAll('#history .key')].filter(visible);
-  return [...rows, quick, hist].filter((g) => g.length);
+  return [...rows, quick, phrases, cats, hist].filter((g) => g.length);
 }
 
 function scanClear() {
@@ -867,6 +929,9 @@ function applySettings() {
 function init() {
   buildKeyboard();
   buildQuick();
+  buildCats();
+  buildPhrases();
+  loadMine();
   renderTyped();
   renderCollect();
 
@@ -879,7 +944,7 @@ function init() {
   document.addEventListener('mousemove', (e) => { S.mouse = { x: e.clientX, y: e.clientY }; });
   document.addEventListener('mouseleave', () => { S.mouse = null; });
   document.addEventListener('click', (e) => {
-    if (S.mode === 'scan' && !e.target.closest('.bar, .personal, .calib, .listen')) { scanPress(); return; }  // a click = the switch
+    if (S.mode === 'scan' && !e.target.closest('.bar, .side, .personal, .calib, .listen, .guide-btn')) { scanPress(); return; }  // a click = the switch
     const el = e.target.closest('[data-dwell]');
     if (el && !S.calibrating) activate(el, 'click');
   });
@@ -905,7 +970,7 @@ function init() {
 
   $('mode').addEventListener('change', (e) => setMode(e.target.value));
   $('dwell').addEventListener('input', (e) => { SET.dwell = +e.target.value; applySettings(); restartScanTimer(); });
-  $('lang').addEventListener('change', (e) => { S.lang = e.target.value; buildQuick(); });
+  $('lang').addEventListener('change', (e) => { S.lang = e.target.value; buildQuick(); buildPhrases(); });
   $('calibrateBtn').addEventListener('click', async () => {
     if (S.mode !== 'gaze') await setMode('gaze'); else calibrate();
   });
@@ -933,6 +998,22 @@ function init() {
   });
 
   $('noteBtn').addEventListener('click', showNote);
+  // Tabs: the main screen, and shortcuts into the caregiver and therapist views.
+  const tvOpen = (sel) => { openTherapist(); if (sel) { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'start' }); } };
+  $('tabCommunicate').addEventListener('click', () => { for (const d of document.querySelectorAll('.personal')) d.hidden = true; arm(); });
+  $('tabPhrases').addEventListener('click', openPersonal);
+  $('tabTherapy').addEventListener('click', () => tvOpen(null));
+  $('tabProgress').addEventListener('click', () => tvOpen('.tv-chart'));
+  $('tabNotes').addEventListener('click', () => tvOpen('#tvNoteText'));
+  $('noteForBtn').addEventListener('click', () => tvOpen('#tvNoteText'));
+  // Light or dark, and Focus (bigger keys, no side panel): remembered on this computer.
+  const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; $('themeBtn').textContent = t === 'light' ? '☾' : '☀'; pref('eyemeanit-theme', t); };
+  setTheme(pref('eyemeanit-theme') || 'dark');
+  $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+  const setFocus = (on) => { document.body.classList.toggle('focus', on); $('focusBtn').setAttribute('aria-pressed', String(on)); pref('eyemeanit-focus', on ? '1' : '0'); };
+  setFocus(pref('eyemeanit-focus') === '1');
+  $('focusBtn').addEventListener('click', () => { setFocus(!document.body.classList.contains('focus')); arm(); });
   $('listenBtn').addEventListener('click', (e) => { e.preventDefault(); toggleListen(); });
   $('noteBtn').hidden = !noteRead();
   const n = noteRead();
