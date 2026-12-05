@@ -21,7 +21,7 @@ One slip, and the message says the opposite. EyeMeanIt is built for that moment.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
-  <img src="assets/readme/highlights-light.svg" width="100%" alt="Measured on held-out tests, EyeMeanIt v4 against base Qwen3.5-4B: on 15 messages typed with the slip that flips them, base models protected the user in 0 of 45 tries, EyeMeanIt protected 5 of 15 and flipped none; context-flip top-3 11% to 35%; everyday top-1 7% to 18%; trained without noisy labels the model put the wrong meaning first 27 times vs 2; Adaptive Data put the meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone; about 7.5 s per message offline on a laptop CPU">
+  <img src="assets/readme/highlights-light.svg" width="100%" alt="Measured on held-out tests, EyeMeanIt v4 against base Qwen3.5-4B: on 15 messages typed with the slip that flips them, base models protected the user in 0 of 45 tries, EyeMeanIt protected 5 of 15 and flipped none; context-flip top-3 11% to 35%; everyday top-1 7% to 18%; trained without noisy labels the model put the wrong meaning first 27 times vs 2; Adaptive Data put the meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone; about 5–6 s per message offline on a laptop CPU">
 </picture>
 
 <picture>

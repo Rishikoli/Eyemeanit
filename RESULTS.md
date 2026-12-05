@@ -389,7 +389,7 @@ Exact McNemar tests on paired rows, with both systems on the same rows. With n =
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
-  <img src="assets/readme/highlights-light.svg" width="100%" alt="EyeMeanIt v4 against base Qwen3.5-4B on held-out tests: worst slip protected 5 of 15 with none flipped (base models 0 of 45); context-flip top-3 11% to 35%; everyday top-1 7% to 18%; without noisy labels the wrong meaning came first 27 times vs 2; Adaptive Data top-3 122 vs 71 of 460 rows; about 7.5 s per message offline">
+  <img src="assets/readme/highlights-light.svg" width="100%" alt="EyeMeanIt v4 against base Qwen3.5-4B on held-out tests: worst slip protected 5 of 15 with none flipped (base models 0 of 45); context-flip top-3 11% to 35%; everyday top-1 7% to 18%; without noisy labels the wrong meaning came first 27 times vs 2; Adaptive Data top-3 122 vs 71 of 460 rows; about 5–6 s per message offline">
 </picture>
 
 **Setup:**
