@@ -11,7 +11,9 @@ typed:  m s p   ->  "more sugar please"
 
 One slip, and the message says the opposite. EyeMeanIt is built for that moment. When the letters could mean two opposite things, it shows both and lets the person choose with one tap, instead of guessing for them.
 
-**Benchmark:** the test sets are released as an open meaning-flip benchmark on Hugging Face, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench) (12 splits, 1,498 synthetic rows, CC BY 4.0, with a leaderboard).
+**Model:** the trained adapter is on Hugging Face, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (LoRA for Qwen3.5-4B, PEFT and llama.cpp GGUF, Apache-2.0, with a quick start).
+
+**Benchmark:** the test sets are released as an open meaning-flip benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench) (12 splits, 1,498 synthetic rows, CC BY 4.0, with a leaderboard).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens/ask-dark.png"><img src="assets/readme/screens/ask-light.png" width="100%" alt="The app after typing m s to the question How much sugar in your tea: a red banner asks More sugar, or no sugar? One slip could change the meaning. Two large, equal buttons, more sugar and no sugar, far apart, then a smaller third option and None of these, type again."></picture>
 
@@ -261,13 +263,18 @@ Every rate gets a bootstrap 95% CI, and two systems on the same rows are compare
 
 ## How Adaption is used
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/adaption-dark.svg">
+  <img src="assets/readme/adaption-light.svg" width="100%" alt="Adaption scorecard. Adaptive Data, 86 credits over 3 runs, grew 201 hand-written seeds into 3,805 templates: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone, and Hinglish top-3 from 0% to 12% on the held-out everyday set. Data grade English D to C, Hinglish D to B; plausibility 9.7 to 9.8 at 10 times the data. AutoScientist, 8 training runs: context-flip top-3 11% to 35% vs the base model, and 5 of 15 worst-slip messages protected with none flipped. The ledger logs all 81 Adaption calls. Our code-computed labels cut wrong-meaning-first from 27 to 2. v5, with 74 more credits for twice the rows, raised it from 2 to 11.">
+</picture>
+
 | Adaption tool | Its one job in this project | Status |
 |---|---|---|
 | **Adaptive Data** (`similar_rows` expansion, blueprint style prompt, English and Hinglish run separately) | Grow 201 hand-reviewed seed templates into 3,805 natural AAC reply templates (v4) in a short, first-person, 2–7 word style, and grow our 45 training context-flip pairs. Only training templates are uploaded; validation and test never are | Done. Data quality grade: English D → C, Hinglish D → B. The seeds-only run shows it doubled decoding (above) |
 | **Custom Eval** | Score original vs. adapted rows on "is this a plausible 2–7 word AAC reply to this caregiver line?" (0–10) | Done: English 9.7 → 9.8, Hinglish 10.0 → 9.97. About 10× more data, no loss in plausibility |
 | **AutoScientist** | Fine-tune Qwen3.5-4B with LoRA (raw mode, our labels unchanged), with the settings it derives | Done: v1–v5, two comparison runs (no noisy labels, seeds only) and a preference (alignment) run. v4 is the final model |
 | **Visualize** | Chat with the training data and chart it, to find thin slices (flip-word coverage, English vs Hinglish balance) | Used in the dashboard; the weakest slice (context-flip ordering) guided the v3/v4 data |
-| **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501), so we released the benchmark on Hugging Face ourselves: [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench) |
+| **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501), so we released them on Hugging Face ourselves: the benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench), and the trained model, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) |
 
 Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run ids and credits to a ledger, so the dataset's lineage can be traced.
 
@@ -278,6 +285,9 @@ Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run 
 `demo/` is a browser keyboard driven by your webcam (WebGazer.js), with dwell selection. It doubles as the tool for collecting the real eye-gaze test set.
 
 ```bash
+hf download ggml-org/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf --local-dir weights        # the 4-bit base (3 GB)
+hf download lordrishi/eyemeanit-v4 eyemeanit-v4-lora-f16.gguf --local-dir weights      # the EyeMeanIt adapter (85 MB)
+
 python scripts/start.py --open        # model + app in one command, then open http://127.0.0.1:8000
 python demo/server.py --mock          # the app alone, no model (for trying the interface)
 ```

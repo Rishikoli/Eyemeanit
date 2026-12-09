@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1018" width="1200" height="1018" role="img" aria-labelledby="title desc">
+<title id="title">EyeMeanIt: the Adaption scorecard</title>
+<desc id="desc">Adaption scorecard. Adaptive Data, 86 credits over 3 runs, grew 201 hand-written seeds into 3,805 templates: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone, and Hinglish top-3 from 0% to 12% on the held-out everyday set. Data grade English D to C, Hinglish D to B; plausibility 9.7 to 9.8 at 10 times the data. AutoScientist, 8 training runs: context-flip top-3 11% to 35% vs the base model, and 5 of 15 worst-slip messages protected with none flipped. The ledger logs all 81 Adaption calls. Our code-computed labels cut wrong-meaning-first from 27 to 2. v5, with 74 more credits for twice the rows, raised it from 2 to 11.</desc>
+<rect x="1" y="1" width="1198" height="1016" rx="28" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<text x="60" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="3">ADAPTION SCORECARD · WHAT EACH TOOL BOUGHT US</text>
+<text x="92" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="2">TOOL · COST</text>
+<text x="390" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="2">WHAT IT DID</text>
+<text x="780" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="2">MEASURED GAIN</text>
+<rect x="60" y="140" width="1080" height="112" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="160" width="6" height="72" rx="3" fill="#58a6ff"/>
+<text x="92" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start">Adaptive Data</text>
+<text x="92" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#58a6ff" text-anchor="start">86 credits · 3 runs</text>
+<text x="390" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Grew 201 hand-written seeds into 3,805</text>
+<text x="390" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">short reply templates, English + Hinglish</text>
+<text x="780" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#58a6ff" text-anchor="start">71 → 122</text>
+<text x="780" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">meant phrase in top 3, of 460 rows</text>
+<text x="780" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">vs seeds alone (p &lt; 0.0000001)</text>
+<rect x="60" y="266" width="1080" height="112" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="286" width="6" height="72" rx="3" fill="#58a6ff"/>
+<text x="92" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start">Adaptive Data</text>
+<text x="92" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#58a6ff" text-anchor="start">same runs</text>
+<text x="390" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Our seeds had too little Hinglish for</text>
+<text x="390" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">the model to learn it at all</text>
+<text x="780" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#58a6ff" text-anchor="start">0% → 12%</text>
+<text x="780" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">Hinglish top-3, held-out everyday</text>
+<text x="780" y="365" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">set (context-flip set: 0% → 25%)</text>
+<rect x="60" y="392" width="1080" height="112" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="412" width="6" height="72" rx="3" fill="#58a6ff"/>
+<text x="92" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start">Grade + Custom Eval</text>
+<text x="92" y="474" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#58a6ff" text-anchor="start">4 evaluations</text>
+<text x="390" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Graded the grown data, and judged each</text>
+<text x="390" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">reply: a plausible 2–7 word AAC answer?</text>
+<text x="780" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#58a6ff" text-anchor="start">D → B</text>
+<text x="780" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">Hinglish grade (English D → C);</text>
+<text x="780" y="491" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">plausibility 9.7 → 9.8 at 10× the data</text>
+<rect x="60" y="518" width="1080" height="112" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="538" width="6" height="72" rx="3" fill="#58a6ff"/>
+<text x="92" y="568" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start">AutoScientist</text>
+<text x="92" y="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#58a6ff" text-anchor="start">8 training runs</text>
+<text x="390" y="568" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">LoRA on Qwen3.5-4B with the settings</text>
+<text x="390" y="594" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">it chose: rank 32, 5 epochs, 6,000 rows</text>
+<text x="780" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#58a6ff" text-anchor="start">11% → 35%</text>
+<text x="780" y="596" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">context-flip top-3 vs base (p = 0.007);</text>
+<text x="780" y="617" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">worst slip: 5 of 15 protected, 0 flipped</text>
+<rect x="60" y="644" width="1080" height="112" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="664" width="6" height="72" rx="3" fill="#58a6ff"/>
+<text x="92" y="694" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start">Ledger</text>
+<text x="92" y="726" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#58a6ff" text-anchor="start">81 entries</text>
+<text x="390" y="694" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">Every upload, expansion and training</text>
+<text x="390" y="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#9198a1" text-anchor="start">run logged with its id and credits</text>
+<text x="780" y="696" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#58a6ff" text-anchor="start">81 logged</text>
+<text x="780" y="722" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">every run id and credit, from the seed</text>
+<text x="780" y="743" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9198a1" text-anchor="start">file to the published adapter</text>
+<rect x="60" y="778" width="530" height="150" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="798" width="6" height="110" rx="3" fill="#58a6ff"/>
+<text x="92" y="822" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e6edf3" text-anchor="start">Our part: labels computed in code</text>
+<text x="92" y="854" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">Same phrases without slips or flags:</text>
+<text x="92" y="878" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">wrong meaning first, 460 rows</text>
+<text x="92" y="913" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#58a6ff" text-anchor="start">27 → 2</text>
+<rect x="610" y="778" width="530" height="150" rx="16" fill="#25171a" stroke="#6e2b2b" stroke-width="2"/>
+<rect x="610" y="798" width="6" height="110" rx="3" fill="#ff7b72"/>
+<text x="642" y="822" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e6edf3" text-anchor="start">Honest: what didn't help</text>
+<text x="642" y="854" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">v5, 74 more credits for 2× the rows:</text>
+<text x="642" y="878" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">wrong meaning first went back up</text>
+<text x="642" y="913" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#ff7b72" text-anchor="start">2 → 11</text>
+<text x="60" y="966" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">EyeMeanIt v4. 460 rows = all five test sets pooled; worst slip = development set; the rest held out. Exact McNemar tests.</text>
+<text x="60" y="992" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">Credits from our Adaption ledger (adaption_runs/ledger.jsonl). Full tables: RESULTS.md sections 7–8.</text>
+</svg>

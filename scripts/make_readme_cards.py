@@ -1,7 +1,7 @@
 """README highlight cards and tech-stack badges (static SVG, GitHub-safe: no scripts, no remote fonts).
 
   python scripts/make_readme_cards.py
-  # -> assets/readme/highlights-{light,dark}.svg, assets/readme/stack-{light,dark}.svg
+  # -> assets/readme/highlights-{light,dark}.svg, assets/readme/stack-{light,dark}.svg, assets/readme/adaption-{light,dark}.svg
 
 Colours follow the figures (make_figures.py, Okabe-Ito): red = danger / meaning flip, blue = EyeMeanIt.
 The README picks the light or dark file with <picture> + prefers-color-scheme.
@@ -42,7 +42,7 @@ CARDS = [
     (("CPU",), "Offline on a laptop",
      "Qwen3.5-4B at 4 bits on a 15 W Intel i5.",
      "No GPU, no internet, 5 GB of RAM.",
-     "~7.5 s", " per message", "ours"),
+     "5–6 s", " per message", "ours"),
 ]
 FOOTNOTE = ("EyeMeanIt v4 (Qwen3.5-4B + LoRA, 4-bit, laptop CPU) vs base Qwen3.5-4B. Held-out tests, never seen in training;",
             "exact McNemar tests. Worst slip: base models Qwen3.5-4B, Qwen3.5-9B, Gemma 3 4B. Protected = asked and offered the meant phrase.")
@@ -209,7 +209,7 @@ HIGHLIGHTS_DESC = ("Six cards, EyeMeanIt v4 against base Qwen3.5-4B on held-out 
                    "messages typed with the slip that flips them, base models protected the user in 0 of 45 tries; "
                    "EyeMeanIt protected 5 of 15 and flipped none. Context-flip top-3 11% to 35%. Everyday top-1 7% to "
                    "18%. Trained without noisy labels, the model put the wrong meaning first 27 times vs 2. Adaptive "
-                   "Data: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone. About 7.5 s per message "
+                   "Data: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone. About 5–6 s per message "
                    "offline on a 15 W laptop CPU.")
 
 
@@ -267,6 +267,85 @@ def highlights(c: dict, cards=None, heading="MEASURED · HELD-OUT TESTS", title=
     return "\n".join(parts)
 
 
+# Adaption scorecard: each Adaption tool, what it did here, the gain we measured, and what it cost.
+# Credits from adaption_runs/ledger.jsonl (v4 data: 39 + 9 + 38). Numbers from RESULTS.md 7.1, 7.3 and 8;
+# Hinglish from grading the saved v4 and seeds-only answers on the held-out everyday set by language.
+# (tool, cost, what line 1, what line 2, gain, gain line 1, gain line 2)
+SCORECARD = [
+    ("Adaptive Data", "86 credits · 3 runs",
+     "Grew 201 hand-written seeds into 3,805", "short reply templates, English + Hinglish",
+     "71 → 122", "meant phrase in top 3, of 460 rows", "vs seeds alone (p < 0.0000001)"),
+    ("Adaptive Data", "same runs",
+     "Our seeds had too little Hinglish for", "the model to learn it at all",
+     "0% → 12%", "Hinglish top-3, held-out everyday", "set (context-flip set: 0% → 25%)"),
+    ("Grade + Custom Eval", "4 evaluations",
+     "Graded the grown data, and judged each", "reply: a plausible 2–7 word AAC answer?",
+     "D → B", "Hinglish grade (English D → C);", "plausibility 9.7 → 9.8 at 10× the data"),
+    ("AutoScientist", "8 training runs",
+     "LoRA on Qwen3.5-4B with the settings", "it chose: rank 32, 5 epochs, 6,000 rows",
+     "11% → 35%", "context-flip top-3 vs base (p = 0.007);", "worst slip: 5 of 15 protected, 0 flipped"),
+    ("Ledger", "81 entries",
+     "Every upload, expansion and training", "run logged with its id and credits",
+     "81 logged", "every run id and credit, from the seed", "file to the published adapter"),
+]
+SCORECARD_NOTES = [
+    ("Our part: labels computed in code", "Same phrases without slips or flags:",
+     "wrong meaning first, 460 rows", "27 → 2", "ours"),
+    ("Honest: what didn't help", "v5, 74 more credits for 2× the rows:",
+     "wrong meaning first went back up", "2 → 11", "danger"),
+]
+SCORECARD_DESC = ("Adaption scorecard. Adaptive Data, 86 credits over 3 runs, grew 201 hand-written seeds into 3,805 "
+                  "templates: meant phrase in the top 3 on 122 of 460 rows vs 71 for seeds alone, and Hinglish top-3 "
+                  "from 0% to 12% on the held-out everyday set. Data grade English D to C, Hinglish D to B; plausibility "
+                  "9.7 to 9.8 at 10 times the data. AutoScientist, 8 training runs: context-flip top-3 11% to 35% vs "
+                  "the base model, and 5 of 15 worst-slip messages protected with none flipped. The ledger logs all "
+                  "81 Adaption calls. Our code-computed labels cut wrong-meaning-first from 27 to 2. v5, with 74 more "
+                  "credits for twice the rows, raised it from 2 to 11.")
+
+
+def scorecard(c: dict) -> str:
+    W, x0, y0, rw, rh, gap = 1200, 60, 140, 1080, 112, 14
+    notes_y = y0 + len(SCORECARD) * (rh + gap) + 8
+    nh = 150
+    H = notes_y + nh + 90
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+             f'aria-labelledby="title desc">',
+             '<title id="title">EyeMeanIt: the Adaption scorecard</title>',
+             f'<desc id="desc">{escape(SCORECARD_DESC)}</desc>',
+             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="28" fill="{c["panel"]}" stroke="{c["panel_edge"]}" stroke-width="2"/>',
+             t(60, 72, "ADAPTION SCORECARD · WHAT EACH TOOL BOUGHT US", 20, c["muted"], 700, spacing=3)]
+    for x, label in ((x0 + 32, "TOOL · COST"), (x0 + 330, "WHAT IT DID"), (x0 + 720, "MEASURED GAIN")):
+        parts.append(t(x, 118, label, 15, c["muted"], 700, spacing=2))
+    for i, (tool, cost, w1, w2, gain, g1, g2) in enumerate(SCORECARD):
+        y = y0 + i * (rh + gap)
+        parts.append(f'<rect x="{x0}" y="{y}" width="{rw}" height="{rh}" rx="16" fill="{c["card"]}" stroke="{c["card_edge"]}" stroke-width="2"/>')
+        parts.append(f'<rect x="{x0}" y="{y + 20}" width="6" height="{rh - 40}" rx="3" fill="{c["ours"]}"/>')
+        parts.append(t(x0 + 32, y + 50, escape(tool), 24 if len(tool) < 20 else 21, c["ink"], 700))
+        parts.append(t(x0 + 32, y + 82, escape(cost), 18, c["ours"], 700))
+        parts.append(t(x0 + 330, y + 50, escape(w1), 18, c["muted"]))
+        parts.append(t(x0 + 330, y + 76, escape(w2), 18, c["muted"]))
+        parts.append(t(x0 + 720, y + 52, escape(gain), 38, c["ours"], 800))
+        parts.append(t(x0 + 720, y + 78, escape(g1), 16, c["muted"], 600))
+        parts.append(t(x0 + 720, y + 99, escape(g2), 16, c["muted"], 600))
+    for j, (title, l1, l2, num, meaning) in enumerate(SCORECARD_NOTES):
+        x = x0 + j * (530 + 20)
+        danger = meaning == "danger"
+        accent = c["danger"] if danger else c["ours"]
+        parts.append(f'<rect x="{x}" y="{notes_y}" width="530" height="{nh}" rx="16" '
+                     f'fill="{c["danger_card"] if danger else c["card"]}" stroke="{c["danger_edge"] if danger else c["card_edge"]}" stroke-width="2"/>')
+        parts.append(f'<rect x="{x}" y="{notes_y + 20}" width="6" height="{nh - 40}" rx="3" fill="{accent}"/>')
+        parts.append(t(x + 32, notes_y + 44, escape(title), 21, c["ink"], 700))
+        parts.append(t(x + 32, notes_y + 76, escape(l1), 17, c["muted"]))
+        parts.append(t(x + 32, notes_y + 100, escape(l2), 17, c["muted"]))
+        parts.append(t(x + 32, notes_y + 135, escape(num), 30, accent, 800))
+    parts.append(t(60, H - 52, escape("EyeMeanIt v4. 460 rows = all five test sets pooled; worst slip = development set; the rest held out. "
+                                      "Exact McNemar tests."), 16, c["muted"]))
+    parts.append(t(60, H - 26, escape("Credits from our Adaption ledger (adaption_runs/ledger.jsonl). "
+                                      "Full tables: RESULTS.md sections 7–8."), 16, c["muted"]))
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
 def stack(c: dict) -> str:
     W, h, gap, row_gap, x0, y0 = 1200, 44, 12, 14, 30, 24
     rows, x, y = [], x0, y0
@@ -293,6 +372,7 @@ def main() -> None:
     for name, c in THEMES.items():
         (OUT / f"highlights-{name}.svg").write_text(highlights(c), encoding="utf-8")
         (OUT / f"stack-{name}.svg").write_text(stack(c), encoding="utf-8")
+        (OUT / f"adaption-{name}.svg").write_text(scorecard(c), encoding="utf-8")
         pb = OUT.parent / "playbook"
         pb.mkdir(exist_ok=True)
         if name == "light":  # brutalist set for PLAYBOOK.md (one theme: it is a poster-like panel)

@@ -26,7 +26,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "weights/Qwen3.5-4B-Q4_K_M.gguf"
-LORA = ROOT / "weights/eyemeanit-main-v4-lora-f16.gguf"
+# Local build name first, then the name on Hugging Face (lordrishi/eyemeanit-v4); same file.
+LORA = next((p for p in (ROOT / "weights/eyemeanit-main-v4-lora-f16.gguf", ROOT / "weights/eyemeanit-v4-lora-f16.gguf")
+             if p.exists()), ROOT / "weights/eyemeanit-v4-lora-f16.gguf")
 # The adapter stays separate and runs at full precision on the 4-bit base. Merging it and re-quantizing to 4-bit
 # rounded most of it away (held-out context-flip top-3 35% -> 13%, Dec 2), so there is no merged model.
 NEED_GB = 5.5

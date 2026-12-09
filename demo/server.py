@@ -37,7 +37,7 @@ from eyemeanit.abbreviate import abbreviate, normalize  # noqa: E402
 from eyemeanit.grade import letter_check, load_jsonl, parse_prediction  # noqa: E402
 from eyemeanit.keyboard import INF, slip_distance  # noqa: E402
 from eyemeanit.personal import clean_phrases, merge as merge_personal  # noqa: E402
-from eyemeanit.prompt import build_messages, build_tuned_messages, qwen_chat, shared_prefix, tuned_version  # noqa: E402
+from eyemeanit.prompt import ask_from, build_messages, build_tuned_messages, qwen_chat, shared_prefix, tuned_version  # noqa: E402
 
 DEMO = ROOT / "demo"
 PROMPTS = ROOT / "data/real_gaze/prompts.json"
@@ -344,7 +344,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": "nothing typed"})
             t0 = time.perf_counter()
             try:
-                pred, raw = self.decoder.decode(clean_context(body.get("context")), typed, clean_lang(body.get("lang")))
+                lang = clean_lang(body.get("lang"))
+                pred, raw = self.decoder.decode(clean_context(body.get("context")), typed, lang)
+                if pred and pred.get("safety_ambiguous") and tuned_version(getattr(self.decoder, "prompt", "")):
+                    pred["ask"] = ask_from(pred["candidates"], lang)  # the tuned model writes no question: "A, ya B?" in Hinglish
                 if body.get("personal", True):  # off in collect mode, so the test set measures the model alone
                     pred = merge_personal(pred, typed, load_personal())
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
