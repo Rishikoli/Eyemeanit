@@ -11,7 +11,7 @@ typed:  m s p   ->  "more sugar please"
 
 One slip, and the message says the opposite. EyeMeanIt is built for that moment. When the letters could mean two opposite things, it shows both and lets the person choose with one tap, instead of guessing for them.
 
-**Model:** the trained adapter is on Hugging Face, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (LoRA for Qwen3.5-4B, PEFT and llama.cpp GGUF, Apache-2.0, with a quick start).
+**Model:** the trained adapter is on Hugging Face, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (LoRA for Qwen3.5-4B, PEFT and llama.cpp GGUF, Apache-2.0, with a quick start), and on Kaggle, [`rishikeshbharatkoli/eyemeanit-v4`](https://www.kaggle.com/models/rishikeshbharatkoli/eyemeanit-v4).
 
 **Benchmark:** the test sets are released as an open meaning-flip benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench) (12 splits, 1,498 synthetic rows, CC BY 4.0, with a leaderboard).
 
@@ -274,7 +274,7 @@ Every rate gets a bootstrap 95% CI, and two systems on the same rows are compare
 | **Custom Eval** | Score original vs. adapted rows on "is this a plausible 2–7 word AAC reply to this caregiver line?" (0–10) | Done: English 9.7 → 9.8, Hinglish 10.0 → 9.97. About 10× more data, no loss in plausibility |
 | **AutoScientist** | Fine-tune Qwen3.5-4B with LoRA (raw mode, our labels unchanged), with the settings it derives | Done: v1–v5, two comparison runs (no noisy labels, seeds only) and a preference (alignment) run. v4 is the final model |
 | **Visualize** | Chat with the training data and chart it, to find thin slices (flip-word coverage, English vs Hinglish balance) | Used in the dashboard; the weakest slice (context-flip ordering) guided the v3/v4 data |
-| **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501), so we released them on Hugging Face ourselves: the benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench), and the trained model, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) |
+| **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501), so we released them on Hugging Face ourselves: the benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench), and the trained model, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (also on [Kaggle](https://www.kaggle.com/models/rishikeshbharatkoli/eyemeanit-v4)) |
 
 Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run ids and credits to a ledger, so the dataset's lineage can be traced.
 
