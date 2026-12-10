@@ -67,10 +67,9 @@ plt.rcParams.update({
 
 def save(fig, name: str) -> None:
     (ASSETS / name).parent.mkdir(parents=True, exist_ok=True)
-    for ext in ("png", "svg"):
-        fig.savefig(ASSETS / f"{name}.{ext}", dpi=150, bbox_inches="tight")
+    fig.savefig(ASSETS / f"{name}.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
-    print(f"wrote assets/{name}.png (+ .svg)")
+    print(f"wrote assets/{name}.png")
 
 
 def footer(fig, text: str) -> None:

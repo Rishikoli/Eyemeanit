@@ -383,22 +383,6 @@ def main() -> None:
                      ("Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row",
                       "development set, without and with the letter check. 5, 6: v5 and v4 + preference vs v4, all five test sets."))):
                 (pb / f"{kind}-brutal.svg").write_text(highlights(BRUTAL, cards, head, ttl, ttl, foot), encoding="utf-8")
-        (pb / f"recipe-{name}.svg").write_text(highlights(
-            c, PLAYBOOK_RECIPE, "THE RECIPE IN SIX STEPS", "EyeMeanIt playbook: the recipe in six steps",
-            "Six steps: write 201 seed templates by hand; grow them about 19x with Adaptive Data and filter in code; "
-            "compute every label in code; lock 640 held-out test rows that never go to Adaption; train with "
-            "AutoScientist, about an hour per run; grade every system with one grader.",
-            ("Numbers from the v4 build (Dec 1), the final model. Each step is one script; the commands are in the playbook.",)),
-            encoding="utf-8")
-        (pb / f"lessons-{name}.svg").write_text(highlights(
-            c, PLAYBOOK_LESSONS, "WHAT WENT WRONG, AND THE FIX", "EyeMeanIt playbook: what went wrong, and the fix",
-            "Six lessons: padded answers taught guessing (candidates fitting the letters 82% to 100%); random "
-            "order hid the context (meant phrase first 50% to 100%); check the flag in code (needless asks 73% to "
-            "13%); read your upload back (0 credits lost); twice the rows made it worse (wrong meaning first 2 to "
-            "11); preference tuning backfired (top-3 right 122 to 92 of 460 rows).",
-            ("Fit = training candidates within 2 slips of the typed letters. Needless asks: v2 on the 100-row",
-             "development set, without and with the letter check. 5, 6: v5 and v4 + preference vs v4, all five test sets.")),
-            encoding="utf-8")
         (OUT / f"results-{name}.svg").write_text(
             highlights(c, RESULTS_CARDS, "THE PROBLEM IN NUMBERS · BASE MODELS",
                        "EyeMeanIt results: the base-model problem in numbers", RESULTS_DESC, RESULTS_FOOTNOTE),

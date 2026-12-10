@@ -109,7 +109,6 @@ for (const theme of ['light', 'dark']) {
   await ev(SAMPLE_WEEK);  // drop what this run itself logged (its test messages and "None of these" clicks)
   await ev(`document.getElementById('tabTherapy').click()`); await sleep(500);
   await ev(`(() => { const r = document.getElementById('tvRange'); r.value = '7'; r.dispatchEvent(new Event('change')); })()`); await sleep(800);
-  await shot(`therapist-${theme}`);
   await ev(`document.querySelector('.tv-chart').scrollIntoView({ block: 'start' })`); await sleep(500);
   await shot(`therapist-trends-${theme}`);
   await ev(`document.querySelector('.tv-kb').scrollIntoView({ block: 'center' })`); await sleep(500);

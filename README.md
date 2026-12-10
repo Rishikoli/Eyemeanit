@@ -11,6 +11,10 @@ typed:  m s p   ->  "more sugar please"
 
 One slip, and the message says the opposite. EyeMeanIt is built for that moment. When the letters could mean two opposite things, it shows both and lets the person choose with one tap, instead of guessing for them.
 
+[![Watch the 2-minute demo: the real app and model, offline on a laptop](assets/video/poster.jpg)](assets/video/eyemeanit-demo.mp4)
+
+**Demo video (2 min):** [`assets/video/eyemeanit-demo.mp4`](assets/video/eyemeanit-demo.mp4): the real app with the v4 model, recorded offline on a laptop with mouse dwell (narration is synthesized speech).
+
 **Model:** the trained adapter is on Hugging Face, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (LoRA for Qwen3.5-4B, PEFT and llama.cpp GGUF, Apache-2.0, with a quick start), and on Kaggle, [`rishikeshbharatkoli/eyemeanit-v4`](https://www.kaggle.com/models/rishikeshbharatkoli/eyemeanit-v4).
 
 **Benchmark:** the test sets are released as an open meaning-flip benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench) (12 splits, 1,498 synthetic rows, CC BY 4.0, with a leaderboard).
@@ -273,10 +277,14 @@ Every rate gets a bootstrap 95% CI, and two systems on the same rows are compare
 | **Adaptive Data** (`similar_rows` expansion, blueprint style prompt, English and Hinglish run separately) | Grow 201 hand-reviewed seed templates into 3,805 natural AAC reply templates (v4) in a short, first-person, 2–7 word style, and grow our 45 training context-flip pairs. Only training templates are uploaded; validation and test never are | Done. Data quality grade: English D → C, Hinglish D → B. The seeds-only run shows it doubled decoding (above) |
 | **Custom Eval** | Score original vs. adapted rows on "is this a plausible 2–7 word AAC reply to this caregiver line?" (0–10) | Done: English 9.7 → 9.8, Hinglish 10.0 → 9.97. About 10× more data, no loss in plausibility |
 | **AutoScientist** | Fine-tune Qwen3.5-4B with LoRA (raw mode, our labels unchanged), with the settings it derives | Done: v1–v5, two comparison runs (no noisy labels, seeds only) and a preference (alignment) run. v4 is the final model |
-| **Visualize** | Chat with the training data and chart it, to find thin slices (flip-word coverage, English vs Hinglish balance) | Used in the dashboard; the weakest slice (context-flip ordering) guided the v3/v4 data |
+| **Visualize** | Chat with the training data and chart it, to find thin slices (flip-word coverage, English vs Hinglish balance) | Done: two of its charts are below. The weakest slice (context-flip ordering) guided the v3/v4 data |
 | **Publish** (`datasets.publish`) | Release the benchmark and the training set | Not available yet (the API returns 501), so we released them on Hugging Face ourselves: the benchmark, [`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench), and the trained model, [`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4) (also on [Kaggle](https://www.kaggle.com/models/rishikeshbharatkoli/eyemeanit-v4)) |
 
 Every Adaption call goes through `eyemeanit/adaption_client.py`, which logs run ids and credits to a ledger, so the dataset's lineage can be traced.
+
+**Two charts Visualize drew from our training data.** Left: which opposite pairs the "ask first" rows hinge on. "no / more" dominates, then the Hinglish "haan / nahi" (yes / no), with on / off, mat (don't), start / stop and do / don't far behind, so the thinner pairs are where more data helps. Right: Hinglish rows are flagged as safety-ambiguous more often than English ones, even though English has more rows.
+
+<p><img src="assets/visualize/opposite-terms.png" width="49%" alt="Adaption Visualize bar chart: opposite terms in safety-ambiguous completions. no / more about 820, haan / nahi about 400, on / off about 145, mat about 125, start / stop about 115, do / don't about 20."> <img src="assets/visualize/flags-by-language.png" width="49%" alt="Adaption Visualize stacked bar chart: safety ambiguity labels by language. English about 4,050 rows, about 1,650 flagged; Hinglish about 940 rows, about 590 flagged."></p>
 
 ---
 
@@ -379,10 +387,18 @@ tests/            unit tests
 
 SpeakFaster showed that a language model can turn eye-typed initials into phrases, so people type faster. Valencia et al. showed that AI suggestions can change who is really choosing the words. **EyeMeanIt keeps the speed, and when a slip could flip the meaning, it asks the person instead of choosing for them.**
 
+## Licence
+
+- **Code** (everything outside `demo/vendor/`): [Apache-2.0](LICENSE).
+- **Model** ([`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4)): Apache-2.0, like its base model. **Benchmark** ([`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench)): CC BY 4.0.
+- **Third-party files in `demo/vendor/` keep their own licences and are not covered by the Apache licence:** WebGazer.js (GPLv3), Mulberry Symbols (CC BY-SA 4.0), Atkinson Hyperlegible and DM Sans (SIL Open Font License), the pond scene (licensed for use inside apps only; see `demo/vendor/scene/NOTICE.txt`) and the therapist character animations in `demo/vendor/avatar/`.
+
 ## Acknowledgements
 
 - [WebGazer.js](https://webgazer.cs.brown.edu/) (Brown University), vendored in `demo/vendor/` under its own licence (GPLv3).
 - [Mulberry Symbols](https://mulberrysymbols.org/) by Steve Lee, the AAC symbols on the quick-phrase tiles, bundled in `demo/vendor/symbols/` under CC BY-SA 4.0.
 - [Atkinson Hyperlegible](https://brailleinstitute.org/freefont) (Braille Institute), the app's typeface, bundled in `demo/vendor/fonts/` under the SIL Open Font License.
+- [DM Sans](https://fonts.google.com/specimen/DM+Sans) (Colophon Foundry), the display weight for headings, bundled in `demo/vendor/fonts/` under the SIL Open Font License.
+- *Pixel Sakura Pond: Day & Night Animated Background Pack*, the page background, bundled in `demo/vendor/scene/` under its in-app licence.
 - Base models: Qwen3.5 (Apache-2.0) and Gemma 3 (Gemma Terms of Use, used for evaluation only).
 - Built for the Adaption × HackCulture Adaptive Intelligence Challenge.
