@@ -391,7 +391,8 @@ SpeakFaster showed that a language model can turn eye-typed initials into phrase
 
 - **Code** (everything outside `demo/vendor/`): [Apache-2.0](LICENSE).
 - **Model** ([`lordrishi/eyemeanit-v4`](https://huggingface.co/lordrishi/eyemeanit-v4)): Apache-2.0, like its base model. **Benchmark** ([`lordrishi/eyemeanit-bench`](https://huggingface.co/datasets/lordrishi/eyemeanit-bench)): CC BY 4.0.
-- **Third-party files in `demo/vendor/` keep their own licences and are not covered by the Apache licence:** WebGazer.js (GPLv3), Mulberry Symbols (CC BY-SA 4.0), Atkinson Hyperlegible and DM Sans (SIL Open Font License), the pond scene (licensed for use inside apps only; see `demo/vendor/scene/NOTICE.txt`) and the therapist character animations in `demo/vendor/avatar/`.
+- **Third-party files in `demo/vendor/` keep their own licences and are not covered by the Apache licence:** WebGazer.js (GPLv3), Mulberry Symbols (CC BY-SA 4.0), Atkinson Hyperlegible and DM Sans (SIL Open Font License) and the pond scene (licensed for use inside apps only; see `demo/vendor/scene/NOTICE.txt`).
+- **Therapist character animations** (`demo/vendor/avatar/`): drawn by the author for this project, under the same Apache-2.0 licence as the code.
 
 ## Acknowledgements
 
